@@ -134,6 +134,21 @@ body:not(.t-plan) .route{font-size:32px}
 .tl .opts{display:block;margin-top:2px}
 .tl .opts>span{display:block;position:relative;padding-inline-start:14px;font-size:14.5px;line-height:1.45;margin:2px 0}
 .tl .opts>span::before{content:'';position:absolute;inset-inline-start:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.opt{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.opt .oh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 14px 4px}
+.opt .oh b{font-family:"Karantina",sans-serif;font-size:30px;line-height:1}
+.opt .oh span{font-size:13px;color:var(--muted)}
+.opt table{width:100%;border-collapse:collapse;font-size:15px}
+.opt td{padding:6px 14px;border-top:1px solid var(--line)}
+.opt td:first-child{width:70px;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.opt td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;background:var(--c)}
+.opt .pc{padding:8px 14px;font-size:14.5px;border-top:1px solid var(--line)}
+.opt .pc div{margin:2px 0}
+.opt iframe{display:block;width:100%;height:260px;border:0;border-top:1px solid var(--line);background:var(--soft)}
+.opt .ob{display:flex;gap:8px;padding:10px 14px 12px}
+.opt .ob a{font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--ink);border-radius:6px;padding:3px 10px}
+@media (prefers-color-scheme:dark){.opt .ob a{color:var(--bg)}}
+.tabs button{font-size:12px}
 .dsum{margin:0 16px 0 14px;font-size:14.5px;color:var(--muted)}
 .guide h3{font-family:"Karantina",sans-serif;font-size:30px;margin:20px 0 6px;color:var(--c);line-height:1}
 .place{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
@@ -156,7 +171,7 @@ body:not(.t-plan) .route{font-size:32px}
 
 <header class="board">
   <h1 class="route">ליסבון · אלנטז׳ו · סביליה · אלגרבה</h1>
-  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v3.3</span></div>
+  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v3.4</span></div>
   <div class="count" id="count"></div>
   <div class="flights">
     <div class="fl"><small>הלוך · רביעי 30.12 · <span dir="ltr">LY375</span></small><b>13:40 → 17:50</b><span>תל אביב ← ליסבון</span></div>
@@ -184,6 +199,12 @@ body:not(.t-plan) .route{font-size:32px}
 <div id="guideList"></div>
 </section>
 
+<section data-tab="opt">
+<h2>אפשרויות <small>לא סופי · המסלול הפעיל הוא אפשרות 1</small></h2>
+<p class="note">7 לילות בכל אפשרות. 30–31.12 תמיד בליסבון. זמני הנסיעה הם הערכה, בלי עצירות.</p>
+<div id="optList"></div>
+</section>
+
 <section data-tab="task">
 <h2>משימות <small id="taskSum"></small></h2>
 <div class="card" id="taskList"></div>
@@ -206,12 +227,13 @@ body:not(.t-plan) .route{font-size:32px}
 </div>
 </section>
 
-<div class="foot">גרסה 3.3 · עודכן 29.11.2026 14:25</div>
+<div class="foot">גרסה 3.4 · עודכן 29.11.2026 22:50</div>
 </div>
 
 <nav class="tabs" id="tabs">
   <button type="button" data-go="plan" class="on"><b>🗺</b>מסלול</button>
   <button type="button" data-go="guide"><b>🍷</b>מדריך</button>
+  <button type="button" data-go="opt"><b>🔀</b>אפשרויות</button>
   <button type="button" data-go="task"><b>✓</b>משימות<span class="n" id="nTask" hidden></span></button>
   <button type="button" data-go="info"><b>🎫</b>הזמנות</button>
   <button type="button" data-go="know"><b>💡</b>לדעת</button>
@@ -445,6 +467,35 @@ function renderGuide(){
   });
   document.getElementById('guideList').innerHTML=html;
 }
+
+/* ===== אפשרויות מסלול ===== */
+var OPTS=[
+ {n:'1 · המקורי',tag:'המסלול הפעיל',nights:[['1.1','ale','מונסראז (אחוזת יין)'],['2.1','sev','סביליה'],['3.1','sev','סביליה'],['4.1','alg','כרבואירו (אלגרבה)'],['5.1','alg','כרבואירו (אלגרבה)']],
+  last:'כרבואירו ← שדה, 2:30',drive:'~10 שעות',stops:['Lisbon Airport','Monsaraz','Sevilla','Carvoeiro','Lisbon Airport'],
+  pro:['שני לילות בריזורט, עם זמן לשביל הצוקים ולבנגיל'],con:['ב־1.1 נוסעים לאחוזה כשהכול סגור','שעתיים וחצי נסיעה ביום הטיסה']},
+ {n:'2 · הפוך + אבורה',tag:'',nights:[['1.1','alg','כרבואירו (אלגרבה)'],['2.1','sev','סביליה'],['3.1','sev','סביליה'],['4.1','ale','מונסראז (אחוזת יין)'],['5.1','ale','אבורה']],
+  last:'אבורה ← שדה, 1:30',drive:'~9:45',stops:['Lisbon Airport','Carvoeiro','Sevilla','Monsaraz','Évora','Lisbon Airport'],
+  pro:['ב־1.1 מנוחה בריזורט','האחוזה ואבורה בימי חול, כשהכול פתוח'],con:['5 מלונות, אורזים כמעט כל יום','לילה אחד באלגרבה']},
+ {n:'3 · הפוך + אספיניירו',tag:'ההמלצה שלי',nights:[['1.1','alg','כרבואירו (אלגרבה)'],['2.1','sev','סביליה'],['3.1','sev','סביליה'],['4.1','ale','אבורה (מלון־מנזר עם ספא)'],['5.1','ale','אבורה (אותו מלון)']],
+  last:'אבורה ← שדה, 1:30',drive:'~9:15',stops:['Lisbon Airport','Carvoeiro','Sevilla','Évora','Lisbon Airport'],
+  pro:['ב־1.1 מנוחה בריזורט','שני לילות באותו מלון בסוף: יום בעיר ויום ביקבים','הכי מעט נהיגה ואריזה'],con:['בלי האחוזה ומונסראז','לילה אחד באלגרבה']},
+ {n:'4 · אלגרבה כפולה',tag:'',nights:[['1.1','alg','כרבואירו (אלגרבה)'],['2.1','sev','סביליה'],['3.1','sev','סביליה'],['4.1','alg','אלגרבה (אותו ריזורט או לאגוש)'],['5.1','alg','אלגרבה']],
+  last:'אלגרבה ← שדה, 2:30',drive:'~9:30',stops:['Lisbon Airport','Carvoeiro','Sevilla','Carvoeiro','Lisbon Airport'],
+  pro:['3 לילות באלגרבה: נוף, ריזורט, ויום מלא לצוקים','ב־1.1 מנוחה בריזורט'],con:['בלי אלנטז׳ו, ופחות אוכל ויין','שעתיים וחצי נסיעה ביום הטיסה']}
+];
+function renderOpts(){
+  document.getElementById('optList').innerHTML=OPTS.map(function(o){
+    var st=o.stops, emb='https://maps.google.com/maps?output=embed&saddr='+encodeURIComponent(st[0])+'&daddr='+st.slice(1).map(encodeURIComponent).join('+to:');
+    var dir='https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(st[0])+'&destination='+encodeURIComponent(st[st.length-1])+'&waypoints='+st.slice(1,-1).map(encodeURIComponent).join('%7C');
+    return '<div class="opt"><div class="oh"><b>'+o.n+'</b><span>'+o.tag+'</span></div><table>'+
+      '<tr><td>30–31.12</td><td style="--c:var(--lis)"><i></i>ליסבון</td></tr>'+
+      o.nights.map(function(x){return '<tr><td>'+x[0]+'</td><td style="--c:'+CITY[x[1]].c+'"><i></i>'+x[2]+'</td></tr>'}).join('')+
+      '<tr><td>6.1</td><td>'+o.last+'</td></tr><tr><td>נהיגה</td><td>'+o.drive+' בסך הכול</td></tr></table>'+
+      '<div class="pc">'+o.pro.map(function(t){return '<div>👍 '+t+'</div>'}).join('')+o.con.map(function(t){return '<div>👎 '+t+'</div>'}).join('')+'</div>'+
+      '<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="'+emb+'" title="מפת '+o.n+'"></iframe>'+
+      '<div class="ob"><a href="'+dir+'" target="_blank" rel="noopener">פתיחה ב־Google Maps</a></div></div>';
+  }).join('');
+}
 function renderTasks(){
   var open=TASKS.filter(function(x){return !x.done});
   document.getElementById('taskSum').textContent=open.length+' פתוחות מתוך '+TASKS.length;
@@ -480,7 +531,7 @@ document.getElementById('cityF').addEventListener('click',function(e){var b=e.ta
 
 /* during the trip the guide opens on today's city */
 (function(){var d=DAYS.filter(function(x){return x.d===todayIso()})[0]; if(d){cityF=d.city;dayF=d.d;}})();
-renderCount();renderDays();renderGuide();renderTasks();renderBooks();
+renderCount();renderDays();renderGuide();renderOpts();renderTasks();renderBooks();
 var lastTab=null; try{lastTab=sessionStorage.getItem('lisbon2027:tab'); if(lastTab)showTab(lastTab)}catch(e){}
 loadWeather();
 })();
