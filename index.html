@@ -160,7 +160,9 @@ mark{background:#F5C40066;color:inherit;border-radius:2px}
 #editmode[aria-pressed="true"]{background:#E4572E;border-color:#E4572E;color:#fff}
 
 /* quantity column */
-.qty{flex:0 0 96px;display:flex;flex-direction:column;align-items:center;gap:2px;border-inline-start:1px dashed var(--line);padding-inline-start:10px;margin-inline-start:2px}
+.qty{flex:0 0 118px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;border-inline-start:1px dashed var(--line);padding-inline-start:8px;margin-inline-start:2px}
+.qline{display:flex;align-items:center;gap:5px}
+.qlbl{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .step{display:flex;align-items:center;gap:2px;direction:ltr}
 .step button{width:28px;height:28px;border-radius:8px;border:1.5px solid var(--line);background:var(--soft);font-size:18px;line-height:1;padding:0;display:grid;place-items:center}
 .step button:active{background:var(--line)}
@@ -180,10 +182,13 @@ mark{background:#F5C40066;color:inherit;border-radius:2px}
 .gadd button{border:0;background:var(--c);color:#fff;border-radius:7px;padding:5px 12px;font-weight:700;font-size:14px}
 .packed.full{color:var(--c)}
 .packed.over{color:var(--over)}
-.of{font-size:12.5px;color:var(--muted);display:flex;align-items:center;gap:3px;white-space:nowrap}
-.of input{width:34px;border:1px solid var(--line);background:var(--paper);border-radius:5px;text-align:center;padding:0 2px;font-weight:700;color:var(--ink);font-size:14px;-moz-appearance:textfield}
-.of input.manual{border-color:var(--c);border-width:1.5px}
-.of input::-webkit-outer-spin-button,.of input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.of{font-size:12px;color:var(--muted);white-space:nowrap}
+.step.sm button{width:24px;height:24px;font-size:15px;border-radius:6px}
+.plan{width:32px;text-align:center;font-family:"Karantina",sans-serif;font-weight:700;font-size:22px;line-height:1;border:0;border-bottom:1.5px dashed var(--line);background:transparent;color:var(--muted);padding:0;-moz-appearance:textfield}
+.plan:focus{outline:none;border-bottom-color:var(--c)}
+.plan.manual{color:var(--c);border-bottom-style:solid;border-bottom-color:var(--c)}
+
+.plan::-webkit-outer-spin-button,.plan::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .item.skip .name{color:var(--muted)}
 .left{font-size:13px;font-weight:700;color:var(--c);white-space:nowrap}
 .left.ok{color:var(--muted);font-weight:600}
@@ -228,7 +233,7 @@ details.settings[open] summary::after{content:"－"}
 .ov-steps i.y{background:var(--sign)} .ov-steps i.n{background:#E4572E}
 .missing{list-style:none;padding:0;margin:8px 0 0;font-size:20px;color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (min-width:600px){.route{font-size:80px}.qty{flex-basis:110px}}
+@media (min-width:600px){.route{font-size:80px}.qty{flex-basis:130px}}
 </style>
 </head>
 <body>
@@ -599,8 +604,8 @@ function itemHTML(x){
   if(x.hasQty && !x.skip){
     const cls = x.packed > x.plan ? "over" : (x.plan > 0 && x.packed >= x.plan ? "full" : "");
     qty = `<div class="qty">
-      <div class="step"><button data-dec="${x.id}" aria-label="להוריד אחד">−</button><input class="packed ${cls}" type="number" inputmode="numeric" min="0" max="99" data-packed="${x.id}" value="${x.packed}" aria-label="כמה נארז"><button data-inc="${x.id}" aria-label="להוסיף אחד">+</button></div>
-      <div class="of">מתוך <input type="number" inputmode="numeric" min="0" max="99" data-plan="${x.id}" value="${x.plan}" class="${x.manual?"manual":""}" aria-label="כמה צריך">${x.u?esc(x.u):""}</div>
+      <div class="qline"><span class="qlbl">נארז</span><div class="step"><button data-dec="${x.id}" aria-label="להוריד אחד שנארז">−</button><input class="packed ${cls}" type="number" inputmode="numeric" min="0" max="99" data-packed="${x.id}" value="${x.packed}" aria-label="כמה נארז"><button data-inc="${x.id}" aria-label="להוסיף אחד שנארז">+</button></div></div>
+      <div class="qline"><span class="qlbl">צריך${x.u?" "+esc(x.u):""}</span><div class="step sm"><button data-plandec="${x.id}" aria-label="להוריד אחד מהנדרש">−</button><input class="plan ${x.manual?"manual":""}" type="number" inputmode="numeric" min="0" max="99" data-plan="${x.id}" value="${x.plan}" aria-label="כמה צריך"><button data-planinc="${x.id}" aria-label="להוסיף אחד לנדרש">+</button></div></div>
       ${leftHTML(x)}
     </div>`;
   }
@@ -755,6 +760,8 @@ document.addEventListener("click", e=>{
   }
   if(el = t.closest("[data-inc]")){ const x = byId(el.dataset.inc); setPacked(x.id, x.packed+1); persist(); render(); return; }
   if(el = t.closest("[data-dec]")){ const x = byId(el.dataset.dec); setPacked(x.id, x.packed-1); persist(); render(); return; }
+  if(el = t.closest("[data-planinc]")){ const x = byId(el.dataset.planinc); keep.add(x.id); setPlan(x.id, x.plan+1); persist(); render(); return; }
+  if(el = t.closest("[data-plandec]")){ const x = byId(el.dataset.plandec); keep.add(x.id); setPlan(x.id, x.plan-1); persist(); render(); return; }
   if(el = t.closest("[data-auto]")){ const id = el.dataset.auto; if(state.edits[id]){ delete state.edits[id].q; if(!Object.keys(state.edits[id]).length) delete state.edits[id]; } persist(); render(); return; }
   if(el = t.closest("[data-sel]")){ const id = el.dataset.sel; selected.has(id) ? selected.delete(id) : selected.add(id); render(); return; }
   if(el = t.closest("[data-selgroup]")){ const ids = el.dataset.selgroup.split(","); const all = ids.every(i=>selected.has(i)); ids.forEach(i=> all ? selected.delete(i) : selected.add(i)); render(); return; }
@@ -878,7 +885,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "3.1";
+const VERSION = "3.2";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 lsLoad(); render();
