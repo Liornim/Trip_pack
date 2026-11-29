@@ -93,7 +93,7 @@ h2 small{font-family:"Assistant",sans-serif;font-size:14px;color:var(--muted);fo
 
 /* tabs */
 .tabs{position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
-.tabs button{flex:1;max-width:144px;border:0;background:none;padding:8px 2px 9px;font-size:13px;color:var(--muted);cursor:pointer;position:relative}
+.tabs button{flex:1;max-width:144px;min-width:0;border:0;background:none;padding:8px 2px 9px;font-size:13px;color:var(--muted);cursor:pointer;position:relative}
 .tabs button b{display:block;font-size:20px;line-height:1.1}
 .tabs button.on{color:var(--ink);font-weight:700}
 .tabs button.on::after{content:"";position:absolute;top:0;inset-inline:22%;height:3px;border-radius:0 0 3px 3px;background:var(--sign)}
@@ -170,6 +170,7 @@ body:not(.t-plan) .route{font-size:32px}
 <h2>יום אחרי יום</h2>
 <p class="note">שעות מקומיות. בספרד השעון שעה קדימה מפורטוגל. מחשיך בסביבות 17:30 (בסביליה 18:20). כל שם מקום הוא קישור למפה.
 <span class="flag book">להזמין</span> = צריך הזמנה מראש · <span class="flag chk">לוודא</span> = לבדוק שפתוח בתאריך</p>
+<div class="chips citychips" id="dayF"></div>
 <div id="days"></div>
 </section>
 
@@ -187,6 +188,9 @@ body:not(.t-plan) .route{font-size:32px}
 <section data-tab="info">
 <h2>הזמנות</h2>
 <div class="card" id="bookList"></div>
+</section>
+
+<section data-tab="know">
 <h2>לדעת</h2>
 <div class="card">
   <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>1.1 הוא חג בפורטוגל.</b> רוב המסעדות, היקבים והאתרים סגורים. לכן היום הזה מתוכנן סביב האחוזה.</div></div>
@@ -206,6 +210,7 @@ body:not(.t-plan) .route{font-size:32px}
   <button type="button" data-go="guide"><b>🍷</b>מדריך</button>
   <button type="button" data-go="task"><b>✓</b>משימות<span class="n" id="nTask" hidden></span></button>
   <button type="button" data-go="info"><b>🎫</b>הזמנות</button>
+  <button type="button" data-go="know"><b>💡</b>לדעת</button>
 </nav>
 
 <script>
@@ -379,9 +384,11 @@ function fill(s){return esc(s).replace(/@([a-z]+)/g,function(m,id){return P[id]?
 function todayIso(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
 
 var wx={};
+var dayF='all';
 function renderDays(){
   var today=todayIso(), html='';
-  DAYS.forEach(function(d){
+  document.getElementById('dayF').innerHTML=[['all','הכול']].concat(DAYS.map(function(d){return [d.d,d.lbl.split(' ')[1]+' · '+CITY[d.city].he]})).map(function(o){return '<button type="button" data-v="'+o[0]+'" class="'+(o[0]===dayF?'on':'')+'">'+(o[0]===today?'היום · ':'')+o[1]+'</button>'}).join('');
+  DAYS.filter(function(d){return dayF==='all'||d.d===dayF}).forEach(function(d){
     var c=CITY[d.city];
     html+='<article class="day'+(d.d===today?' today':'')+'" id="d'+d.d+'" style="--c:'+c.c+'">'+
       '<div class="dhead"><span class="date">'+d.lbl+(d.d===today?'<span class="badge">היום</span>':'')+'</span><span class="place">'+d.place+'</span></div>'+
@@ -457,13 +464,13 @@ function showTab(t){
   window.scrollTo(0,0);
 }
 document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button'); if(b)showTab(b.dataset.go)});
+document.getElementById('dayF').addEventListener('click',function(e){var b=e.target.closest('button'); if(b){dayF=b.dataset.v;renderDays();window.scrollTo(0,document.getElementById('dayF').offsetTop-8)}});
 document.getElementById('cityF').addEventListener('click',function(e){var b=e.target.closest('button'); if(b){cityF=b.dataset.v;renderGuide()}});
 
 /* during the trip the guide opens on today's city */
-(function(){var d=DAYS.filter(function(x){return x.d===todayIso()})[0]; if(d)cityF=d.city;})();
+(function(){var d=DAYS.filter(function(x){return x.d===todayIso()})[0]; if(d){cityF=d.city;dayF=d.d;}})();
 renderCount();renderDays();renderGuide();renderTasks();renderBooks();
 var lastTab=null; try{lastTab=sessionStorage.getItem('lisbon2027:tab'); if(lastTab)showTab(lastTab)}catch(e){}
-var td=document.getElementById('d'+todayIso()); if(td&&(!lastTab||lastTab==='plan'))setTimeout(function(){td.scrollIntoView({block:'start',behavior:'smooth'})},300);
 loadWeather();
 })();
 </script>
