@@ -149,6 +149,17 @@ body:not(.t-plan) .route{font-size:32px}
 .opt .ob a{font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--ink);border-radius:6px;padding:3px 10px}
 @media (prefers-color-scheme:dark){.opt .ob a{color:var(--bg)}}
 .tabs button{font-size:12px}
+.hotel .hh{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.hotel .hh:first-child{border-top:0}
+.hotel .hb{flex:1;min-width:0}
+.hotel .hn{font-weight:700;font-size:16.5px}
+.hotel .ha{display:block;font-size:13px;color:var(--muted)}
+.hotel .hd{display:block;font-size:14.5px;line-height:1.45;margin-top:3px}
+.hotel .hf{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.hotel .hf span{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.hotel .hl{display:flex;gap:6px;margin-top:7px}
+.hotel .hl a{font-size:13px;font-weight:700;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:1px 10px;text-decoration:none}
+.tabs button{font-size:11px;padding-inline:0}
 .dsum{margin:0 16px 0 14px;font-size:14.5px;color:var(--muted)}
 .guide h3{font-family:"Karantina",sans-serif;font-size:30px;margin:20px 0 6px;color:var(--c);line-height:1}
 .place{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
@@ -171,7 +182,7 @@ body:not(.t-plan) .route{font-size:32px}
 
 <header class="board">
   <h1 class="route">ליסבון · אלנטז׳ו · סביליה · אלגרבה</h1>
-  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v3.4</span></div>
+  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v3.5</span></div>
   <div class="count" id="count"></div>
   <div class="flights">
     <div class="fl"><small>הלוך · רביעי 30.12 · <span dir="ltr">LY375</span></small><b>13:40 → 17:50</b><span>תל אביב ← ליסבון</span></div>
@@ -205,6 +216,12 @@ body:not(.t-plan) .route{font-size:32px}
 <div id="optList"></div>
 </section>
 
+<section data-tab="hotel">
+<h2>מלונות <small>מועמדים · עוד לא הוזמן</small></h2>
+<p class="note">שום דבר עוד לא נבדק מבחינת זמינות ומחיר לתאריכים שלכם. <span class="flag top">מומלץ</span> = הבחירה שלי לאותה תחנה.</p>
+<div id="hotelList"></div>
+</section>
+
 <section data-tab="task">
 <h2>משימות <small id="taskSum"></small></h2>
 <div class="card" id="taskList"></div>
@@ -227,13 +244,14 @@ body:not(.t-plan) .route{font-size:32px}
 </div>
 </section>
 
-<div class="foot">גרסה 3.4 · עודכן 29.11.2026 22:50</div>
+<div class="foot">גרסה 3.5 · עודכן 30.11.2026 00:05</div>
 </div>
 
 <nav class="tabs" id="tabs">
   <button type="button" data-go="plan" class="on"><b>🗺</b>מסלול</button>
   <button type="button" data-go="guide"><b>🍷</b>מדריך</button>
   <button type="button" data-go="opt"><b>🔀</b>אפשרויות</button>
+  <button type="button" data-go="hotel"><b>🛏</b>מלונות</button>
   <button type="button" data-go="task"><b>✓</b>משימות<span class="n" id="nTask" hidden></span></button>
   <button type="button" data-go="info"><b>🎫</b>הזמנות</button>
   <button type="button" data-go="know"><b>💡</b>לדעת</button>
@@ -496,6 +514,39 @@ function renderOpts(){
       '<div class="ob"><a href="'+dir+'" target="_blank" rel="noopener">פתיחה ב־Google Maps</a></div></div>';
   }).join('');
 }
+
+/* ===== מלונות ===== */
+var HOTELS=[
+ {c:'lis',for:'30–31.12',list:[
+  {n:'Bairro Alto Hotel',a:'שיאדו / באיירו אלטו',top:1,d:'מלון בוטיק 5 כוכבים בכיכר קמוש. ברגל לכל המקומות במסלול, וגג BAHR למעלה.',f:['ברגל לכל המרכז','גג עם בר','מסעדה']},
+  {n:'Verride Palácio Santa Catarina',a:'סנטה קתרינה',d:'ארמון משוחזר מעל הנהר, עם גג ובריכה ונוף פנורמי. קצת יותר שקט, 7–10 דק׳ ברגל לשיאדו.',f:['ארמון','גג עם נוף','בריכה (לא מחוממת בחורף, לוודא)']}]},
+ {c:'alg',for:'1.1 (במסלול ההפוך) · 4–5.1 (במקורי)',list:[
+  {n:'Octant Vila Monte',a:'מונקרפשו, מזרח אלגרבה',top:1,url:'https://vilamonte.octanthotels.com/en/rooms/pool-suite-adults-only',d:'Pool Suite למבוגרים בלבד: סוויטה לשניים עם בריכת טבילה פרטית מחוממת וגינה פרטית. ארוחת בוקר כלולה. כ־1:45 לסביליה.',f:['בריכה פרטית מחוממת','מבוגרים בלבד','ארוחת בוקר']},
+  {n:'Octant Praia Verde',a:'קסטרו מרים, מזרח אלגרבה',url:'https://praiaverde.octanthotels.com/en/rooms/pool-master-suite-praia-collection',d:'Pool Master Suite: כ־48 מ״ר ועוד מרפסת עם בריכת טבילה פרטית, ביער אורנים ליד החוף. לא כתוב אם הבריכה מחוממת.',f:['בריכה פרטית','ליד החוף','לוודא חימום']},
+  {n:'Viceroy at Ombria',a:'גבעות לולה, מרכז אלגרבה',url:'https://www.viceroyhotelsandresorts.com/ombria-algarve/accommodations/one-bedroom-suite-jacuzzi-terrace',d:'סוויטה עם מרפסת מוצלת וג׳קוזי פרטי, עם נוף לעמק. ריזורט שקט עם ספא.',f:['ג׳קוזי פרטי','ספא','כפרי']},
+  {n:'Vila Vita Parc',a:'פורשש, ליד כרבואירו',d:'הריזורט הכי מפנק באזור, על הצוקים, עם ספא ובריכה מקורה מחוממת. הווילות עם בריכה פרטית גדולות מדי לזוג.',f:['ספא','בריכה מקורה מחוממת','על הצוקים']},
+  {n:'Pine Cliffs (Ritz-Carlton)',a:'אלבופיירה',d:'ריזורט גדול על הצוק מעל פראיה דה פלזיה, עם ספא ובריכה מקורה מחוממת.',f:['ספא','בריכה מקורה מחוממת']}]},
+ {c:'sev',for:'2–3.1',list:[
+  {n:'Hotel Alfonso XIII',a:'מרכז, ליד האלקסר',top:1,d:'הארמון האייקוני של סביליה, עם חניה. ברגל לאלקסר, לקתדרלה ולסנטה קרוז.',f:['ארמון','חניה','ברגל להכול']},
+  {n:'Mercer Sevilla',a:'מרכז העיר העתיקה',d:'מלון בוטיק קטן בבית אנדלוסי משוחזר, עם גג ובריכת טבילה. לבדוק חניה.',f:['בוטיק','גג','לוודא חניה']}]},
+ {c:'ale',for:'1.1 (במקורי) · 4–5.1 (במסלול ההפוך)',list:[
+  {n:'Convento do Espinheiro',a:'ליד אבורה',top:1,d:'מנזר מהמאה ה־15 שהפך למלון עם ספא ובריכה מקורה. 5 דק׳ נסיעה לאבורה, ושני לילות באותו מקום באפשרות 3.',f:['ספא','מנזר היסטורי','ליד אבורה']},
+  {n:'São Lourenço do Barrocal',a:'ליד מונסראז',d:'אחוזת יין משפחתית של 780 הקטר, עם יקב ומסעדה. כפרי ושקט.',f:['יקב','מסעדה','כפרי']},
+  {n:'Octant Évora',a:'מחוץ לאבורה',d:'יש וילה עם בריכה פרטית, אבל לא כתוב שהבריכה מחוממת, ובינואר זה מה שקובע.',f:['וילה עם בריכה','לוודא חימום']}]}
+];
+function renderHotels(){
+  document.getElementById('hotelList').innerHTML=HOTELS.map(function(g){
+    var c=CITY[g.c];
+    return '<h3 style="--c:'+c.c+';font-family:Karantina,sans-serif;font-size:30px;margin:20px 0 2px;color:'+c.c+'">'+c.he+'</h3><p class="note" style="margin:0 0 6px">לילות: '+g.for+'</p>'+
+      '<div class="card hotel" style="--c:'+c.c+'">'+g.list.map(function(h){
+        var maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.n);
+        return '<div class="hh"><div class="hb"><span class="hn">'+esc(h.n)+'</span>'+(h.top?'<span class="flag top">מומלץ</span>':'')+
+          '<span class="ha">📍 '+esc(h.a)+'</span><span class="hd">'+esc(h.d)+'</span>'+
+          '<span class="hf">'+h.f.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</span>'+
+          '<span class="hl">'+(h.url?'<a href="'+h.url+'" target="_blank" rel="noopener">לאתר החדר</a>':'')+'<a href="'+maps+'" target="_blank" rel="noopener">מפה וביקורות</a></span></div></div>';
+      }).join('')+'</div>';
+  }).join('');
+}
 function renderTasks(){
   var open=TASKS.filter(function(x){return !x.done});
   document.getElementById('taskSum').textContent=open.length+' פתוחות מתוך '+TASKS.length;
@@ -531,7 +582,7 @@ document.getElementById('cityF').addEventListener('click',function(e){var b=e.ta
 
 /* during the trip the guide opens on today's city */
 (function(){var d=DAYS.filter(function(x){return x.d===todayIso()})[0]; if(d){cityF=d.city;dayF=d.d;}})();
-renderCount();renderDays();renderGuide();renderOpts();renderTasks();renderBooks();
+renderCount();renderDays();renderGuide();renderOpts();renderHotels();renderTasks();renderBooks();
 var lastTab=null; try{lastTab=sessionStorage.getItem('lisbon2027:tab'); if(lastTab)showTab(lastTab)}catch(e){}
 loadWeather();
 })();
