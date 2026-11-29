@@ -256,6 +256,14 @@ details.settings[open] summary::after{content:"－"}
   <div class="search"><input id="q" type="search" placeholder="🔍 חיפוש פריט…" aria-label="חיפוש" autocomplete="off"><button id="qclear" aria-label="ניקוי חיפוש" hidden>×</button></div>
   <div class="tools"><button id="hidedone" aria-pressed="false"></button><button id="editmode" aria-pressed="false">✎ בחירה: העברה / מחיקה / אין צורך</button></div>
 
+  <details class="settings">
+    <summary>⚙ איפוס</summary>
+    <div class="srow"><div class="lbl"><b>לאפס את מה שנארז</b><span>מנקה סימונים וכמויות. העריכות והפריטים שהוספת נשארים.</span></div><button class="danger" data-act="resetpacked">איפוס</button></div>
+    <div class="srow"><div class="lbl"><b>להחזיר את הרשימה למקור</b><span>מבטל עריכות, מחיקות, פריטים שהוספת וסימוני ״אין צורך״.</span></div><button class="danger" data-act="resetlist">החזרה</button></div>
+    <div class="srow" id="restorerow" hidden><div class="lbl"><b>פריטים שהוסרו</b><span id="restoretxt"></span></div><button data-act="restore">להחזיר אותם</button></div>
+    <div class="srow"><div class="lbl"><b>לאפס הכול</b><span>מוחק גם את היעד, התאריכים וכל מה שעשית. חוזר לרשימה הריקה.</span></div><button class="danger" data-act="wipe">איפוס מלא</button></div>
+  </details>
+
   <details class="alerts">
     <summary>5 דברים שכדאי לבדוק לפני שאורזים</summary>
     <div class="alert"><h4>ויזה → ESTA<span class="tag fact">עובדה</span></h4>ישראלים נכנסים לארה״ב בפטור מוויזה (מאז אוקטובר 2023), אבל צריך ESTA מאושר לפני הטיסה. להגיש רק באתר הרשמי esta.cbp.dhs.gov. שווה לוודא שהכללים לא השתנו.</div>
@@ -273,13 +281,6 @@ details.settings[open] summary::after{content:"－"}
     <button type="submit">הוספה</button>
   </form>
 
-  <details class="settings">
-    <summary>איפוס</summary>
-    <div class="srow"><div class="lbl"><b>לאפס את מה שנארז</b><span>מנקה סימונים וכמויות. העריכות והפריטים שהוספת נשארים.</span></div><button class="danger" data-act="resetpacked">איפוס</button></div>
-    <div class="srow"><div class="lbl"><b>להחזיר את הרשימה למקור</b><span>מבטל עריכות, מחיקות, פריטים שהוספת וסימוני ״אין צורך״.</span></div><button class="danger" data-act="resetlist">החזרה</button></div>
-    <div class="srow" id="restorerow" hidden><div class="lbl"><b>פריטים שהוסרו</b><span id="restoretxt"></span></div><button data-act="restore">להחזיר אותם</button></div>
-    <div class="srow"><div class="lbl"><b>לאפס הכול</b><span>מוחק גם את היעד, התאריכים וכל מה שעשית. חוזר לרשימה הריקה.</span></div><button class="danger" data-act="wipe">איפוס מלא</button></div>
-  </details>
 
   <div class="foot">
     <span id="sync">נשמר במכשיר הזה</span>
@@ -877,7 +878,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "3.0";
+const VERSION = "3.1";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 lsLoad(); render();
