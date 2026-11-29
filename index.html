@@ -444,8 +444,7 @@ const BASE = [
  I("t36","להדפיס ביטוח נסיעות","t","later","הדפסות"),
  I("t37","להדפיס צילום דרכון","t","later","הדפסות"),
  I("t40","צ׳ק־אין אונליין","t","last","ערב לפני","","נפתח בדרך כלל 24 שעות לפני"),
- I("t41","להטעין מחשבים","t","last","ערב לפני"),
- I("t42","להטעין מטען נייד, מצלמה ושעון","t","last","ערב לפני"),
+ I("t41","להטעין את כל המכשירים","t","last","ערב לפני","","לפטופ, פלאפון, אייפד, אוזניות, שעון, מטען נייד, IQOS"),
  I("t43","לשקול את המזוודה","t","last","ערב לפני","","ברוב הכרטיסים עד 23 ק״ג — לבדוק בכרטיס שלך"),
  I("t50","לכבות מזגן, דוד ואורות","t","last","יציאה מהבית","door"),
  I("t51","לנעול חלונות ודלת","t","last","יציאה מהבית","door"),
@@ -875,7 +874,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "2.7";
+const VERSION = "2.8";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 lsLoad(); render();
