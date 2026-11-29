@@ -171,10 +171,10 @@ mark{background:#F5C40066;color:inherit;border-radius:2px}
 .packed{width:40px;text-align:center;font-family:"Karantina",sans-serif;font-weight:700;font-size:28px;line-height:1;border:0;border-bottom:1.5px dashed var(--line);background:transparent;color:var(--ink);padding:0;-moz-appearance:textfield}
 .packed::-webkit-outer-spin-button,.packed::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .packed:focus{outline:none;border-bottom-color:var(--c)}
-.grpwrap{position:relative;margin:4px 0 0}
-.grpwrap::after{content:"▾";position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
-.grpwrap select{width:100%;appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;font-size:15.5px;font-weight:600;color:var(--ink)}
-.grpwrap select:focus{border-color:var(--ink);outline:none}
+.groups{display:flex;gap:7px;overflow-x:auto;padding:2px 0 6px;scrollbar-width:none}
+.groups::-webkit-scrollbar{display:none}
+.groups button{flex:0 0 auto;border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:5px 12px;font-size:14.5px;font-weight:600;white-space:nowrap}
+.groups button[aria-pressed="true"]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
 .status{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:6px 0 4px;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
 .status button{border:0;background:var(--paper);padding:8px 4px;font-weight:700;font-size:15px;border-inline-start:1.5px solid var(--ink)}
 .status button:first-child{border-inline-start:0}
@@ -263,7 +263,7 @@ details.settings[open] summary::after{content:"－"}
 
   <nav class="phases" id="phases" aria-label="שלב"></nav>
   <nav class="bags" id="bags" aria-label="איפה זה נארז"></nav>
-  <div class="grpwrap"><select id="grp" aria-label="קטגוריה"></select></div>
+  <nav class="groups" id="grp" aria-label="קטגוריה"></nav>
   <nav class="status" id="status" aria-label="מה נארז"></nav>
   <div class="search"><input id="q" type="search" placeholder="🔍 חיפוש פריט…" aria-label="חיפוש" autocomplete="off"><button id="qclear" aria-label="ניקוי חיפוש" hidden>×</button></div>
   <div class="tools"><button id="hidedone" aria-pressed="false"></button><button id="editmode" aria-pressed="false">✎ בחירה: העברה / מחיקה / אין צורך</button></div>
@@ -356,16 +356,16 @@ const BASE = [
  I("s40","שקיות","s","now","ציוד כללי","","",5),
  I("s41","שקיות ריקות","s","now","ציוד כללי","","לכביסה מלוכלכת ולקניות בדרך חזרה",3),
  I("s42","טרולי","s","now","ציוד כללי","","",1),
- I("e1","מטען גדול, 8 יציאות","s","now","אלקטרוניקה למזוודה","","4 יציאות USB-C ו־4 USB רגיל. הבסיס בחדר — מטעין את הכול בבת אחת",1),
- I("s65","מטען לפטופ, תקע אמריקאי","s","now","אלקטרוניקה למזוודה","","בלי מתאם. נשאר במקום קבוע",1),
- I("s61","מטען לשעון","s","last","אלקטרוניקה למזוודה","","נכנס ליציאת USB-C במטען הגדול",1),
- I("e2","ראש עם חור USB-C אחד","s","now","אלקטרוניקה למזוודה","","הקטן",1),
- I("e3","ראש עם חור USB אחד","s","now","אלקטרוניקה למזוודה","","הלבן המעוגל",1),
- I("e4","כבל USB ל־USB-C שני","s","now","אלקטרוניקה למזוודה","","לאייפד בלילה",1),
- I("s50","מתאם ישראלי → אמריקאי","s","now","אלקטרוניקה למזוודה","","בארה״ב שקע A/B ו־120V. רוב המטענים תומכים 100–240V — להציץ על המדבקה",2),
- I("s52","מפצל ישראלי","s","now","אלקטרוניקה למזוודה","","עם מתאם אחד כל התקעים הישראליים עובדים",1),
- I("s55","מטען לרכב","s","now","אלקטרוניקה למזוודה","","",1),
- I("s56","מעמד לפלאפון","s","now","אלקטרוניקה למזוודה","","לניווט ברכב",1),
+ I("e1","מטען גדול, 8 יציאות","s","now","אלקטרוניקה","","4 יציאות USB-C ו־4 USB רגיל. הבסיס בחדר — מטעין את הכול בבת אחת",1),
+ I("s65","מטען לפטופ, תקע אמריקאי","s","now","אלקטרוניקה","","בלי מתאם. נשאר במקום קבוע",1),
+ I("s61","מטען לשעון","s","last","אלקטרוניקה","","נכנס ליציאת USB-C במטען הגדול",1),
+ I("e2","ראש עם חור USB-C אחד","s","now","אלקטרוניקה","","הקטן",1),
+ I("e3","ראש עם חור USB אחד","s","now","אלקטרוניקה","","הלבן המעוגל",1),
+ I("e4","כבל USB ל־USB-C שני","s","now","אלקטרוניקה","","לאייפד בלילה",1),
+ I("s50","מתאם ישראלי → אמריקאי","s","now","אלקטרוניקה","","בארה״ב שקע A/B ו־120V. רוב המטענים תומכים 100–240V — להציץ על המדבקה",2),
+ I("s52","מפצל ישראלי","s","now","אלקטרוניקה","","עם מתאם אחד כל התקעים הישראליים עובדים",1),
+ I("s55","מטען לרכב","s","now","אלקטרוניקה","","",1),
+ I("s56","מעמד לפלאפון","s","now","אלקטרוניקה","","לניווט ברכב",1),
  I("s70","קרם הגנה (בקבוק גדול)","r","now","רחצה וטיפוח","","",1),
  I("s71","אלוורה","r","now","רחצה וטיפוח","","",1),
  I("s72","בושם","r","now","רחצה וטיפוח","","",1),
@@ -392,15 +392,15 @@ const BASE = [
  I("s100","משחה לשפשפות","r","now","עזרה ראשונה ותרופות","","",1),
  I("s101","משחת שרירים","r","now","עזרה ראשונה ותרופות","","",1),
  I("s102","משחה נגד כוויות","r","now","עזרה ראשונה ותרופות","","",1),
- I("b1","לפטופ","b","last","מחשבים ומסכים","door","",1),
- I("b3","פלאפון","b","last","מחשבים ומסכים","door","",1),
- I("b4","אייפד","b","last","מחשבים ומסכים","","",1),
- I("b5","אוזניות","b","last","מחשבים ומסכים","","Micro USB",1),
- I("b10","מטען נייד","b","last","טעינה וכבלים","carry door","סוללת ליתיום — אסור במזוודה. בטיסה אולי אסור להשתמש בו, לבדוק מול אל על",1),
- I("b11","מטען הלפטופ","b","last","טעינה וכבלים","","עולה לטיסה. גם לעבודה באוויר וגם אם המזוודה מתעכבת",1),
- I("b12","ראש עם 2 חורי USB","b","last","טעינה וכבלים","","המרובע הלבן. מטעין פלאפון ואוזניות ביחד משקע אחד",1),
- I("b23","כבל USB ל־USB-C","b","now","טעינה וכבלים","","פלאפון ואייפד",1),
- I("b24","כבל USB ל־Micro","b","now","טעינה וכבלים","","לאוזניות",1),
+ I("b1","לפטופ","b","last","אלקטרוניקה","door","",1),
+ I("b3","פלאפון","b","last","אלקטרוניקה","door","",1),
+ I("b4","אייפד","b","last","אלקטרוניקה","","",1),
+ I("b5","אוזניות","b","last","אלקטרוניקה","","Micro USB",1),
+ I("b10","מטען נייד","b","last","אלקטרוניקה","carry door","סוללת ליתיום — אסור במזוודה. בטיסה אולי אסור להשתמש בו, לבדוק מול אל על",1),
+ I("b11","מטען הלפטופ","b","last","אלקטרוניקה","","עולה לטיסה. גם לעבודה באוויר וגם אם המזוודה מתעכבת",1),
+ I("b12","ראש עם 2 חורי USB","b","last","אלקטרוניקה","","המרובע הלבן. מטעין פלאפון ואוזניות ביחד משקע אחד",1),
+ I("b23","כבל USB ל־USB-C","b","now","אלקטרוניקה","","פלאפון ואייפד",1),
+ I("b24","כבל USB ל־Micro","b","now","אלקטרוניקה","","לאוזניות",1),
  I("b46","משקפי שמש","b","last","לטיסה עצמה","","",1),
  I("b60","סיגריות","b","last","עישון","","",5,"קופסאות"),
  I("b61","IQOS + מטען","b","last","עישון","carry","",1),
@@ -491,7 +491,7 @@ function normalize(s){
   const o = Object.assign(blank(), s || {});
   if(o.date && !o.dep){ o.dep = o.date; } delete o.date;
   // old custom items had no qty
-  o.custom = (o.custom||[]).map(c => ({q:QTY_BAGS.includes(c.b)?1:null, ...c, g: (c.g==="טעינה"||c.g==="כבלים וראשים") ? "טעינה וכבלים" : c.g}));
+  o.custom = (o.custom||[]).map(c => ({q:QTY_BAGS.includes(c.b)?1:null, ...c, g: ["טעינה","כבלים וראשים","טעינה וכבלים","אלקטרוניקה למזוודה","מחשבים ומסכים"].includes(c.g) ? "אלקטרוניקה" : c.g}));
   // v3.3: ids s70-s73 were briefly reused by chargers; drop the edits that bug created
   if(!o.fix33){ ["s70","s71","s72","s73"].forEach(id=>{ delete o.edits[id]; delete o.skip[id]; delete o.hidden[id]; delete o.packed[id]; delete o.checked[id]; }); o.fix33 = true; }
   return o;
@@ -563,8 +563,8 @@ function renderNav(){
   const inBag = items.filter(x=>(ui.phase==="all"||x.p===ui.phase)&&(ui.bag==="all"||x.b===ui.bag));
   const groups = [...new Set(inBag.map(x=>x.g))];
   if(ui.group!=="all" && !groups.includes(ui.group)) ui.group = "all";
-  $("#grp").innerHTML = `<option value="all">כל הקטגוריות · ${inBag.filter(x=>!x.closed).length}</option>` +
-    groups.map(g=>`<option value="${esc(g)}"${ui.group===g?" selected":""}>${esc(g)} · ${inBag.filter(x=>x.g===g&&!x.closed).length}</option>`).join("");
+  $("#grp").innerHTML = `<button data-group="all" aria-pressed="${ui.group==="all"}">הכול · ${inBag.filter(x=>!x.closed).length}</button>` +
+    groups.map(g=>`<button data-group="${esc(g)}" aria-pressed="${ui.group===g}">${esc(g)} · ${inBag.filter(x=>x.g===g&&!x.closed).length}</button>`).join("");
   const scope = inBag.filter(x=>ui.group==="all"||x.g===ui.group);
   const nl = scope.filter(x=>!x.closed).length, nd = scope.filter(x=>x.done).length, ns = scope.filter(x=>x.skip).length;
   $("#status").innerHTML = [["left",`הרשימה · נשאר ${nl}`],["done",`נארז · ${nd}${ns?` · ${ns} לא צריך`:""}`]]
@@ -751,6 +751,7 @@ document.addEventListener("click", e=>{
   const t = e.target;
   let el;
   if(el = t.closest("button[data-phase]")){ keep.clear(); ui.phase = el.dataset.phase; saveUI(); renderNav(); renderList(); return; }
+  if(el = t.closest("button[data-group]")){ keep.clear(); ui.group = el.dataset.group; saveUI(); render(); return; }
   if(el = t.closest("button[data-status]")){ keep.clear(); ui.status = el.dataset.status; saveUI(); renderNav(); renderList(); return; }
   if(el = t.closest("button[data-bag]")){ keep.clear(); ui.bag = el.dataset.bag; saveUI(); renderNav(); renderList(); return; }
   if(el = t.closest(".chk")){
@@ -803,7 +804,6 @@ document.addEventListener("keydown", e=>{
 });
 document.addEventListener("change", e=>{
   const t = e.target;
-  if(t.id==="grp"){ ui.group = t.value; keep.clear(); saveUI(); render(); return; }
   if(t.matches("[data-packed]")){ const v = parseInt(t.value,10); setPacked(t.dataset.packed, isNaN(v)?0:v); persist(); render(); return; }
   if(t.matches("[data-plan]")){ const v = parseInt(t.value,10); if(!isNaN(v)) setPlan(t.dataset.plan, v); persist(); render(); }
 });
@@ -888,7 +888,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "3.9";
+const VERSION = "4.0";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 (function(){const c={};BASE.forEach(x=>c[x.id]=(c[x.id]||0)+1);const d=Object.keys(c).filter(k=>c[k]>1);if(d.length)console.warn("duplicate item ids:",d);})();
