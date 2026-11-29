@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>ליסבון · סביליה · אלגרבה — 30.12–6.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E7ECF1; --paper:#FFFFFF; --ink:#16202E; --muted:#5B6778; --line:#CFD7E0; --soft:#F1F4F7;
+  --board:#131C28; --sign:#F5C400;
+  --lis:#2E5E8C; --ale:#6B4FA0; --sev:#C2410C; --alg:#0F7C7C; --warn:#B45309; --ok:#3F7D4E;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E141C; --paper:#17202C; --ink:#E6ECF2; --muted:#98A5B4; --line:#2A3746; --soft:#1E2936;
+    --board:#080C12; --lis:#6FA3D6; --ale:#A98BE0; --sev:#F08A5D; --alg:#5CC6C0; --warn:#F2A541; --ok:#78B98A;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Assistant",system-ui,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px 80px}
+.board{background:var(--board);color:var(--sign);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 18px;border-radius:0 0 22px 22px;margin:0 -14px}
+.route{font-family:"Karantina","Assistant",sans-serif;font-weight:700;font-size:44px;line-height:1.05;margin:0}
+.sub{color:#C9C2A2;font-size:15px;margin-top:4px}
+.flights{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.fl{border:1px solid #F5C40040;border-radius:12px;padding:8px 10px}
+.fl small{display:block;color:#C9C2A2;font-size:12.5px}
+.fl b{display:block;font-family:"Karantina",sans-serif;font-size:30px;line-height:1;direction:ltr;text-align:right}
+.fl span{font-size:13.5px;color:#E9E3C4}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.legend span{font-size:13px;color:#fff;border-radius:999px;padding:2px 10px;background:var(--c)}
+h2{font-family:"Karantina",sans-serif;font-size:38px;line-height:1;margin:26px 0 8px}
+.note{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;position:relative}
+.day::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--c)}
+.dhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 16px 2px 14px}
+.dhead .date{font-family:"Karantina",sans-serif;font-size:28px;line-height:1;color:var(--c)}
+.dhead .place{font-weight:700;font-size:16px}
+.drive{margin:2px 16px 0 14px;font-size:14px;color:var(--muted)}
+.day ul{margin:6px 0 12px;padding-inline-start:34px;padding-inline-end:16px}
+.day li{margin:2px 0}
+.sleep{display:inline-block;margin:0 16px 12px 14px;font-size:13.5px;font-weight:700;color:var(--c);border:1px solid currentColor;border-radius:6px;padding:0 8px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 0}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .dot{flex:0 0 12px;height:12px;border-radius:50%;background:var(--c);margin-top:7px}
+.row b{display:block}
+.row .m{font-size:14px;color:var(--muted)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 14px;border-top:1px solid var(--line);cursor:pointer}
+.chk:first-child{border-top:0}
+.chk input{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok);flex:0 0 auto}
+.chk input:checked + span{text-decoration:line-through;color:var(--muted)}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-inline-start:6px;vertical-align:2px;background:#B4530922;color:var(--warn)}
+.foot{margin-top:26px;font-size:13px;color:var(--muted);text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header class="board">
+  <h1 class="route">ליסבון · אלנטז׳ו · סביליה · אלגרבה</h1>
+  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027</div>
+  <div class="flights">
+    <div class="fl"><small>הלוך · רביעי 30.12</small><b>13:40 → 17:50</b><span>תל אביב ← ליסבון</span></div>
+    <div class="fl"><small>חזור · רביעי 6.1</small><b>19:15 → 02:30</b><span>ליסבון ← תל אביב (7.1)</span></div>
+  </div>
+  <div class="legend">
+    <span style="--c:var(--lis)">ליסבון 2</span>
+    <span style="--c:var(--ale)">אלנטז׳ו 1</span>
+    <span style="--c:var(--sev)">סביליה 2</span>
+    <span style="--c:var(--alg)">אלגרבה 2</span>
+  </div>
+</header>
+
+<h2>יום אחרי יום</h2>
+<p class="note">הימים מתחילים ב־11:00–12:00, ומחשיך בסביבות 17:30. זמני הנסיעה הם הערכה, בלי עצירות. בספרד השעון שעה קדימה.</p>
+
+<article class="day" style="--c:var(--lis)">
+  <div class="dhead"><span class="date">רביעי 30.12</span><span class="place">ליסבון</span></div>
+  <ul><li>נחיתה ב־17:50 ומונית לעיר, בלי רכב</li><li>ארוחת ערב בפרינסיפה ריאל או בשיאדו</li></ul>
+  <span class="sleep">לינה: ליסבון</span>
+</article>
+
+<article class="day" style="--c:var(--lis)">
+  <div class="dhead"><span class="date">חמישי 31.12</span><span class="place">ליסבון · ערב השנה החדשה</span></div>
+  <ul><li>צהריים מאוחרים, אלפמה ותצפיות</li><li>ארוחת חג או ערב פאדו</li><li>חצות: זיקוקים בפראסה דו קומרסיו</li></ul>
+  <span class="sleep">לינה: ליסבון</span>
+</article>
+
+<article class="day" style="--c:var(--ale)">
+  <div class="dhead"><span class="date">שישי 1.1</span><span class="place">אלנטז׳ו</span></div>
+  <div class="drive">🚗 איסוף רכב בשדה ← אלנטז׳ו, כשעה וחצי</div>
+  <ul><li>יום חג רגוע באחוזת יין, וארוחה במקום</li><li>שקיעה בכפר המבוצר מונסראז</li></ul>
+  <span class="sleep">לינה: אחוזה באלנטז׳ו</span>
+</article>
+
+<article class="day" style="--c:var(--sev)">
+  <div class="dhead"><span class="date">שבת 2.1</span><span class="place">סביליה</span></div>
+  <div class="drive">🚗 אלנטז׳ו ← סביליה, כ־3 שעות</div>
+  <ul><li>הערב הגדול: טאפאס בטריאנה ובסנטה קרוז</li><li>מופע פלמנקו</li></ul>
+  <span class="sleep">לינה: סביליה</span>
+</article>
+
+<article class="day" style="--c:var(--sev)">
+  <div class="dhead"><span class="date">ראשון 3.1</span><span class="place">סביליה</span></div>
+  <ul><li>האלקסר (כרטיסים מראש)</li><li>צהריים מאוחרים וטיול בעיר העתיקה</li><li>ברים באלפלפה</li></ul>
+  <span class="sleep">לינה: סביליה</span>
+</article>
+
+<article class="day" style="--c:var(--alg)">
+  <div class="dhead"><span class="date">שני 4.1</span><span class="place">אלגרבה</span></div>
+  <div class="drive">🚗 סביליה ← אלגרבה, כשעתיים ורבע</div>
+  <ul><li>צ׳ק־אין בריזורט וספא</li><li>שקיעה על הצוקים</li></ul>
+  <span class="sleep">לינה: ריזורט באלגרבה</span>
+</article>
+
+<article class="day" style="--c:var(--alg)">
+  <div class="dhead"><span class="date">שלישי 5.1</span><span class="place">אלגרבה</span></div>
+  <ul><li>מסלול הצוקים באלגר סקו ותצפית לבנגיל</li><li>צהריים של דגים טריים</li><li>ספא</li></ul>
+  <span class="sleep">לינה: ריזורט באלגרבה</span>
+</article>
+
+<article class="day" style="--c:var(--lis)">
+  <div class="dhead"><span class="date">רביעי 6.1</span><span class="place">חזרה</span></div>
+  <div class="drive">🚗 אלגרבה ← שדה ליסבון, כשעתיים וחצי. יוצאים בסביבות 12:00</div>
+  <ul><li>החזרת רכב בשדה</li><li>טיסה ב־19:15</li></ul>
+</article>
+
+<h2>מלונות</h2>
+<p class="note">מועמדים בלבד, עוד לא הוזמנו. לבדוק שהמלון פתוח בינואר, שהבריכה מחוממת ושיש ביטול חינם.</p>
+<div class="card">
+  <div class="row" style="--c:var(--lis)"><i class="dot"></i><div><b>ליסבון · 30–31.12</b><span class="m">Bairro Alto Hotel · Verride Palácio Santa Catarina</span></div></div>
+  <div class="row" style="--c:var(--ale)"><i class="dot"></i><div><b>אלנטז׳ו · 1.1</b><span class="m">São Lourenço do Barrocal · Convento do Espinheiro. מסעדה במקום, כי זה יום חג</span></div></div>
+  <div class="row" style="--c:var(--sev)"><i class="dot"></i><div><b>סביליה · 2–3.1</b><span class="m">Hotel Alfonso XIII · Mercer Sevilla. חניה לרכב</span></div></div>
+  <div class="row" style="--c:var(--alg)"><i class="dot"></i><div><b>אלגרבה · 4–5.1</b><span class="m">Vila Vita Parc · Pine Cliffs (Ritz-Carlton). בריכה מחוממת וספא</span></div></div>
+</div>
+
+<h2>מה להזמין</h2>
+<div class="card" id="todo">
+  <label class="chk"><input type="checkbox" data-k="flights" checked><span>טיסות</span></label>
+  <label class="chk"><input type="checkbox" data-k="hotels"><span>מלונות לארבע התחנות, עם ביטול חינם</span></label>
+  <label class="chk"><input type="checkbox" data-k="car"><span>רכב: איסוף ב־1.1 והחזרה ב־6.1 בשדה ליסבון. לוודא שהדלפק פתוח בחג, אישור לנסוע לספרד, ומשדר Via Verde לאגרות</span></label>
+  <label class="chk"><input type="checkbox" data-k="nye"><span>מסעדה לערב השנה החדשה בליסבון</span></label>
+  <label class="chk"><input type="checkbox" data-k="alcazar"><span>כרטיסים לאלקסר בסביליה ל־3.1</span></label>
+  <label class="chk"><input type="checkbox" data-k="flamenco"><span>מופע פלמנקו בסביליה ל־2.1</span></label>
+  <label class="chk"><input type="checkbox" data-k="ins"><span>ביטוח נסיעות</span></label>
+</div>
+
+<h2>לדעת</h2>
+<div class="card">
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div>1.1 הוא חג. רוב המקומות סגורים, וגם היקבים באלנטז׳ו. האחוזה עצמה היא המטרה.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div>בסביליה הערב הגדול הוא שבת 2.1. בראשון בערב חלק מהברים סגורים<span class="tag">הערכה</span></div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div>בחורף העיירות באלגרבה שקטות, והריזורט הוא העיקר.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div>מזג אוויר: סביליה ואלגרבה 16–18 ביום, ליסבון כ־15, אלנטז׳ו כ־14. בלילה 4–8<span class="tag">ממוצעים</span></div></div>
+</div>
+
+<div class="foot">עודכן 29.11.2026</div>
+</div>
+<script>
+(function(){
+  var KEY='lisbon2027-todo', s={};
+  try{ s=JSON.parse(localStorage.getItem(KEY)||'{}'); }catch(e){ s={}; }
+  document.querySelectorAll('#todo input').forEach(function(cb){
+    var k=cb.dataset.k;
+    if(k in s) cb.checked=!!s[k];
+    cb.addEventListener('change',function(){
+      s[k]=cb.checked;
+      try{ localStorage.setItem(KEY,JSON.stringify(s)); }catch(e){}
+    });
+  });
+})();
+</script>
+</body>
+</html>
