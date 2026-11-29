@@ -37,7 +37,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 .legend span{font-size:13px;color:#fff;border-radius:999px;padding:2px 10px;background:var(--c)}
 .sync{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#C9C2A2}
 .sync i{width:9px;height:9px;border-radius:50%;background:#777;flex:0 0 auto}
-.sync.ok i{background:#5BD17A}.sync.local i{background:var(--sign)}.sync.err i{background:#F97066}
+.sync.ok i{background:#5BD17A}.sync.local i{display:none}.sync.err i{background:#F97066}
 .sync button{margin-inline-start:auto;background:none;border:1px solid #F5C40055;color:var(--sign);border-radius:999px;padding:2px 12px;font-size:13px;cursor:pointer}
 .count{font-family:"Karantina",sans-serif;font-size:26px;color:var(--sign);margin-top:8px}
 h2{font-family:"Karantina",sans-serif;font-size:38px;line-height:1;margin:26px 0 8px;display:flex;align-items:baseline;gap:10px}
@@ -140,7 +140,7 @@ body:not(.t-plan) .route{font-size:32px}
     <span style="--c:var(--sev)">סביליה 2</span>
     <span style="--c:var(--alg)">אלגרבה 2</span>
   </div>
-  <div class="sync" id="sync"><i></i><span id="syncTxt">טוען…</span><button id="setBtn" type="button">⚙ הגדרות</button></div>
+  <div class="sync" id="sync"><i></i><span id="syncTxt">טוען…</span><button id="setBtn" type="button">⚙ שם</button></div>
 </header>
 
 <!-- ============ מסלול ============ -->
@@ -317,7 +317,7 @@ function applyRemote(remote){
   lsSet(P+'doc',doc); render();
 }
 function flush(){
-  if(!cfg.api||!cfg.key){ setSync('local','שמור רק בטלפון הזה. כדי לשתף, פתחו את ההגדרות'); return; }
+  if(!cfg.api||!cfg.key){ setSync('local','נשמר בטלפון הזה'+(cfg.name?' · '+cfg.name:'')); return; }
   if(busy)return; busy=true;
   var sending=queue.slice();
   var p=sending.length?api('POST',{items:sending}):api('GET');
@@ -531,10 +531,7 @@ function openSettings(){
   editing=null;
   form.innerHTML='<h3>הגדרות</h3>'+
     f('השם שלך (כך יופיע ליד מה שתוסיפו)',inp('name',cfg.name,'autocomplete="off"'))+'<div class="quick" id="qn"><button type="button">נועם</button></div>'+
-    f('כתובת השרת',inp('api',cfg.api,'type="url" inputmode="url" placeholder="https://trip-sync.….workers.dev"'))+
-    f('קוד סנכרון',inp('key',cfg.key,'type="password" autocomplete="off"'))+
-    '<p class="hint">"שליחת קישור" יוצר קישור עם הכתובת והקוד. שלחו אותו רק לאשתך: מי שמחזיק בו יכול לקרוא ולערוך.</p>'+
-    '<div class="acts"><button type="button" class="btn" id="shareBtn">שליחת קישור</button><button type="button" class="btn pri" id="saveSet">שמירה</button></div>';
+    '<div class="acts"><button type="button" class="btn pri" id="saveSet">שמירה</button></div>';
   dlg.showModal();
 }
 document.getElementById('setBtn').addEventListener('click',openSettings);
@@ -542,8 +539,6 @@ form.addEventListener('click',function(e){
   if(e.target.closest&&e.target.closest('#qn')&&e.target.tagName==='BUTTON'){form.querySelector('[name=name]').value=e.target.textContent;}
   if(e.target.id==='saveSet'){
     cfg.name=form.querySelector('[name=name]').value.trim();
-    cfg.api=form.querySelector('[name=api]').value.trim();
-    cfg.key=form.querySelector('[name=key]').value.trim();
     lsSet(P+'cfg',cfg); dlg.close(); render(); flush(); toast('נשמר');
   }
   if(e.target.id==='shareBtn'){
