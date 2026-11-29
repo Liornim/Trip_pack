@@ -539,8 +539,8 @@ function renderBoard(){
   const err = $("#err"); err.hidden = !c.bad; err.textContent = c.bad ? "תאריך החזרה לפני תאריך היציאה" : "";
   const items = allItems();
   $("#meters").innerHTML = Object.entries(BAGS).map(([k,v])=>{
-    const its = items.filter(x=>x.b===k), done = its.filter(x=>x.closed).length;
-    const pct = its.length ? Math.round(done/its.length*100) : 0;
+    const its = items.filter(x=>x.b===k && !x.skip), done = its.filter(x=>x.done).length;
+    const pct = its.length ? Math.round(done/its.length*100) : 100;
     return `<div class="meter"><b>${pct}%</b>${v.name}<div class="bar"><i style="width:${pct}%"></i></div></div>`;
   }).join("");
 }
@@ -644,7 +644,7 @@ function renderList(){
       const ph = ui.phase!=="all" ? ui.phase : mostPhase(all);
       const add = ui.status==="done" ? "" : `<form class="gadd" data-addbag="${k}" data-addgroup="${esc(g)}" data-addphase="${ph}" autocomplete="off"><input class="t" placeholder="+ להוסיף ל${esc(g)}" aria-label="פריט חדש ב${esc(g)}">${QTY_BAGS.includes(k)?'<input class="n" type="number" inputmode="numeric" min="0" value="1" aria-label="כמות">':""}<button>הוספה</button></form>`;
       const selAll = ui.del ? ` <button class="selgroup" data-selgroup="${gi.map(x=>x.id).join(",")}">${gi.every(x=>selected.has(x.id))?"לבטל בחירה":"לבחור הכול"}</button>` : "";
-      html += `<div class="group"><h3><span>${esc(g)}${selAll}</span><span>${all.filter(x=>x.closed).length}/${all.length}</span></h3><div class="items">${gi.map(itemHTML).join("")}${add}</div></div>`;
+      html += `<div class="group"><h3><span>${esc(g)}${selAll}</span><span>${all.filter(x=>x.done).length}/${all.filter(x=>!x.skip).length}</span></h3><div class="items">${gi.map(itemHTML).join("")}${add}</div></div>`;
     }
     html += `</section>`;
   }
@@ -877,7 +877,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "3.7";
+const VERSION = "3.8";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 (function(){const c={};BASE.forEach(x=>c[x.id]=(c[x.id]||0)+1);const d=Object.keys(c).filter(k=>c[k]>1);if(d.length)console.warn("duplicate item ids:",d);})();
