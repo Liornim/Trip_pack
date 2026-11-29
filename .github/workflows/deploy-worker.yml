@@ -1,0 +1,46 @@
+name: deploy-worker
+
+on:
+  push:
+    branches: [main]
+    paths: ['worker/**', '.github/workflows/deploy-worker.yml']
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: worker
+    env:
+      CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+      CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Install wrangler
+        run: npm i -g wrangler@4
+
+      - name: Find or create KV namespace
+        run: |
+          ID=$(wrangler kv namespace list | node kv-id.js)
+          if [ -z "$ID" ]; then
+            wrangler kv namespace create trip-sync-TRIP
+            ID=$(wrangler kv namespace list | node kv-id.js)
+          fi
+          test -n "$ID"
+          sed -i "s/__KV_ID__/$ID/" wrangler.toml
+          echo "KV namespace: $ID"
+
+      - name: Deploy
+        run: wrangler deploy
+
+      - name: Set passcode
+        env:
+          TRIP_PASSCODE: ${{ secrets.TRIP_PASSCODE }}
+        run: |
+          test -n "$TRIP_PASSCODE"
+          printf '%s' "$TRIP_PASSCODE" | wrangler secret put PASSCODE

@@ -1,0 +1,9 @@
+name = "trip-sync"
+main = "src/index.js"
+compatibility_date = "2025-01-01"
+workers_dev = true
+
+# The id is filled in by .github/workflows/deploy-worker.yml (it finds or creates the namespace).
+[[kv_namespaces]]
+binding = "TRIP"
+id = "__KV_ID__"
