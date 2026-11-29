@@ -194,7 +194,19 @@ mark{background:#F5C40066;color:inherit;border-radius:2px}
 .add input{flex:1;min-width:0;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:10px 12px}
 .add input.n{flex:0 0 64px;text-align:center}
 .add button{border:1.5px solid var(--ink);background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 16px;font-weight:700}
-.foot{display:flex;justify-content:space-between;align-items:center;margin-top:26px;font-size:14px;color:var(--muted);gap:10px;flex-wrap:wrap}
+details.settings{margin-top:26px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:0 14px}
+details.settings summary{padding:12px 0;font-weight:700;cursor:pointer;list-style:none;display:flex;justify-content:space-between}
+details.settings summary::-webkit-details-marker{display:none}
+details.settings summary::after{content:"＋";color:var(--muted)}
+details.settings[open] summary::after{content:"－"}
+.srow{padding:10px 0;border-top:1px solid var(--line);display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.srow .lbl{flex:1;min-width:150px}
+.srow .lbl b{display:block;font-size:15.5px;color:var(--ink)}
+.srow .lbl span{font-size:13.5px;color:var(--muted)}
+.srow button{border:1.5px solid var(--line);background:var(--soft);border-radius:9px;padding:7px 14px;font-weight:600;font-size:14.5px;color:var(--ink);text-decoration:none}
+.srow button.danger{border-color:#E4572E;color:#E4572E}
+.srow button.armed{background:#E4572E;border-color:#E4572E;color:#fff}
+.foot{display:flex;justify-content:space-between;align-items:center;margin-top:18px;font-size:14px;color:var(--muted);gap:10px;flex-wrap:wrap}
 .foot button{border:0;background:none;color:var(--muted);text-decoration:underline;font-size:14px}
 .foot button.armed{color:#E4572E;font-weight:700}
 
@@ -261,12 +273,17 @@ mark{background:#F5C40066;color:inherit;border-radius:2px}
     <button type="submit">הוספה</button>
   </form>
 
+  <details class="settings">
+    <summary>איפוס</summary>
+    <div class="srow"><div class="lbl"><b>לאפס את מה שנארז</b><span>מנקה סימונים וכמויות. העריכות והפריטים שהוספת נשארים.</span></div><button class="danger" data-act="resetpacked">איפוס</button></div>
+    <div class="srow"><div class="lbl"><b>להחזיר את הרשימה למקור</b><span>מבטל עריכות, מחיקות, פריטים שהוספת וסימוני ״אין צורך״.</span></div><button class="danger" data-act="resetlist">החזרה</button></div>
+    <div class="srow" id="restorerow" hidden><div class="lbl"><b>פריטים שהוסרו</b><span id="restoretxt"></span></div><button data-act="restore">להחזיר אותם</button></div>
+    <div class="srow"><div class="lbl"><b>לאפס הכול</b><span>מוחק גם את היעד, התאריכים וכל מה שעשית. חוזר לרשימה הריקה.</span></div><button class="danger" data-act="wipe">איפוס מלא</button></div>
+  </details>
+
   <div class="foot">
     <span id="sync">נשמר במכשיר הזה</span>
-    <span>
-      <button id="restore" hidden></button>
-      <button id="reset">לאפס את מה שנארז</button>
-    </span>
+    <span>גרסה <span id="ver2"></span></span>
   </div>
 </div>
 
@@ -563,8 +580,8 @@ function renderNav(){
   const nl = scope.filter(x=>!x.done).length, nd = scope.length - nl;
   $("#status").innerHTML = [["left",`הרשימה · נשאר ${nl}`],["done",`נארז · ${nd}`]]
     .map(([k,l])=>`<button data-status="${k}" aria-pressed="${ui.status===k}">${l}</button>`).join("");
-  const nh = Object.keys(state.hidden).length, r = $("#restore");
-  r.hidden = !nh; r.textContent = `להחזיר ${nh} פריטים שהוסרו`;
+  const nh = Object.keys(state.hidden).length, r = $("#restorerow");
+  r.hidden = !nh; $("#restoretxt").textContent = `${nh} פריטים מוסתרים כרגע.`;
 }
 
 function hl(t){
@@ -823,13 +840,26 @@ $("#qclear").addEventListener("click", ()=>{ query = ""; $("#q").value = ""; $("
 $("#hidedone").addEventListener("click", ()=>{ state.hideDone = !state.hideDone; keep.clear(); persist(); render(); });
 $("#editmode").addEventListener("click", ()=>{ ui.del = !ui.del; selected.clear(); editing = null; saveUI(); render(); });
 let armTimer;
-$("#reset").addEventListener("click", e=>{
-  const b = e.currentTarget;
-  if(!b.classList.contains("armed")){ b.classList.add("armed"); b.textContent = "בטוח? ללחוץ שוב"; clearTimeout(armTimer); armTimer = setTimeout(()=>{ b.classList.remove("armed"); b.textContent = "לאפס את מה שנארז"; }, 3000); return; }
-  b.classList.remove("armed"); b.textContent = "לאפס את מה שנארז";
-  state.checked = {}; state.packed = {}; persist(); render();
+function armed(btn, fn, label){
+  if(!btn.classList.contains("armed")){
+    btn.dataset.orig = btn.textContent;
+    btn.classList.add("armed"); btn.textContent = label || "בטוח? ללחוץ שוב";
+    clearTimeout(armTimer); armTimer = setTimeout(()=>{ btn.classList.remove("armed"); btn.textContent = btn.dataset.orig; }, 3000);
+    return;
+  }
+  btn.classList.remove("armed"); btn.textContent = btn.dataset.orig; fn();
+}
+document.addEventListener("click", e=>{
+  const el = e.target.closest("[data-act]"); if(!el) return;
+  const a = el.dataset.act;
+  if(a==="resetpacked") armed(el, ()=>{ state.checked={}; state.packed={}; keep.clear(); persist(); render(); });
+  else if(a==="resetlist") armed(el, ()=>{ state.edits={}; state.hidden={}; state.skip={}; state.custom=[]; keep.clear(); persist(); render(); });
+  else if(a==="restore"){ state.hidden={}; persist(); render(); }
+  else if(a==="wipe") armed(el, ()=>{
+    state = {checked:{}, packed:{}, edits:{}, hidden:{}, skip:{}, custom:[], dest:"", dep:"", ret:"", laundry:false, hideDone:false};
+    keep.clear(); selected.clear(); ui.del=false; query=""; persist(); render();
+  }, "למחוק את הכול? ללחוץ שוב");
 });
-$("#restore").addEventListener("click", ()=>{ state.hidden = {}; persist(); render(); });
 
 /* ---------- door check ---------- */
 let door = {i:0, res:[]};
@@ -865,8 +895,9 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "2.5";
+const VERSION = "2.6";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
+document.getElementById("ver2").textContent = VERSION;
 lsLoad(); render();
 </script>
 </body>
