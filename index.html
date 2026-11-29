@@ -171,6 +171,10 @@ mark{background:#F5C40066;color:inherit;border-radius:2px}
 .packed{width:40px;text-align:center;font-family:"Karantina",sans-serif;font-weight:700;font-size:28px;line-height:1;border:0;border-bottom:1.5px dashed var(--line);background:transparent;color:var(--ink);padding:0;-moz-appearance:textfield}
 .packed::-webkit-outer-spin-button,.packed::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
 .packed:focus{outline:none;border-bottom-color:var(--c)}
+.grpwrap{position:relative;margin:4px 0 0}
+.grpwrap::after{content:"▾";position:absolute;inset-inline-start:12px;top:50%;transform:translateY(-50%);pointer-events:none;color:var(--muted)}
+.grpwrap select{width:100%;appearance:none;-webkit-appearance:none;border:1.5px solid var(--line);background:var(--paper);border-radius:10px;padding:9px 12px;font-size:15.5px;font-weight:600;color:var(--ink)}
+.grpwrap select:focus{border-color:var(--ink);outline:none}
 .status{display:grid;grid-template-columns:repeat(2,1fr);gap:0;margin:6px 0 4px;border:1.5px solid var(--ink);border-radius:10px;overflow:hidden}
 .status button{border:0;background:var(--paper);padding:8px 4px;font-weight:700;font-size:15px;border-inline-start:1.5px solid var(--ink)}
 .status button:first-child{border-inline-start:0}
@@ -259,6 +263,7 @@ details.settings[open] summary::after{content:"－"}
 
   <nav class="phases" id="phases" aria-label="שלב"></nav>
   <nav class="bags" id="bags" aria-label="איפה זה נארז"></nav>
+  <div class="grpwrap"><select id="grp" aria-label="קטגוריה"></select></div>
   <nav class="status" id="status" aria-label="מה נארז"></nav>
   <div class="search"><input id="q" type="search" placeholder="🔍 חיפוש פריט…" aria-label="חיפוש" autocomplete="off"><button id="qclear" aria-label="ניקוי חיפוש" hidden>×</button></div>
   <div class="tools"><button id="hidedone" aria-pressed="false"></button><button id="editmode" aria-pressed="false">✎ בחירה: העברה / מחיקה / אין צורך</button></div>
@@ -474,7 +479,7 @@ function autoQty(x, c){ return typeof x.q === "string" ? RULES[x.q](c) : [x.q, "
 
 /* ---------- state ---------- */
 let state = {checked:{}, packed:{}, edits:{}, hidden:{}, skip:{}, custom:[], dest:"", dep:"", ret:"", laundry:false};
-let ui = {phase:"all", bag:"all", status:"left", del:false};
+let ui = {phase:"all", bag:"all", group:"all", status:"left", del:false};
 let editing = null;
 const selected = new Set();
 let query = "";
@@ -555,7 +560,12 @@ function renderNav(){
       const n = items.filter(x=>x.b===k && (ui.phase==="all"||x.p===ui.phase) && !x.closed).length;
       return `<button data-bag="${k}" style="--c:${v.c}" aria-pressed="${ui.bag===k}"><span class="dot"></span>${v.name} · ${n}</button>`;
     }).join("");
-  const scope = items.filter(x=>(ui.phase==="all"||x.p===ui.phase)&&(ui.bag==="all"||x.b===ui.bag));
+  const inBag = items.filter(x=>(ui.phase==="all"||x.p===ui.phase)&&(ui.bag==="all"||x.b===ui.bag));
+  const groups = [...new Set(inBag.map(x=>x.g))];
+  if(ui.group!=="all" && !groups.includes(ui.group)) ui.group = "all";
+  $("#grp").innerHTML = `<option value="all">כל הקטגוריות · ${inBag.filter(x=>!x.closed).length}</option>` +
+    groups.map(g=>`<option value="${esc(g)}"${ui.group===g?" selected":""}>${esc(g)} · ${inBag.filter(x=>x.g===g&&!x.closed).length}</option>`).join("");
+  const scope = inBag.filter(x=>ui.group==="all"||x.g===ui.group);
   const nl = scope.filter(x=>!x.closed).length, nd = scope.filter(x=>x.done).length, ns = scope.filter(x=>x.skip).length;
   $("#status").innerHTML = [["left",`הרשימה · נשאר ${nl}`],["done",`נארז · ${nd}${ns?` · ${ns} לא צריך`:""}`]]
     .map(([k,l])=>`<button data-status="${k}" aria-pressed="${ui.status===k}">${l}</button>`).join("");
@@ -627,7 +637,7 @@ function renderList(){
     const eb = $("#editbox"); if(eb){ eb.focus(); eb.select(); }
     return;
   }
-  const scope = allItems().filter(x=>(ui.phase==="all"||x.p===ui.phase||keep.has(x.id))&&(ui.bag==="all"||x.b===ui.bag||keep.has(x.id)));
+  const scope = allItems().filter(x=>(ui.phase==="all"||x.p===ui.phase||keep.has(x.id))&&(ui.bag==="all"||x.b===ui.bag||keep.has(x.id))&&(ui.group==="all"||x.g===ui.group||keep.has(x.id)));
   const items = scope.filter(x=> ui.status==="done" ? (x.done || keep.has(x.id)) : (!state.hideDone || !x.closed || keep.has(x.id)));
   if(!items.length){
     const msg = !scope.length ? "אין כאן פריטים לשלב הזה. אפשר להוסיף אחד למטה."
@@ -793,6 +803,7 @@ document.addEventListener("keydown", e=>{
 });
 document.addEventListener("change", e=>{
   const t = e.target;
+  if(t.id==="grp"){ ui.group = t.value; keep.clear(); saveUI(); render(); return; }
   if(t.matches("[data-packed]")){ const v = parseInt(t.value,10); setPacked(t.dataset.packed, isNaN(v)?0:v); persist(); render(); return; }
   if(t.matches("[data-plan]")){ const v = parseInt(t.value,10); if(!isNaN(v)) setPlan(t.dataset.plan, v); persist(); render(); }
 });
@@ -877,7 +888,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "3.8";
+const VERSION = "3.9";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 (function(){const c={};BASE.forEach(x=>c[x.id]=(c[x.id]||0)+1);const d=Object.keys(c).filter(k=>c[k]>1);if(d.length)console.warn("duplicate item ids:",d);})();
