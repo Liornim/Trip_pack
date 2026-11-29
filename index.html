@@ -109,6 +109,8 @@ details.alerts[open] summary::after{content:"－"}
 .name{display:block;width:100%;text-align:start;background:none;border:0;padding:3px 0;font-weight:600;border-radius:4px}
 .name:hover{background:var(--soft)}
 .item.done .name{text-decoration:line-through;color:var(--muted);font-weight:400}
+.item.closed .chk svg{opacity:1;transform:none}
+.item.closed .chk{background:var(--c)}
 .edit-row{display:flex;gap:6px;align-items:center}
 .edit-row input{flex:1;min-width:0;border:1.5px solid var(--c);background:var(--soft);border-radius:8px;padding:5px 8px;font-weight:600}
 .edit-row button{border:0;background:none;color:var(--muted);font-size:14px;padding:4px 2px;white-space:nowrap}
@@ -160,7 +162,7 @@ mark{background:#F5C40066;color:inherit;border-radius:2px}
 #editmode[aria-pressed="true"]{background:#E4572E;border-color:#E4572E;color:#fff}
 
 /* quantity column */
-.qty{flex:0 0 118px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;border-inline-start:1px dashed var(--line);padding-inline-start:8px;margin-inline-start:2px}
+.qty{flex:0 0 102px;display:flex;flex-direction:column;align-items:flex-end;gap:3px;border-inline-start:1px dashed var(--line);padding-inline-start:8px;margin-inline-start:2px}
 .qline{display:flex;align-items:center;gap:5px}
 .qlbl{font-size:11.5px;color:var(--muted);white-space:nowrap}
 .step{display:flex;align-items:center;gap:2px;direction:ltr}
@@ -233,7 +235,7 @@ details.settings[open] summary::after{content:"－"}
 .ov-steps i.y{background:var(--sign)} .ov-steps i.n{background:#E4572E}
 .missing{list-style:none;padding:0;margin:8px 0 0;font-size:20px;color:#fff}
 @media (prefers-reduced-motion:reduce){*{transition:none!important}}
-@media (min-width:600px){.route{font-size:80px}.qty{flex-basis:130px}}
+@media (min-width:600px){.route{font-size:80px}.qty{flex-basis:120px}}
 </style>
 </head>
 <body>
@@ -394,21 +396,7 @@ const BASE = [
  I("b12","ראש עם 2 חורי USB","b","last","טעינה וכבלים","","המרובע הלבן. מטעין פלאפון ואוזניות ביחד משקע אחד",1),
  I("b23","כבל USB ל־USB-C","b","now","טעינה וכבלים","","פלאפון ואייפד",1),
  I("b24","כבל USB ל־Micro","b","now","טעינה וכבלים","","לאוזניות",1),
- I("b40","תרופות קבועות","b","now","לטיסה עצמה","door","בתיק גב, באריזה המקורית. מזוודה יכולה ללכת לאיבוד",1),
- I("b41","כלי כתיבה","b","now","לטיסה עצמה","","",1),
- I("b42","ספר","b","now","לטיסה עצמה","","",1),
- I("b43","מדריך טיול","b","now","לטיסה עצמה","","",1),
- I("b44","מסכות","b","now","לטיסה עצמה","","",1),
- I("b45","כרית צוואר","b","last","לטיסה עצמה","","",1),
  I("b46","משקפי שמש","b","last","לטיסה עצמה","","",1),
- I("b47","משקפי ראייה / עדשות מגע","b","last","לטיסה עצמה","","",1),
- I("b48","מים לעדשות","b","last","לטיסה עצמה","liquid","",1),
- I("b49","דאודרנט קטן","b","last","לטיסה עצמה","liquid","",1),
- I("b50","קרם הגנה קטן","b","last","לטיסה עצמה","liquid","",1),
- I("b51","טישו","b","last","לטיסה עצמה","","",1),
- I("b52","מגבונים לחים","b","last","לטיסה עצמה","","",1),
- I("b53","תחתונים להחלפה","b","last","לטיסה עצמה","","",1),
- I("b54","מעיל כבד","b","last","לטיסה עצמה","wear","ללבוש, לא לארוז",1),
  I("b60","סיגריות","b","last","עישון","","",5,"קופסאות"),
  I("b61","IQOS + מטען","b","last","עישון","carry","",1),
  I("b62","מצית","b","last","עישון","carry","בדרך כלל מותר רק אחד — לבדוק מול חברת התעופה",1),
@@ -460,8 +448,8 @@ const BASE = [
  I("t52","לזרוק זבל ולרוקן את המקרר","t","last","יציאה מהבית"),
  I("t53","מפתחות הבית","t","last","יציאה מהבית","door")
 ];
-const DOOR_ORDER = ["d1","d10","d12","d2","d3","b3","b1","b10","b40","t53","t50","t51"];
-const DOOR_HINT = {d1:"לפתוח את התא ולהסתכל עליו.",b1:"לספור.",b10:"בתיק הגב, לא במזוודה.",b40:"אם אין תרופות קבועות — יש.",b3:"טעון?"};
+const DOOR_ORDER = ["d1","d10","d12","d2","d3","b3","b1","b10","t53","t50","t51"];
+const DOOR_HINT = {d1:"לפתוח את התא ולהסתכל עליו.",b1:"לספור.",b10:"בתיק הגב, לא במזוודה.",b3:"טעון?"};
 
 /* ---------- trip math ---------- */
 function trip(){
@@ -518,8 +506,9 @@ function view(x, c){
   }
   const packed = hasQty ? (state.packed[x.id] ?? (state.checked[x.id] ? plan : 0)) : null;
   const skip = !!state.skip[x.id];
-  const done = skip || (hasQty ? (plan === 0 || packed >= plan) : !!state.checked[x.id]);
-  return {...x, t: e.t || x.t, p: e.p || x.p, b: e.b || x.b, hasQty, plan, auto, why, manual, packed, done, skip, rule: typeof x.q === "string"};
+  const done = !skip && (hasQty ? (plan === 0 || packed >= plan) : !!state.checked[x.id]);
+  const closed = done || skip;
+  return {...x, t: e.t || x.t, p: e.p || x.p, b: e.b || x.b, hasQty, plan, auto, why, manual, packed, done, skip, closed, rule: typeof x.q === "string"};
 }
 function allItems(){
   const c = trip();
@@ -550,7 +539,7 @@ function renderBoard(){
   const err = $("#err"); err.hidden = !c.bad; err.textContent = c.bad ? "תאריך החזרה לפני תאריך היציאה" : "";
   const items = allItems();
   $("#meters").innerHTML = Object.entries(BAGS).map(([k,v])=>{
-    const its = items.filter(x=>x.b===k), done = its.filter(x=>x.done).length;
+    const its = items.filter(x=>x.b===k), done = its.filter(x=>x.closed).length;
     const pct = its.length ? Math.round(done/its.length*100) : 0;
     return `<div class="meter"><b>${pct}%</b>${v.name}<div class="bar"><i style="width:${pct}%"></i></div></div>`;
   }).join("");
@@ -558,17 +547,17 @@ function renderBoard(){
 
 function renderNav(){
   const items = allItems();
-  const left = p => items.filter(x=>(p==="all"||x.p===p) && !x.done).length;
+  const left = p => items.filter(x=>(p==="all"||x.p===p) && !x.closed).length;
   $("#phases").innerHTML = ["all","now","later","last"].map(p=>
     `<button data-phase="${p}" aria-pressed="${ui.phase===p}"><span class="ph-name">${p==="all"?"הכול":PHASES[p]}</span><span class="ph-sub">${left(p)} נשארו</span></button>`).join("");
   $("#bags").innerHTML = `<button data-bag="all" aria-pressed="${ui.bag==="all"}">הכול</button>` +
     Object.entries(BAGS).map(([k,v])=>{
-      const n = items.filter(x=>x.b===k && (ui.phase==="all"||x.p===ui.phase) && !x.done).length;
+      const n = items.filter(x=>x.b===k && (ui.phase==="all"||x.p===ui.phase) && !x.closed).length;
       return `<button data-bag="${k}" style="--c:${v.c}" aria-pressed="${ui.bag===k}"><span class="dot"></span>${v.name} · ${n}</button>`;
     }).join("");
   const scope = items.filter(x=>(ui.phase==="all"||x.p===ui.phase)&&(ui.bag==="all"||x.b===ui.bag));
-  const nl = scope.filter(x=>!x.done).length, nd = scope.length - nl;
-  $("#status").innerHTML = [["left",`הרשימה · נשאר ${nl}`],["done",`נארז · ${nd}`]]
+  const nl = scope.filter(x=>!x.closed).length, nd = scope.filter(x=>x.done).length, ns = scope.filter(x=>x.skip).length;
+  $("#status").innerHTML = [["left",`הרשימה · נשאר ${nl}`],["done",`נארז · ${nd}${ns?` · ${ns} לא צריך`:""}`]]
     .map(([k,l])=>`<button data-status="${k}" aria-pressed="${ui.status===k}">${l}</button>`).join("");
   const nh = Object.keys(state.hidden).length, r = $("#restorerow");
   r.hidden = !nh; $("#restoretxt").textContent = `${nh} פריטים מוסתרים כרגע.`;
@@ -596,25 +585,26 @@ function itemHTML(x){
   if(QTY_BAGS.includes(x.b)) badges.push(`<button class="badge ph" data-flipbag="${x.id}" aria-label="להעביר ל${BAGS[nextBag(x.b)].name}">⇄ ${BAGS[x.b].name}</button>`);
   badges.push(`<button class="badge ph" data-cycle="${x.id}" aria-label="להעביר שלב, עכשיו: ${PHASES[x.p]}">⇄ ${PHASES[x.p]}</button>`);
   const name = editing === x.id
-    ? `<div class="edit-row"><input id="editbox" data-editbox="${x.id}" value="${esc(x.t)}" aria-label="שם הפריט"><button type="button" data-skip="${x.id}">${x.skip?"צריך בכל זאת":"אין צורך"}</button><button type="button" data-remove="${x.id}">מחיקה</button></div><div class="phasepick">${Object.entries(BAGS).map(([k,v])=>`<button type="button" style="--c:${v.c}" data-setbag="${x.id}:${k}" aria-pressed="${x.b===k}">${v.name}</button>`).join("")}</div><div class="phasepick">${Object.entries(PHASES).map(([k,v])=>`<button type="button" data-setphase="${x.id}:${k}" aria-pressed="${x.p===k}">${v}</button>`).join("")}</div>`
+    ? `<div class="edit-row"><input id="editbox" data-editbox="${x.id}" value="${esc(x.t)}" aria-label="שם הפריט"><button type="button" data-skip="${x.id}">${x.skip?"צריך בכל זאת":"אין צורך"}</button><button type="button" data-remove="${x.id}">מחיקה</button></div><div class="phasepick">${Object.entries(BAGS).map(([k,v])=>`<button type="button" style="--c:${v.c}" data-setbag="${x.id}:${k}" aria-pressed="${x.b===k}">${v.name}</button>`).join("")}</div><div class="phasepick">${Object.entries(PHASES).map(([k,v])=>`<button type="button" data-setphase="${x.id}:${k}" aria-pressed="${x.p===k}">${v}</button>`).join("")}</div>${x.hasQty?`<div class="qline" style="margin-top:6px"><span class="qlbl">כמה צריך</span><div class="step sm"><button type="button" data-plandec="${x.id}">−</button><input class="plan" type="number" inputmode="numeric" min="0" max="99" data-plan="${x.id}" value="${x.plan}"><button type="button" data-planinc="${x.id}">+</button></div></div>`:""}`
     : `<button class="name" data-edit="${x.id}" title="לחיצה לעריכה">${hl(x.t)}</button>`;
   let calc = "";
   if(x.skip) calc = `<div class="calc">אין צורך · <button data-skip="${x.id}">להחזיר לרשימה</button></div>`;
   else if(x.hasQty && x.manual) calc = `<div class="calc">שינית ידנית${x.rule ? ` · <button data-auto="${x.id}">חזרה לחישוב (${x.auto})</button>` : ` · <button data-auto="${x.id}">חזרה ל־${x.auto}</button>`}</div>`;
   else if(x.hasQty && x.rule) calc = `<div class="calc">⚙ ${esc(x.why)}${trip().capped ? " · עם כביסה" : ""}</div>`;
   let qty = "";
+  const showPlan = x.hasQty && (x.rule || x.manual || x.plan !== 1);
   if(x.hasQty && !x.skip){
     const cls = x.packed > x.plan ? "over" : (x.plan > 0 && x.packed >= x.plan ? "full" : "");
     qty = `<div class="qty">
-      <div class="qline"><span class="qlbl">נארז</span><div class="step"><button data-dec="${x.id}" aria-label="להוריד אחד שנארז">−</button><input class="packed ${cls}" type="number" inputmode="numeric" min="0" max="99" data-packed="${x.id}" value="${x.packed}" aria-label="כמה נארז"><button data-inc="${x.id}" aria-label="להוסיף אחד שנארז">+</button></div></div>
-      <div class="qline"><span class="qlbl">צריך${x.u?" "+esc(x.u):""}</span><div class="step sm"><button data-plandec="${x.id}" aria-label="להוריד אחד מהנדרש">−</button><input class="plan ${x.manual?"manual":""}" type="number" inputmode="numeric" min="0" max="99" data-plan="${x.id}" value="${x.plan}" aria-label="כמה צריך"><button data-planinc="${x.id}" aria-label="להוסיף אחד לנדרש">+</button></div></div>
-      ${leftHTML(x)}
+      <div class="qline">${showPlan?'<span class="qlbl">נארז</span>':""}<div class="step"><button data-dec="${x.id}" aria-label="להוריד אחד שנארז">−</button><input class="packed ${cls}" type="number" inputmode="numeric" min="0" max="99" data-packed="${x.id}" value="${x.packed}" aria-label="כמה נארז"><button data-inc="${x.id}" aria-label="להוסיף אחד שנארז">+</button></div></div>
+      ${showPlan?`<div class="qline"><span class="qlbl">צריך${x.u?" "+esc(x.u):""}</span><div class="step sm"><button data-plandec="${x.id}" aria-label="להוריד אחד מהנדרש">−</button><input class="plan ${x.manual?"manual":""}" type="number" inputmode="numeric" min="0" max="99" data-plan="${x.id}" value="${x.plan}" aria-label="כמה צריך"><button data-planinc="${x.id}" aria-label="להוסיף אחד לנדרש">+</button></div></div>
+      ${leftHTML(x)}`:""}
     </div>`;
   }
   const tools = ui.del && editing!==x.id
     ? `<button class="sel" data-sel="${x.id}" aria-pressed="${selected.has(x.id)}" aria-label="לבחור את ${esc(x.t)}">${selected.has(x.id)?"✓":""}</button>`
     : (x.id.startsWith("c") && editing!==x.id ? `<button class="del" data-remove="${x.id}" aria-label="למחוק את ${esc(x.t)}">×</button>` : "");
-  return `<div class="item${ui.del&&selected.has(x.id)?" picked":""}${x.done?" done":""}${(x.hasQty&&x.plan===0)||x.skip?" skip":""}${x.skip?" notneeded":""}">
+  return `<div class="item${ui.del&&selected.has(x.id)?" picked":""}${x.closed?" closed":""}${x.done?" done":""}${(x.hasQty&&x.plan===0)||x.skip?" skip":""}${x.skip?" notneeded":""}">
     <button class="chk" data-id="${x.id}" role="checkbox" aria-checked="${x.done}" aria-label="${esc(x.t)}">${CHECK}</button>
     <div class="txt">${name}${x.n?`<div class="note">${esc(x.n)}</div>`:""}${calc}<div class="badges">${badges.join("")}</div></div>
     ${qty}
@@ -638,7 +628,7 @@ function renderList(){
     return;
   }
   const scope = allItems().filter(x=>(ui.phase==="all"||x.p===ui.phase||keep.has(x.id))&&(ui.bag==="all"||x.b===ui.bag||keep.has(x.id)));
-  const items = scope.filter(x=> ui.status==="done" ? (x.done || keep.has(x.id)) : (!state.hideDone || !x.done || keep.has(x.id)));
+  const items = scope.filter(x=> ui.status==="done" ? (x.done || keep.has(x.id)) : (!state.hideDone || !x.closed || keep.has(x.id)));
   if(!items.length){
     const msg = !scope.length ? "אין כאן פריטים לשלב הזה. אפשר להוסיף אחד למטה."
       : ui.status==="done" ? "עוד לא ארזת כלום מהחלק הזה." : "סיימת את כל מה שיש כאן. אפשר ללחוץ ״להציג מה שסיימתי״.";
@@ -654,7 +644,7 @@ function renderList(){
       const ph = ui.phase!=="all" ? ui.phase : mostPhase(all);
       const add = ui.status==="done" ? "" : `<form class="gadd" data-addbag="${k}" data-addgroup="${esc(g)}" data-addphase="${ph}" autocomplete="off"><input class="t" placeholder="+ להוסיף ל${esc(g)}" aria-label="פריט חדש ב${esc(g)}">${QTY_BAGS.includes(k)?'<input class="n" type="number" inputmode="numeric" min="0" value="1" aria-label="כמות">':""}<button>הוספה</button></form>`;
       const selAll = ui.del ? ` <button class="selgroup" data-selgroup="${gi.map(x=>x.id).join(",")}">${gi.every(x=>selected.has(x.id))?"לבטל בחירה":"לבחור הכול"}</button>` : "";
-      html += `<div class="group"><h3><span>${esc(g)}${selAll}</span><span>${all.filter(x=>x.done).length}/${all.length}</span></h3><div class="items">${gi.map(itemHTML).join("")}${add}</div></div>`;
+      html += `<div class="group"><h3><span>${esc(g)}${selAll}</span><span>${all.filter(x=>x.closed).length}/${all.length}</span></h3><div class="items">${gi.map(itemHTML).join("")}${add}</div></div>`;
     }
     html += `</section>`;
   }
@@ -664,8 +654,8 @@ function renderList(){
 }
 function mostPhase(list){ const c={}; list.forEach(x=>c[x.p]=(c[x.p]||0)+1); return Object.entries(c).sort((a,b)=>b[1]-a[1])[0]?.[0] || "now"; }
 function remember(){
-  if(ui.status==="done") document.querySelectorAll("#list .item.done [data-id]").forEach(b=>keep.add(b.dataset.id));
-  else if(state.hideDone) document.querySelectorAll("#list .item:not(.done) [data-id]").forEach(b=>keep.add(b.dataset.id));
+  if(ui.status==="done") document.querySelectorAll("#list .item.closed [data-id]").forEach(b=>keep.add(b.dataset.id));
+  else if(state.hideDone) document.querySelectorAll("#list .item:not(.closed) [data-id]").forEach(b=>keep.add(b.dataset.id));
 }
 function render(){ remember(); renderBoard(); renderNav(); renderList(); const em=$("#editmode"); em.setAttribute("aria-pressed", !!ui.del); em.textContent = ui.del ? "סיימתי" : "✎ בחירה: העברה / מחיקה / אין צורך";
   document.body.classList.toggle("selecting", !!ui.del);
@@ -887,7 +877,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "3.4";
+const VERSION = "3.7";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 (function(){const c={};BASE.forEach(x=>c[x.id]=(c[x.id]||0)+1);const d=Object.keys(c).filter(k=>c[k]>1);if(d.length)console.warn("duplicate item ids:",d);})();
