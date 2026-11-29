@@ -499,6 +499,8 @@ function normalize(s){
   if(o.date && !o.dep){ o.dep = o.date; } delete o.date;
   // old custom items had no qty
   o.custom = (o.custom||[]).map(c => ({q:QTY_BAGS.includes(c.b)?1:null, ...c, g: (c.g==="טעינה"||c.g==="כבלים וראשים") ? "טעינה וכבלים" : c.g}));
+  // v3.3: ids s70-s73 were briefly reused by chargers; drop the edits that bug created
+  if(!o.fix33){ ["s70","s71","s72","s73"].forEach(id=>{ delete o.edits[id]; delete o.skip[id]; delete o.hidden[id]; delete o.packed[id]; delete o.checked[id]; }); o.fix33 = true; }
   return o;
 }
 function lsLoad(){ try{ const r = localStorage.getItem(LS); if(r) state = normalize(JSON.parse(r)); }catch(e){} }
@@ -885,7 +887,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "3.3";
+const VERSION = "3.4";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 (function(){const c={};BASE.forEach(x=>c[x.id]=(c[x.id]||0)+1);const d=Object.keys(c).filter(k=>c[k]>1);if(d.length)console.warn("duplicate item ids:",d);})();
