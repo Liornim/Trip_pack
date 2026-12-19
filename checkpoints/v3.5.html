@@ -1,0 +1,591 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#131C28">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ליסבון · סביליה · אלגרבה — 30.12–6.1</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@400;700&family=Assistant:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#E7ECF1; --paper:#FFFFFF; --ink:#16202E; --muted:#5B6778; --line:#CFD7E0; --soft:#F1F4F7;
+  --board:#131C28; --sign:#F5C400;
+  --lis:#2E5E8C; --ale:#6B4FA0; --sev:#C2410C; --alg:#0F7C7C; --warn:#B45309; --ok:#3F7D4E; --bad:#B42318;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#0E141C; --paper:#17202C; --ink:#E6ECF2; --muted:#98A5B4; --line:#2A3746; --soft:#1E2936;
+    --board:#080C12; --lis:#6FA3D6; --ale:#A98BE0; --sev:#F08A5D; --alg:#5CC6C0; --warn:#F2A541; --ok:#78B98A; --bad:#F97066;
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:"Assistant",system-ui,"Segoe UI",Arial,sans-serif;font-size:17px;line-height:1.5;-webkit-tap-highlight-color:transparent}
+button,input,select,textarea{font:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 14px calc(96px + env(safe-area-inset-bottom,0px))}
+.board{background:var(--board);color:var(--sign);padding:calc(18px + env(safe-area-inset-top,0px)) 18px 16px;border-radius:0 0 22px 22px;margin:0 -14px}
+.route{font-family:"Karantina","Assistant",sans-serif;font-weight:700;font-size:44px;line-height:1.05;margin:0}
+.ver{display:inline-block;margin-inline-start:8px;font-size:12.5px;font-weight:700;color:#131C28;background:var(--sign);border-radius:4px;padding:0 6px;direction:ltr}
+.sub{color:#C9C2A2;font-size:15px;margin-top:4px}
+.flights{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:14px}
+.fl{border:1px solid #F5C40040;border-radius:12px;padding:8px 10px}
+.fl small{display:block;color:#C9C2A2;font-size:12.5px}
+.fl b{display:block;font-family:"Karantina",sans-serif;font-size:30px;line-height:1;direction:ltr;text-align:right}
+.fl span{font-size:13.5px;color:#E9E3C4}
+.legend{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
+.legend span{font-size:13px;color:#fff;border-radius:999px;padding:2px 10px;background:var(--c)}
+.sync{display:flex;align-items:center;gap:8px;margin-top:12px;font-size:13px;color:#C9C2A2}
+.sync i{width:9px;height:9px;border-radius:50%;background:#777;flex:0 0 auto}
+.sync.ok i{background:#5BD17A}.sync.local i{display:none}.sync.err i{background:#F97066}
+.sync button{margin-inline-start:auto;background:none;border:1px solid #F5C40055;color:var(--sign);border-radius:999px;padding:2px 12px;font-size:13px;cursor:pointer}
+.count{font-family:"Karantina",sans-serif;font-size:26px;color:var(--sign);margin-top:8px}
+h2{font-family:"Karantina",sans-serif;font-size:38px;line-height:1;margin:26px 0 8px;display:flex;align-items:baseline;gap:10px}
+h2 small{font-family:"Assistant",sans-serif;font-size:14px;color:var(--muted);font-weight:400}
+.note{font-size:14.5px;color:var(--muted);margin:0 0 10px}
+.day{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:10px;overflow:hidden;position:relative}
+.day::before{content:"";position:absolute;inset-inline-start:0;top:0;bottom:0;width:5px;background:var(--c)}
+.day.today{outline:3px solid var(--sign);outline-offset:-1px}
+.dhead{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:11px 16px 2px 14px}
+.dhead .date{font-family:"Karantina",sans-serif;font-size:28px;line-height:1;color:var(--c)}
+.dhead .place{font-weight:700;font-size:16px}
+.badge{font-size:12px;font-weight:700;background:var(--sign);color:#131C28;border-radius:4px;padding:0 6px;margin-inline-start:6px}
+.drive{margin:2px 16px 0 14px;font-size:14px;color:var(--muted)}
+.wx{margin:4px 16px 0 14px;font-size:14px;color:var(--muted)}
+.day ul{margin:6px 0 10px;padding-inline-start:34px;padding-inline-end:16px}
+.day li{margin:2px 0}
+.day li.mine{color:var(--c)}
+.dfoot{display:flex;flex-wrap:wrap;gap:6px;align-items:center;padding:0 16px 12px 14px}
+.sleep{font-size:13.5px;font-weight:700;color:var(--c);border:1px solid currentColor;border-radius:6px;padding:0 8px}
+.nav{font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--c);border-radius:6px;padding:1px 9px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:4px 0}
+.row{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--line)}
+.row:first-child{border-top:0}
+.row .dot{flex:0 0 12px;height:12px;border-radius:50%;background:var(--c);margin-top:7px}
+.tag{display:inline-block;font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-inline-start:6px;vertical-align:2px;background:#B4530922;color:var(--warn)}
+.foot{margin-top:26px;font-size:13px;color:var(--muted);text-align:center}
+.empty{padding:16px 14px;color:var(--muted);font-size:15px}
+
+/* lists */
+.item{display:flex;gap:10px;align-items:flex-start;padding:10px 14px;border-top:1px solid var(--line)}
+.item:first-child{border-top:0}
+.item .bar{flex:0 0 4px;align-self:stretch;border-radius:2px;background:var(--c,var(--line))}
+.item .body{flex:1;min-width:0;cursor:pointer}
+.item .t{display:block;overflow-wrap:anywhere}
+.item .m{display:block;font-size:13.5px;color:var(--muted);overflow-wrap:anywhere;white-space:pre-line}
+.item.done .t{text-decoration:line-through;color:var(--muted)}
+.item input[type=checkbox]{width:22px;height:22px;margin:2px 0 0;accent-color:var(--ok);flex:0 0 auto}
+.item .mark{flex:0 0 22px;text-align:center;font-weight:700;color:var(--ok);margin-top:1px}
+.item .amt{font-family:"Karantina",sans-serif;font-size:26px;line-height:1;direction:ltr}
+.likes{display:flex;gap:4px;flex:0 0 auto}
+.likes button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:0 9px;font-size:14px;cursor:pointer;min-height:30px}
+.likes button.on{background:#E1306C22;border-color:#E1306C;color:#C2185B}
+.pill{font-size:12px;font-weight:700;border-radius:4px;padding:0 6px;margin-inline-start:6px;background:var(--soft);color:var(--muted);white-space:nowrap}
+.pill.ok{background:#3F7D4E22;color:var(--ok)}.pill.warn{background:#B4530922;color:var(--warn)}.pill.bad{background:#B4231822;color:var(--bad)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;scrollbar-width:none}
+.chips button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:3px 12px;font-size:14px;cursor:pointer}
+.chips button.on{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+.add{display:block;width:100%;margin-top:10px;border:2px dashed var(--line);background:none;border-radius:14px;padding:12px;font-weight:700;color:var(--muted);cursor:pointer}
+.sum{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:8px;margin-bottom:10px}
+.sum div{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 12px}
+.sum small{display:block;font-size:13px;color:var(--muted)}
+.sum b{font-family:"Karantina",sans-serif;font-size:30px;line-height:1;direction:ltr;display:block;text-align:right}
+
+/* tabs */
+.tabs{position:fixed;inset-inline:0;bottom:0;z-index:5;background:var(--paper);border-top:1px solid var(--line);display:flex;justify-content:center;padding-bottom:env(safe-area-inset-bottom,0px)}
+.tabs button{flex:1;max-width:144px;min-width:0;border:0;background:none;padding:8px 2px 9px;font-size:13px;color:var(--muted);cursor:pointer;position:relative}
+.tabs button b{display:block;font-size:20px;line-height:1.1}
+.tabs button.on{color:var(--ink);font-weight:700}
+.tabs button.on::after{content:"";position:absolute;top:0;inset-inline:22%;height:3px;border-radius:0 0 3px 3px;background:var(--sign)}
+.tabs .n{position:absolute;top:4px;inset-inline-start:52%;font-size:11px;background:var(--bad);color:#fff;border-radius:999px;padding:0 5px;font-weight:700}
+section[data-tab]{display:none}
+section[data-tab].on{display:block}
+
+/* sheet */
+dialog{border:0;padding:0;border-radius:18px 18px 0 0;width:100%;max-width:720px;margin:auto auto 0;background:var(--paper);color:var(--ink);max-height:92vh}
+dialog::backdrop{background:#0008}
+.sheet{padding:16px 16px calc(16px + env(safe-area-inset-bottom,0px))}
+.sheet h3{font-family:"Karantina",sans-serif;font-size:32px;margin:0 0 8px;line-height:1}
+.sheet label{display:block;font-size:13.5px;color:var(--muted);margin:10px 0 3px}
+.sheet input,.sheet select,.sheet textarea{width:100%;border:1px solid var(--line);background:var(--soft);border-radius:10px;padding:9px 11px;font-size:16px}
+.sheet textarea{min-height:76px;resize:vertical}
+.sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sheet input[dir=ltr]{text-align:left}
+body:not(.t-plan) .board .flights,body:not(.t-plan) .board .legend,body:not(.t-plan) .board .sub{display:none}
+body:not(.t-plan) .route{font-size:32px}
+.sheet .acts{display:flex;gap:8px;margin-top:16px}
+.btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--soft)}
+.btn.pri{background:var(--ink);color:var(--paper);flex:1}
+.btn.del{background:none;color:var(--bad)}
+.quick{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.quick button{border:1px solid var(--line);background:var(--soft);border-radius:999px;padding:3px 12px;cursor:pointer}
+.hint{font-size:13.5px;color:var(--muted);margin:8px 0 0}
+.toast{position:fixed;bottom:calc(76px + env(safe-area-inset-bottom,0px));inset-inline:0;margin:auto;width:max-content;max-width:90%;background:var(--ink);color:var(--paper);padding:8px 16px;border-radius:999px;font-size:14px;z-index:9;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.on{opacity:1}
+/* v3: guide */
+.tl{list-style:none;margin:6px 0 10px;padding:0 16px 0 14px}
+.tl li{display:grid;grid-template-columns:52px 1fr;gap:8px;padding:5px 0;border-top:1px dashed var(--line)}
+.tl li:first-child{border-top:0}
+.tl .h{font-family:"Karantina",sans-serif;font-size:22px;line-height:1.1;color:var(--c);direction:ltr;text-align:right}
+.tl .x b{font-weight:700}
+.tl .x small{display:block;color:var(--muted);font-size:13.5px;line-height:1.35}
+.tl a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.tl .opts{display:block;margin-top:2px}
+.tl .opts>span{display:block;position:relative;padding-inline-start:14px;font-size:14.5px;line-height:1.45;margin:2px 0}
+.tl .opts>span::before{content:'';position:absolute;inset-inline-start:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--c)}
+.opt{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.opt .oh{display:flex;justify-content:space-between;align-items:baseline;gap:8px;padding:12px 14px 4px}
+.opt .oh b{font-family:"Karantina",sans-serif;font-size:30px;line-height:1}
+.opt .oh span{font-size:13px;color:var(--muted)}
+.opt table{width:100%;border-collapse:collapse;font-size:15px}
+.opt td{padding:6px 14px;border-top:1px solid var(--line)}
+.opt td:first-child{width:70px;color:var(--muted);font-size:13.5px;white-space:nowrap}
+.opt td i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-inline-end:6px;background:var(--c)}
+.opt .pc{padding:8px 14px;font-size:14.5px;border-top:1px solid var(--line)}
+.opt .pc div{margin:2px 0}
+.opt iframe{display:block;width:100%;height:260px;border:0;border-top:1px solid var(--line);background:var(--soft)}
+.opt .ob{display:flex;gap:8px;padding:10px 14px 12px}
+.opt .ob a{font-size:13.5px;font-weight:700;text-decoration:none;color:#fff;background:var(--ink);border-radius:6px;padding:3px 10px}
+@media (prefers-color-scheme:dark){.opt .ob a{color:var(--bg)}}
+.tabs button{font-size:12px}
+.hotel .hh{display:flex;gap:10px;padding:12px 14px;border-top:1px solid var(--line)}
+.hotel .hh:first-child{border-top:0}
+.hotel .hb{flex:1;min-width:0}
+.hotel .hn{font-weight:700;font-size:16.5px}
+.hotel .ha{display:block;font-size:13px;color:var(--muted)}
+.hotel .hd{display:block;font-size:14.5px;line-height:1.45;margin-top:3px}
+.hotel .hf{display:flex;flex-wrap:wrap;gap:4px;margin-top:5px}
+.hotel .hf span{font-size:12px;background:var(--soft);border:1px solid var(--line);border-radius:999px;padding:0 8px}
+.hotel .hl{display:flex;gap:6px;margin-top:7px}
+.hotel .hl a{font-size:13px;font-weight:700;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:1px 10px;text-decoration:none}
+.tabs button{font-size:11px;padding-inline:0}
+.dsum{margin:0 16px 0 14px;font-size:14.5px;color:var(--muted)}
+.guide h3{font-family:"Karantina",sans-serif;font-size:30px;margin:20px 0 6px;color:var(--c);line-height:1}
+.place{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.place:first-child{border-top:0}
+.place .ic{flex:0 0 26px;font-size:19px;line-height:1.4;text-align:center}
+.place .b{flex:1;min-width:0}
+.place .n{font-weight:700}
+.place .d{display:block;font-size:14px;color:var(--muted);line-height:1.4}
+.place .go{flex:0 0 auto;align-self:center;font-size:13px;font-weight:700;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:1px 10px;text-decoration:none}
+.flag{display:inline-block;font-size:11.5px;font-weight:700;border-radius:4px;padding:0 5px;margin-inline-start:5px;vertical-align:2px}
+.flag.book{background:#B4231822;color:var(--bad)}
+.flag.chk{background:#B4530922;color:var(--warn)}
+.flag.top{background:#F5C40033;color:#8A6D00}
+@media (prefers-color-scheme:dark){.flag.top{color:var(--sign)}}
+.citychips{position:sticky;top:0;z-index:3;background:var(--bg);padding-top:8px}
+</style>
+</head>
+<body class="t-plan">
+<div class="wrap">
+
+<header class="board">
+  <h1 class="route">ליסבון · אלנטז׳ו · סביליה · אלגרבה</h1>
+  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v3.5</span></div>
+  <div class="count" id="count"></div>
+  <div class="flights">
+    <div class="fl"><small>הלוך · רביעי 30.12 · <span dir="ltr">LY375</span></small><b>13:40 → 17:50</b><span>תל אביב ← ליסבון</span></div>
+    <div class="fl"><small>חזור · רביעי 6.1 · <span dir="ltr">LY376</span></small><b>19:15 → 02:30</b><span>ליסבון ← תל אביב (7.1)</span></div>
+  </div>
+  <div class="legend">
+    <span style="--c:var(--lis)">ליסבון 2</span>
+    <span style="--c:var(--ale)">אלנטז׳ו 1</span>
+    <span style="--c:var(--sev)">סביליה 2</span>
+    <span style="--c:var(--alg)">אלגרבה 2</span>
+  </div>
+</header>
+
+<section data-tab="plan" class="on">
+<h2>יום אחרי יום</h2>
+<p class="note">בכל שלב יש כמה אפשרויות, והעדפה למה שקרוב ברגל (🚶 = זמן הליכה מהמלון). בליסבון ובסביליה אפשר להסתדר כמעט בלי מוניות. שעות מקומיות. בספרד השעון שעה קדימה מפורטוגל. מחשיך בסביבות 17:30 (בסביליה 18:20). כל שם מקום הוא קישור למפה.
+<span class="flag book">להזמין</span> = צריך הזמנה מראש · <span class="flag chk">לוודא</span> = לבדוק שפתוח בתאריך</p>
+<div class="chips citychips" id="dayF"></div>
+<div id="days"></div>
+</section>
+
+<section data-tab="guide" class="guide">
+<h2>מדריך <small>מסעדות, ברים ואטרקציות</small></h2>
+<div class="chips citychips" id="cityF"></div>
+<div id="guideList"></div>
+</section>
+
+<section data-tab="opt">
+<h2>אפשרויות <small>לא סופי · המסלול הפעיל הוא אפשרות 1</small></h2>
+<p class="note">7 לילות בכל אפשרות. 30–31.12 תמיד בליסבון. זמני הנסיעה הם הערכה, בלי עצירות.</p>
+<div id="optList"></div>
+</section>
+
+<section data-tab="hotel">
+<h2>מלונות <small>מועמדים · עוד לא הוזמן</small></h2>
+<p class="note">שום דבר עוד לא נבדק מבחינת זמינות ומחיר לתאריכים שלכם. <span class="flag top">מומלץ</span> = הבחירה שלי לאותה תחנה.</p>
+<div id="hotelList"></div>
+</section>
+
+<section data-tab="task">
+<h2>משימות <small id="taskSum"></small></h2>
+<div class="card" id="taskList"></div>
+</section>
+
+<section data-tab="info">
+<h2>הזמנות</h2>
+<div class="card" id="bookList"></div>
+</section>
+
+<section data-tab="know">
+<h2>לדעת</h2>
+<div class="card">
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>1.1 הוא חג בפורטוגל.</b> רוב המסעדות, היקבים והאתרים סגורים. לכן היום הזה מתוכנן סביב האחוזה.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>ראשון 3.1 בסביליה:</b> בקתדרלה יש ביקור רק אחה״צ, וחלק מבארי הטאפאס סגורים בערב.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>אלגרבה בינואר:</b> הרבה מסעדות חוף סגורות לחורף, וחיי הלילה דלילים. הריזורט והנוף הם העיקר.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>מזג אוויר (ממוצעים):</b> סביליה ואלגרבה 16–18° ביום, ליסבון 15°, אלנטז׳ו 14°. בלילה 4–9°. להביא מעיל.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>רכב:</b> לבקש משדר Via Verde לאגרות, ואישור לנסוע לספרד. בסביליה חונים בחניון של המלון או בחניון ציבורי, לא ברחוב.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>שעות אוכל בספרד:</b> צהריים 14:00–16:00, ערב מ־21:00. בפורטוגל מוקדם יותר, ערב מ־19:30.</div></div>
+</div>
+</section>
+
+<div class="foot">גרסה 3.5 · עודכן 30.11.2026 00:05</div>
+</div>
+
+<nav class="tabs" id="tabs">
+  <button type="button" data-go="plan" class="on"><b>🗺</b>מסלול</button>
+  <button type="button" data-go="guide"><b>🍷</b>מדריך</button>
+  <button type="button" data-go="opt"><b>🔀</b>אפשרויות</button>
+  <button type="button" data-go="hotel"><b>🛏</b>מלונות</button>
+  <button type="button" data-go="task"><b>✓</b>משימות<span class="n" id="nTask" hidden></span></button>
+  <button type="button" data-go="info"><b>🎫</b>הזמנות</button>
+  <button type="button" data-go="know"><b>💡</b>לדעת</button>
+</nav>
+
+<script>
+(function(){
+'use strict';
+var CITY={
+  lis:{he:'ליסבון',c:'var(--lis)',q:'Lisbon',lat:38.72,lon:-9.14},
+  ale:{he:'אלנטז׳ו',c:'var(--ale)',q:'Monsaraz',lat:38.44,lon:-7.38},
+  sev:{he:'סביליה',c:'var(--sev)',q:'Sevilla',lat:37.39,lon:-5.99},
+  alg:{he:'אלגרבה',c:'var(--alg)',q:'Algarve',lat:37.10,lon:-8.47}
+};
+
+/* ===== מקומות ===== k: food|bar|fado|see|stay  · f: book|chk|top */
+var P={
+ /* ליסבון */
+ ramiro:{c:'lis',k:'food',n:'Cervejaria Ramiro',q:'Cervejaria Ramiro Lisboa',d:'בית הפירות־ים הכי מפורסם בעיר: סרטנים, שרימפס בשום ולסיום סטייק בלחמנייה (prego). רועש וכיפי. לרוב יש תור, להגיע מוקדם. סגור בשני.',f:'top'},
+ avillez:{c:'lis',k:'food',n:'Bairro do Avillez',q:'Bairro do Avillez Chiado',d:'מתחם של השף ז׳וזה אביליש בשיאדו: טברנה, מסעדת דגים ופטיו. בסילבסטר יש תפריט חג.',f:'book'},
+ belcanto:{c:'lis',k:'food',n:'Belcanto',q:'Belcanto Lisboa',d:'שני כוכבי מישלן, ספינת הדגל של אביליש. ארוחת טעימות לערב מיוחד.',f:'book'},
+ flores:{c:'lis',k:'food',n:'Taberna da Rua das Flores',q:'Taberna da Rua das Flores',d:'טברנה קטנה עם מנות פורטוגזיות קטנות ומעולות. אין הזמנות, נרשמים בדלת.'},
+ prado:{c:'lis',k:'food',n:'Prado',q:'Prado restaurante Lisboa',d:'מטבח עונתי מקומי, עם יין טבעי. אווירה מודרנית ליד הקתדרלה.',f:'book'},
+ timeout:{c:'lis',k:'food',n:'Time Out Market',q:'Time Out Market Lisboa',d:'שוק אוכל בקאיש דו סודרה, עם דוכנים של שפים מוכרים. טוב לצהריים מהירים.'},
+ manteigaria:{c:'lis',k:'food',n:'Manteigaria',q:'Manteigaria Chiado',d:'פסטל דה נאטה חם מהתנור, הכי טובים בעיר. בשיאדו, בעמידה ליד הדלפק.'},
+ redfrog:{c:'lis',k:'bar',n:'Red Frog',q:'Red Frog Lisboa',d:'ספיקאיזי שנמצא ברשימת 50 הברים הטובים בעולם. מצלצלים בפעמון מתחת לצפרדע האדומה.',f:'book'},
+ monkey:{c:'lis',k:'bar',n:'Monkey Mash',q:'Monkey Mash Lisboa',d:'האח הצעיר והשמח של Red Frog, באותו בניין. קוקטיילים טרופיים.'},
+ toca:{c:'lis',k:'bar',n:'Toca da Raposa',q:'Toca da Raposa Lisboa',d:'בר קוקטיילים אינטימי בשיאדו, עם צמחים מלוקטים. מתאים לדייט.',f:'book'},
+ cinco:{c:'lis',k:'bar',n:'Cinco Lounge',q:'Cinco Lounge Principe Real',d:'בר הקוקטיילים הוותיק והמכובד בפרינסיפה ריאל.'},
+ bahr:{c:'lis',k:'bar',n:'BAHR Rooftop',q:'BAHR Bairro Alto Hotel',d:'גג מלון Bairro Alto Hotel, עם תצפית על הנהר. מושלם לשקיעה.'},
+ bythewine:{c:'lis',k:'bar',n:'By the Wine',q:'By the Wine Chiado',d:'מרתף מקומר עם 200+ יינות פורטוגזיים בכוס ובקבוק, וקרש גבינות ונקניקים.'},
+ pink:{c:'lis',k:'bar',n:'Pink Street · Pensão Amor',q:'Pensão Amor Lisboa',d:'הרחוב הוורוד בקאיש דו סודרה. פנסאו אמור הוא בית בושת לשעבר שהפך לבר. שם הלילה מתחיל.'},
+ lux:{c:'lis',k:'bar',n:'Lux Frágil',q:'Lux Fragil Lisboa',d:'המועדון הכי ידוע בליסבון, על הנהר. נפתח מאוחר, אחרי 1:00.',f:'chk'},
+ chico:{c:'lis',k:'fado',n:'Tasca do Chico',q:'Tasca do Chico Bairro Alto',d:'פאדו אמיתי בטברנה צפופה. אין הזמנות, באים ונדחסים.'},
+ frades:{c:'lis',k:'fado',n:'Mesa de Frades',q:'Mesa de Frades Lisboa',d:'פאדו אינטימי בכנסייה קטנה לשעבר עם קירות אזולז׳ו, באלפמה. ארוחת ערב ואז שירה.',f:'book'},
+ alfama:{c:'lis',k:'see',n:'אלפמה ופורטש דו סול',q:'Miradouro das Portas do Sol',d:'השכונה העתיקה: סמטאות, כביסה על חבלים ותצפית על הגגות והנהר.'},
+ castelo:{c:'lis',k:'see',n:'טירת סאו ז׳ורז׳ה',q:'Castelo de São Jorge',d:'הטירה מעל אלפמה, עם התצפית הרחבה ביותר על העיר. כשעה.'},
+ monte:{c:'lis',k:'see',n:'מירדורו דה סניורה דו מונטה',q:'Miradouro da Senhora do Monte',d:'התצפית הכי גבוהה בעיר. המקום לשקיעה.'},
+ comercio:{c:'lis',k:'see',n:'פראסה דו קומרסיו',q:'Praça do Comércio',d:'הכיכר הגדולה על הנהר. בחצות של הסילבסטר יש זיקוקים והופעות.'},
+ belem:{c:'lis',k:'see',n:'בלם: פסטייש דה בלם',q:'Pastéis de Belém',d:'הפסטל דה נאטה המקורי מ־1837, ליד מנזר ז׳רונימוש. 15 דקות במונית מהמרכז.'},
+ seame:{c:'lis',k:'food',n:'Sea Me',q:'Sea Me Peixaria Moderna Lisboa',d:'פירות ים ודגים בשיאדו, בגישה מודרנית. חלופה קרובה לרמירו.',f:'book'},
+ trindade:{c:'lis',k:'food',n:'Cervejaria Trindade',q:'Cervejaria Trindade Lisboa',d:'בית בירה במנזר לשעבר, עם קירות אזולז׳ו. סטייק, פירות ים ובירה. בין שיאדו לבאיירו אלטו.'},
+ spedro:{c:'lis',k:'see',n:'מירדורו סאו פדרו דה אלקנטרה',q:'Miradouro de São Pedro de Alcântara',d:'תצפית גן על העיר והטירה, בקצה באיירו אלטו. הכי קרובה למלון.'},
+ scatarina:{c:'lis',k:'see',n:'מירדורו דה סנטה קתרינה',q:'Miradouro de Santa Catarina',d:'תצפית על הנהר והגשר, עם קיוסק ואווירה צעירה. מושלם לשקיעה.'},
+ alfalfa:{c:'sev',k:'food',n:'Bar Alfalfa',q:'Bar Alfalfa Sevilla',d:'בר כפרי קטן ועמוס בכיכר אלפלפה. טאפאס איטלקיות־ספרדיות ויין טוב.'},
+ carboneria:{c:'sev',k:'fado',n:'La Carbonería',q:'La Carboneria Sevilla',d:'מחסן פחם לשעבר עם פלמנקו חי, בלי כרטיס. מקומי ולא מלוטש. בדרך כלל מ־22:30.',f:'chk'},
+ /* אלנטז'ו */
+ barrocal:{c:'ale',k:'stay',n:'São Lourenço do Barrocal',q:'São Lourenço do Barrocal',d:'אחוזה של 780 הקטר עם כרמים, יקב ומסעדה בתוך המקום. 7 ק״מ ממונסראז. אפשר טעימות יין וסיור ביקב.',f:'top'},
+ monsaraz:{c:'ale',k:'see',n:'מונסראז',q:'Monsaraz',d:'כפר מבוצר מימי הביניים על גבעה. רחובות מרוצפים, ומהמגדל רואים את אגם אלקבה ואת ספרד. הכי יפה בשקיעה.',f:'top'},
+ templarios:{c:'ale',k:'food',n:'Taverna Os Templários',q:'Taverna Os Templarios Monsaraz',d:'אוכל אלנטז׳ו כבד וטוב בתוך החומות, עם תצפית לאגם.',f:'chk'},
+ sabores:{c:'ale',k:'food',n:'Sabores de Monsaraz',q:'Sabores de Monsaraz',d:'מסעדה קטנה בכפר עם נוף יפה.',f:'chk'},
+ /* סביליה */
+ rinconcillo:{c:'sev',k:'food',n:'El Rinconcillo',q:'El Rinconcillo Sevilla',d:'בר הטאפאס הוותיק בעיר, משנת 1670. חמון, ספינקה (תרד עם חומוס), והחשבון נרשם בגיר על הבר.',f:'top'},
+ columnas:{c:'sev',k:'food',n:'Bodega Santa Cruz · Las Columnas',q:'Bodega Santa Cruz Las Columnas Sevilla',d:'בר עמידה תוסס בסנטה קרוז. זול, מהיר ומקומי.'},
+ eslava:{c:'sev',k:'food',n:'Espacio Eslava',q:'Espacio Eslava Sevilla',d:'טאפאס יצירתיות, מהמקומות הכי מדוברים בעיר. ביצה על עוגת פטריות, צלעות בדבש.',f:'chk'},
+ traga:{c:'sev',k:'food',n:'El Traga',q:'El Traga Sevilla',d:'מהטאפאס היצירתיות הטובות בסביליה.',f:'chk'},
+ romero:{c:'sev',k:'food',n:'Bodeguita Romero',q:'Bodeguita Romero Sevilla',d:'הטאפה הקלאסית: מונטדיטו דה פרינגה, לחמנייה עם בשר חזיר מבושל, צ׳וריסו ומורסייה.'},
+ morales:{c:'sev',k:'food',n:'Casa Morales',q:'Casa Morales Sevilla',d:'בודגה משפחתית מ־1850, עם חביות ענק. כמעט לא השתנתה מאז.'},
+ brunilda:{c:'sev',k:'food',n:'La Brunilda',q:'La Brunilda Tapas Sevilla',d:'טאפאס מודרניות ומדויקות, בשולי המרכז. הרבה מקומיים.',f:'chk'},
+ dosmayo:{c:'sev',k:'food',n:'Dos de Mayo',q:'Bar Dos de Mayo Sevilla',d:'טאפאס דגים ופירות ים, בין האלמדה לסטאס.'},
+ golondrinas:{c:'sev',k:'food',n:'Las Golondrinas',q:'Las Golondrinas Triana',d:'בר טאפאס קלאסי בטריאנה. פטריות על הפלאנצ׳ה וסלמורחו.',f:'chk'},
+ memoria:{c:'sev',k:'fado',n:'Casa de la Memoria',q:'Casa de la Memoria Sevilla',d:'פלמנקו אותנטי בחצר של ארמון, כ־100 מקומות, בלי מיקרופונים. כשעה, החל מ־23 €. נמכר כמעט כל ערב.',f:'book'},
+ casaflamenco:{c:'sev',k:'fado',n:'La Casa del Flamenco',q:'La Casa del Flamenco Sevilla',d:'מופע בחצר קטנה בסנטה קרוז, כמה מטרים מהחירלדה. חלופה טובה.',f:'book'},
+ eme:{c:'sev',k:'bar',n:'La Terraza de EME',q:'La Terraza de EME Sevilla',d:'גג מול הקתדרלה. הנוף הכי מצולם בעיר.'},
+ corner:{c:'sev',k:'bar',n:'The Corner House',q:'The Corner House Sevilla',d:'גג עם דק עץ מעל האלמדה דה הרקולס. משם יורדים לבארים.'},
+ alameda:{c:'sev',k:'bar',n:'אלמדה דה הרקולס',q:'Alameda de Hércules',d:'כיכר ענקית עם עשרות ברים. המרכז של חיי הלילה האלטרנטיביים והצעירים. מתחיל אחרי 23:00.'},
+ garlochi:{c:'sev',k:'bar',n:'El Garlochi',q:'El Garlochi Sevilla',d:'בר קיטש של סמנה סנטה: קטורת, פסלי קדושים ושוט Sangre de Cristo. חוויה.'},
+ alcazar:{c:'sev',k:'see',n:'אלקסר המלכותי',q:'Real Alcázar de Sevilla',d:'ארמון מורי־נוצרי וגנים. השיא של סביליה. שעתיים עד שלוש. כרטיס לשעה מסוימת.',f:'book'},
+ catedral:{c:'sev',k:'see',n:'הקתדרלה והחירלדה',q:'Catedral de Sevilla',d:'הקתדרלה הגותית הגדולה בעולם. עולים לחירלדה ברמפה, בלי מדרגות. כ־75 דקות. בראשון רק מ־14:30.',f:'book'},
+ espana:{c:'sev',k:'see',n:'פלסה דה אספניה',q:'Plaza de España Sevilla',d:'הכיכר החצי־עגולה עם האריחים והתעלה. הכי יפה אחה״צ.'},
+ setas:{c:'sev',k:'see',n:'לאס סטאס (Metropol Parasol)',q:'Setas de Sevilla',d:'מבנה העץ הענק. בשקיעה הולכים על הגג.'},
+ triana:{c:'sev',k:'see',n:'טריאנה ושוק טריאנה',q:'Mercado de Triana',d:'שכונת הפלמנקו והקרמיקה מעבר לנהר. מטיילים לאורך קאיה בטיס.'},
+ santacruz:{c:'sev',k:'see',n:'סנטה קרוז',q:'Barrio Santa Cruz Sevilla',d:'הרובע היהודי לשעבר: סמטאות, פטיו ועצי תפוזים.'},
+ /* אלגרבה */
+ algarseco:{c:'alg',k:'see',n:'אלגר סקו',q:'Algar Seco Carvoeiro',d:'תצורות סלע וקשתות מעל המים, בקצה כרבואירו. מטיילים על שביל עץ. מושלם לשקיעה.',f:'top'},
+ valleys:{c:'alg',k:'see',n:'שביל שבעת העמקים התלויים',q:'Percurso dos Sete Vales Suspensos',d:'שביל צוקים מפראיה דה מרינייה לבנגיל, כ־6 ק״מ לכיוון. אפשר ללכת חלק ולחזור.',f:'top'},
+ marinha:{c:'alg',k:'see',n:'פראיה דה מרינייה',q:'Praia da Marinha',d:'אחד החופים היפים באירופה. התצפית מלמעלה שווה גם בחורף.'},
+ benagil:{c:'alg',k:'see',n:'בנגיל',q:'Benagil Cave viewpoint',d:'מהצוק מעל רואים את חור המערה הידועה. בחורף שייט אליה תלוי בים.',f:'chk'},
+ piedade:{c:'alg',k:'see',n:'פונטה דה פיאדה',q:'Ponta da Piedade Lagos',d:'צוקים זהובים ומדרגות לים ליד לאגוש. כ־35 דקות מכרבואירו.'},
+ tavira:{c:'alg',k:'see',n:'טבירה',q:'Tavira',d:'העיירה הכי יפה באלגרבה: גשר רומי וגגות פירמידה. בדרך מסביליה.'},
+ reidaspraias:{c:'alg',k:'food',n:'Rei das Praias',q:'Rei das Praias Ferragudo',d:'מסעדת חוף בתוך צוק, ליד פרגודו. מהמעטות שפתוחות כל השנה, חוץ מכמה ימים סביב חג המולד. הכי טובה בצהריים.',f:'chk'},
+ gaspacho:{c:'alg',k:'food',n:'Gaspacho & Migas',q:'Gaspacho & Migas Lagoa',d:'מסעדה מוערכת בלגואה, 10 דקות מכרבואירו.',f:'chk'},
+ chefs:{c:'alg',k:'food',n:'Chef׳s Kitchen',q:'Chefs Kitchen Carvoeiro',d:'ארוחת ערב במרכז כרבואירו. פתוח שלישי עד שבת.',f:'chk'},
+ avertavira:{c:'alg',k:'food',n:'A Ver Tavira',q:'A Ver Tavira',d:'מסעדה ליד הטירה בטבירה, עם נוף לגגות.',f:'chk'},
+ comporta:{c:'alg',k:'food',n:'קומפורטה (בדרך לשדה)',q:'Comporta Café',d:'כפר חוף אופנתי על הדרך לליסבון. עוצרים לצהריים של אורז ודגים.',f:'chk'}
+};
+Object.keys(P).forEach(function(k){P[k].id=k});
+
+/* ===== מסלול ===== */
+var DAYS=[
+ {d:'2026-12-30',lbl:'רביעי 30.12',city:'lis',place:'ליסבון · נחיתה',sleep:'ליסבון (שיאדו / באיירו אלטו)',
+  sum:'נוחתים, נכנסים למלון, ויוצאים לערב ראשון רגוע. הכול ברגל מהמלון.',
+  s:[['17:50','נחיתה, ו־Uber או Bolt למלון','המונית היחידה של היום. כ־20 דקות, 10–15 €'],
+     ['20:00','ארוחת ערב, לבחור אחת:','@seame (פירות ים בשיאדו, 🚶 5 דק׳) · @trindade (בית בירה היסטורי, 🚶 5 דק׳) · @flores (טברנה, 🚶 5 דק׳) · @timeout (🚶 10 דק׳ בירידה)'],
+     ['22:00','דרינק, לבחור אחד:','@bythewine (יין, 🚶 3 דק׳) · @toca (קוקטיילים, 🚶 5 דק׳) · @redfrog (🚶 15 דק׳ לפרינסיפה ריאל) · @pink (🚶 10 דק׳ בירידה)']]},
+ {d:'2026-12-31',lbl:'חמישי 31.12',city:'lis',place:'ליסבון · סילבסטר',sleep:'ליסבון (שיאדו / באיירו אלטו)',
+  sum:'יום שלם ברגל: אלפמה, תצפיות, ערב חג וזיקוקים על הנהר.',
+  s:[['11:30','קפה ופסטל דה נאטה:','@manteigaria (🚶 3 דק׳) · או @belem (מונית 15 דק׳, רק אם בא לכם על המקורי)'],
+     ['12:15','בוקר באלפמה, לבחור מסלול:','@alfama ברגל דרך הבאישה (🚶 20 דק׳, עלייה) · להוסיף את @castelo (עוד 10 דק׳ עלייה, שעה בפנים) · לעלות בחשמלית 28 ולרדת ברגל'],
+     ['14:30','צהריים, לבחור אחד:','@flores · @timeout · @trindade · טברנה מקומית באלפמה בדרך חזרה'],
+     ['16:45','שקיעה, לבחור אחת:','@spedro (🚶 5 דק׳ מהמלון) · @scatarina (🚶 7 דק׳, צעיר ושמח) · @monte (הכי גבוהה, אבל 30 דק׳ עלייה או מונית) · @bahr (גג עם קוקטייל)'],
+     ['18:00','מנוחה במלון',''],
+     ['20:30','ארוחת חג, לבחור אחת:','@avillez (🚶 3 דק׳) · @prado (🚶 15 דק׳) · @frades (פאדו, באלפמה) · @belcanto (מישלן, 🚶 5 דק׳). תפריטי סילבסטר נעים בין 150 ל־250 € לאדם'],
+     ['23:30','זיקוקים ב־@comercio','🚶 10–15 דק׳ בירידה. בלילה הזה אין מוניות בכל מקרה'],
+     ['00:30','אחרי חצות, לבחור:','מסיבת הרחוב בבאיירו אלטו (🚶 בדרך הביתה) · @pink (🚶 10 דק׳) · @lux (🚶 25 דק׳ לאורך הנהר, נפתח אחרי 1:00)']]},
+ {d:'2027-01-01',lbl:'שישי 1.1',city:'ale',place:'אלנטז׳ו',sleep:'אחוזה באלנטז׳ו',drive:'שדה ליסבון ← מונסראז, כשעתיים',to:'ale',dest:'São Lourenço do Barrocal',
+  sum:'יום חג. כמעט הכול סגור, אז האחוזה היא היעד.',
+  s:[['11:00','Uber לשדה ואיסוף הרכב','לבדוק Via Verde ואישור לספרד'],
+     ['11:45','נסיעה מזרחה ב־A6',''],
+     ['14:00','צהריים, לבחור:','@barrocal (באחוזה, להזמין) · @templarios במונסראז · @sabores'],
+     ['16:00','אחה״צ, לבחור:','טעימת יין או סיור ביקב של @barrocal · הליכה בשבילי האחוזה בין הכרמים והסלעים'],
+     ['16:45','שקיעה ב־@monsaraz','7 ק״מ מהאחוזה. חונים בשער והולכים ברגל בכפר ועד מגדל הטירה'],
+     ['19:30','ערב באחוזה','ארוחה במסעדה ויין מהיקב שלה. אחרי יומיים של לילות מאוחרים']]},
+ {d:'2027-01-02',lbl:'שבת 2.1',city:'sev',place:'סביליה · הערב הגדול',sleep:'סביליה (מרכז)',drive:'מונסראז ← סביליה, כ־2:45. השעון זז שעה קדימה',to:'sev',dest:'Sevilla, Spain',
+  sum:'נוסעים לספרד, חונים, ומכאן הכול ברגל עד יום שני.',
+  s:[['11:00','יציאה (שעון פורטוגל)','עוברים את הגבול ליד מוראו'],
+     ['14:45','מגיעים וחונים בחניון המלון (שעון ספרד)','הרכב נשאר שם עד יום שני'],
+     ['15:30','צהריים מאוחרים, לבחור:','@rinconcillo (הוותיק בעיר) · @columnas (בר עמידה) · @morales (בודגה מ־1850)'],
+     ['17:15','הליכה, לבחור מסלול:','@santacruz ואז שקיעה על @setas (🚶 15 דק׳) · או @espana דרך פארק מריה לואיסה (🚶 20 דק׳)'],
+     ['19:30','פלמנקו, לבחור:','@memoria (האותנטי, 🚶 במרכז) · @casaflamenco (בסנטה קרוז) · @carboneria (חינם, אחרי 22:30)'],
+     ['21:30','סבב טאפאס, 2–3 ברים:','@eslava · @romero · @alfalfa · @traga · @dosmayo'],
+     ['23:30','לילה, לבחור:','@eme (גג מול הקתדרלה) · @corner ואז ירידה ל־@alameda · @garlochi']]},
+ {d:'2027-01-03',lbl:'ראשון 3.1',city:'sev',place:'סביליה',sleep:'סביליה (מרכז)',
+  sum:'יום ברגל: האלקסר, הקתדרלה, הכיכר, וערב בטריאנה.',
+  s:[['11:30','@alcazar','כרטיס לשעה מסוימת. שעתיים וחצי'],
+     ['14:15','צהריים, לבחור:','@morales · @dosmayo · @columnas · @rinconcillo'],
+     ['16:00','@catedral','בראשון פתוח רק מ־14:30. אפשר גם לוותר ולראות רק מבחוץ'],
+     ['17:30','שעת זהב, לבחור:','@espana (🚶 20 דק׳) · @setas, אם לא הייתם אתמול'],
+     ['19:30','ל־@triana ברגל ולאורך קאיה בטיס','🚶 20 דק׳ דרך גשר איזבל השנייה'],
+     ['21:00','ערב, לבחור:','@golondrinas · @brunilda (בדרך חזרה) · ברי קאיה בטיס עם נוף לנהר. בראשון בערב חלק סגורים'],
+     ['23:00','אם יש כוח:','@garlochi · @eme']]},
+ {d:'2027-01-04',lbl:'שני 4.1',city:'alg',place:'אלגרבה',sleep:'ריזורט באלגרבה',drive:'סביליה ← טבירה 1:45, טבירה ← כרבואירו 1:00. השעון חוזר שעה אחורה',to:'alg',dest:'Carvoeiro, Portugal',
+  sum:'עוצרים בטבירה וממשיכים לצוקים ולספא.',
+  s:[['11:00','יציאה (שעון ספרד)',''],
+     ['11:45','@tavira (שעון פורטוגל)','חונים פעם אחת, ומטיילים ברגל בעיר העתיקה ועל הגשר הרומי'],
+     ['13:00','צהריים בטבירה, לבחור:','@avertavira · אחת המסעדות על הנהר'],
+     ['15:00','צ׳ק־אין, בריכה מחוממת וספא',''],
+     ['17:00','שקיעה, לבחור:','@algarseco (שביל עץ על הצוקים) · שקיעה מהריזורט עצמו'],
+     ['20:00','ארוחת ערב, לבחור:','בריזורט · @chefs בכרבואירו · @gaspacho בלגואה']]},
+ {d:'2027-01-05',lbl:'שלישי 5.1',city:'alg',place:'אלגרבה',sleep:'ריזורט באלגרבה',
+  sum:'יום הליכה על הצוקים, צהריים מול הים, ושקיעה.',
+  s:[['11:00','הליכה, לבחור אורך:','@valleys מלא מ־@marinha ל־@benagil וחזרה (כשעתיים וחצי) · חצי שביל עד @benagil ואיסוף במונית · רק @marinha והתצפיות (שעה)'],
+     ['14:00','צהריים, לבחור:','@reidaspraias (על הגג מול הים) · בבנגיל או בכרבואירו'],
+     ['15:30','ספא ובריכה',''],
+     ['17:00','שקיעה, לבחור:','@piedade (35 דק׳ נסיעה, הכי דרמטי) · @algarseco (קרוב) · מהריזורט'],
+     ['19:30','ארוחת ערב, לבחור:','@gaspacho · @chefs · בריזורט']]},
+ {d:'2027-01-06',lbl:'רביעי 6.1',city:'lis',place:'חזרה',drive:'אלגרבה ← קומפורטה 2:00, קומפורטה ← שדה ליסבון 1:20',dest:'Lisbon Airport car rental return',
+  sum:'נוסעים צפונה עם עצירת צהריים, ומחזירים את הרכב עם מרווח.',
+  s:[['11:00','צ׳ק־אאוט ויציאה',''],
+     ['13:00','צהריים, לבחור:','@comporta (עיקוף של 45 דק׳) · ישר לליסבון ואוכלים בשדה'],
+     ['14:45','ממשיכים לשדה',''],
+     ['16:15','החזרת רכב','לתדלק לפני'],
+     ['19:15','המראה, LY376','']]}
+];
+
+/* ===== משימות והזמנות ===== */
+var TASKS=[
+  {text:'טיסות',done:true},
+  {text:'מלונות לארבע התחנות, עם ביטול חינם'},
+  {text:'רכב: איסוף ב־1.1 והחזרה ב־6.1 בשדה ליסבון',details:'Via Verde לאגרות, אישור לנסוע לספרד'},
+  {text:'ארוחת סילבסטר בליסבון (31.12)',city:'lis'},
+  {text:'שולחן לצהריים ב־1.1 בבארוקל',city:'ale'},
+  {text:'פלמנקו בקאסה דה לה מממוריה (2.1)',city:'sev'},
+  {text:'כרטיסים לאלקסר (3.1, 11:30)',city:'sev'},
+  {text:'כרטיסים לקתדרלה (3.1, 16:00)',city:'sev'},
+  {text:'ארוחת ערב 30.12 ב־Sea Me, אם בוחרים בה',city:'lis'},
+  {text:'ביטוח נסיעות'}
+];
+var BOOKINGS=[
+  {text:'טיסות אל על (בונוס)',details:'הלוך LY375 · 30.12 · 13:40 ← 17:50\nחזור LY376 · 6.1 · 19:15 ← 02:30'}
+];
+
+/* ===== render ===== */
+var KIND={food:['🍽','אוכל'],bar:['🍸','ברים ולילה'],fado:['🎶','פאדו ופלמנקו'],see:['📍','לראות'],stay:['🏡','לינה']};
+var FLAG={book:['book','להזמין'],chk:['chk','לוודא'],top:['top','חובה']};
+function esc(s){return String(s==null?'':s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function mapUrl(p){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(p.q||p.n)}
+function flag(p){return p.f?'<span class="flag '+FLAG[p.f][0]+'">'+FLAG[p.f][1]+'</span>':''}
+function link(id){var p=P[id]; if(!p)return id; return '<a href="'+mapUrl(p)+'" target="_blank" rel="noopener">'+esc(p.n)+'</a>'+flag(p)}
+function fill(s){return esc(s).replace(/@([a-z]+)/g,function(m,id){return P[id]?link(id):m})}
+function todayIso(){var t=new Date();return t.getFullYear()+'-'+('0'+(t.getMonth()+1)).slice(-2)+'-'+('0'+t.getDate()).slice(-2)}
+
+var wx={};
+var dayF='all';
+function renderDays(){
+  var today=todayIso(), html='';
+  document.getElementById('dayF').innerHTML=[['all','הכול']].concat(DAYS.map(function(d){return [d.d,d.lbl.split(' ')[1]+' · '+CITY[d.city].he]})).map(function(o){return '<button type="button" data-v="'+o[0]+'" class="'+(o[0]===dayF?'on':'')+'">'+(o[0]===today?'היום · ':'')+o[1]+'</button>'}).join('');
+  DAYS.filter(function(d){return dayF==='all'||d.d===dayF}).forEach(function(d){
+    var c=CITY[d.city];
+    html+='<article class="day'+(d.d===today?' today':'')+'" id="d'+d.d+'" style="--c:'+c.c+'">'+
+      '<div class="dhead"><span class="date">'+d.lbl+(d.d===today?'<span class="badge">היום</span>':'')+'</span><span class="place">'+d.place+'</span></div>'+
+      '<p class="dsum">'+d.sum+'</p>'+
+      (d.drive?'<div class="drive">🚗 '+d.drive+'</div>':'')+
+      (wx[d.d]?'<div class="wx">'+wx[d.d]+'</div>':'')+
+      '<ol class="tl">'+d.s.map(function(x){return '<li><span class="h">'+x[0]+'</span><span class="x"><b>'+fill(x[1])+'</b>'+(x[2]?(x[2].indexOf(' · ')>0?'<span class="opts">'+x[2].split(' · ').map(function(o){return '<span>'+fill(o)+'</span>'}).join('')+'</span>':'<small>'+fill(x[2])+'</small>'):'')+'</span></li>'}).join('')+'</ol>'+
+      '<div class="dfoot">'+(d.sleep?'<span class="sleep">לינה: '+d.sleep+'</span>':'')+
+      (d.dest?'<a class="nav" target="_blank" rel="noopener" href="https://www.google.com/maps/dir/?api=1&travelmode=driving&destination='+encodeURIComponent(d.dest)+'">מפות</a>'+
+              '<a class="nav" target="_blank" rel="noopener" href="https://waze.com/ul?navigate=yes&q='+encodeURIComponent(d.dest)+'">Waze</a>':'')+
+      '</div></article>';
+  });
+  document.getElementById('days').innerHTML=html;
+}
+var WXI={0:'☀️',1:'🌤',2:'⛅',3:'☁️',45:'🌫',48:'🌫',51:'🌦',53:'🌦',55:'🌧',61:'🌦',63:'🌧',65:'🌧',80:'🌦',81:'🌧',82:'⛈',95:'⛈'};
+function loadWeather(){
+  var now=new Date(), lim=new Date(now.getTime()+15*864e5), byCity={};
+  DAYS.forEach(function(d){var t=new Date(d.d+'T12:00:00'); if(t>=new Date(now.toDateString())&&t<=lim){(byCity[d.city]=byCity[d.city]||[]).push(d.d)}});
+  Object.keys(byCity).forEach(function(k){
+    var ds=byCity[k].sort(), c=CITY[k];
+    fetch('https://api.open-meteo.com/v1/forecast?latitude='+c.lat+'&longitude='+c.lon+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&start_date='+ds[0]+'&end_date='+ds[ds.length-1])
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j.daily)return;
+      j.daily.time.forEach(function(t,i){
+        if(byCity[k].indexOf(t)<0)return;
+        wx[t]=(WXI[j.daily.weather_code[i]]||'🌡')+' '+Math.round(j.daily.temperature_2m_max[i])+'° / '+Math.round(j.daily.temperature_2m_min[i])+'°'+
+          (j.daily.precipitation_probability_max[i]!=null?' · גשם '+j.daily.precipitation_probability_max[i]+'%':'');
+      });
+      renderDays();
+    }).catch(function(){});
+  });
+}
+var cityF='lis';
+function renderGuide(){
+  document.getElementById('cityF').innerHTML=Object.keys(CITY).map(function(k){return '<button type="button" data-v="'+k+'" class="'+(k===cityF?'on':'')+'">'+CITY[k].he+'</button>'}).join('');
+  var c=CITY[cityF], html='';
+  ['see','food','bar','fado','stay'].forEach(function(k){
+    var list=Object.keys(P).map(function(id){return P[id]}).filter(function(p){return p.c===cityF&&p.k===k});
+    if(!list.length)return;
+    html+='<h3 style="--c:'+c.c+'">'+KIND[k][0]+' '+KIND[k][1]+'</h3><div class="card" style="--c:'+c.c+'">'+
+      list.map(function(p){return '<div class="place"><span class="ic">'+KIND[k][0]+'</span><div class="b"><span class="n">'+esc(p.n)+'</span>'+flag(p)+'<span class="d">'+esc(p.d)+'</span></div>'+
+        '<a class="go" href="'+mapUrl(p)+'" target="_blank" rel="noopener">מפה</a></div>'}).join('')+'</div>';
+  });
+  document.getElementById('guideList').innerHTML=html;
+}
+
+/* ===== אפשרויות מסלול ===== */
+var OPTS=[
+ {n:'1 · המקורי',tag:'המסלול הפעיל',nights:[['1.1','ale','מונסראז (אחוזת יין)'],['2.1','sev','סביליה'],['3.1','sev','סביליה'],['4.1','alg','כרבואירו (אלגרבה)'],['5.1','alg','כרבואירו (אלגרבה)']],
+  last:'כרבואירו ← שדה, 2:30',drive:'~10 שעות',stops:['Lisbon Airport','Monsaraz','Sevilla','Carvoeiro','Lisbon Airport'],
+  pro:['שני לילות בריזורט, עם זמן לשביל הצוקים ולבנגיל'],con:['ב־1.1 נוסעים לאחוזה כשהכול סגור','שעתיים וחצי נסיעה ביום הטיסה']},
+ {n:'2 · הפוך + אבורה',tag:'',nights:[['1.1','alg','כרבואירו (אלגרבה)'],['2.1','sev','סביליה'],['3.1','sev','סביליה'],['4.1','ale','מונסראז (אחוזת יין)'],['5.1','ale','אבורה']],
+  last:'אבורה ← שדה, 1:30',drive:'~9:45',stops:['Lisbon Airport','Carvoeiro','Sevilla','Monsaraz','Évora','Lisbon Airport'],
+  pro:['ב־1.1 מנוחה בריזורט','האחוזה ואבורה בימי חול, כשהכול פתוח'],con:['5 מלונות, אורזים כמעט כל יום','לילה אחד באלגרבה']},
+ {n:'3 · הפוך + אספיניירו',tag:'ההמלצה שלי',nights:[['1.1','alg','כרבואירו (אלגרבה)'],['2.1','sev','סביליה'],['3.1','sev','סביליה'],['4.1','ale','אבורה (מלון־מנזר עם ספא)'],['5.1','ale','אבורה (אותו מלון)']],
+  last:'אבורה ← שדה, 1:30',drive:'~9:15',stops:['Lisbon Airport','Carvoeiro','Sevilla','Évora','Lisbon Airport'],
+  pro:['ב־1.1 מנוחה בריזורט','שני לילות באותו מלון בסוף: יום בעיר ויום ביקבים','הכי מעט נהיגה ואריזה'],con:['בלי האחוזה ומונסראז','לילה אחד באלגרבה']},
+ {n:'4 · אלגרבה כפולה',tag:'',nights:[['1.1','alg','כרבואירו (אלגרבה)'],['2.1','sev','סביליה'],['3.1','sev','סביליה'],['4.1','alg','אלגרבה (אותו ריזורט או לאגוש)'],['5.1','alg','אלגרבה']],
+  last:'אלגרבה ← שדה, 2:30',drive:'~9:30',stops:['Lisbon Airport','Carvoeiro','Sevilla','Carvoeiro','Lisbon Airport'],
+  pro:['3 לילות באלגרבה: נוף, ריזורט, ויום מלא לצוקים','ב־1.1 מנוחה בריזורט'],con:['בלי אלנטז׳ו, ופחות אוכל ויין','שעתיים וחצי נסיעה ביום הטיסה']}
+];
+function renderOpts(){
+  document.getElementById('optList').innerHTML=OPTS.map(function(o){
+    var st=o.stops, emb='https://maps.google.com/maps?output=embed&saddr='+encodeURIComponent(st[0])+'&daddr='+st.slice(1).map(encodeURIComponent).join('+to:');
+    var dir='https://www.google.com/maps/dir/?api=1&travelmode=driving&origin='+encodeURIComponent(st[0])+'&destination='+encodeURIComponent(st[st.length-1])+'&waypoints='+st.slice(1,-1).map(encodeURIComponent).join('%7C');
+    return '<div class="opt"><div class="oh"><b>'+o.n+'</b><span>'+o.tag+'</span></div><table>'+
+      '<tr><td>30–31.12</td><td style="--c:var(--lis)"><i></i>ליסבון</td></tr>'+
+      o.nights.map(function(x){return '<tr><td>'+x[0]+'</td><td style="--c:'+CITY[x[1]].c+'"><i></i>'+x[2]+'</td></tr>'}).join('')+
+      '<tr><td>6.1</td><td>'+o.last+'</td></tr><tr><td>נהיגה</td><td>'+o.drive+' בסך הכול</td></tr></table>'+
+      '<div class="pc">'+o.pro.map(function(t){return '<div>👍 '+t+'</div>'}).join('')+o.con.map(function(t){return '<div>👎 '+t+'</div>'}).join('')+'</div>'+
+      '<iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="'+emb+'" title="מפת '+o.n+'"></iframe>'+
+      '<div class="ob"><a href="'+dir+'" target="_blank" rel="noopener">פתיחה ב־Google Maps</a></div></div>';
+  }).join('');
+}
+
+/* ===== מלונות ===== */
+var HOTELS=[
+ {c:'lis',for:'30–31.12',list:[
+  {n:'Bairro Alto Hotel',a:'שיאדו / באיירו אלטו',top:1,d:'מלון בוטיק 5 כוכבים בכיכר קמוש. ברגל לכל המקומות במסלול, וגג BAHR למעלה.',f:['ברגל לכל המרכז','גג עם בר','מסעדה']},
+  {n:'Verride Palácio Santa Catarina',a:'סנטה קתרינה',d:'ארמון משוחזר מעל הנהר, עם גג ובריכה ונוף פנורמי. קצת יותר שקט, 7–10 דק׳ ברגל לשיאדו.',f:['ארמון','גג עם נוף','בריכה (לא מחוממת בחורף, לוודא)']}]},
+ {c:'alg',for:'1.1 (במסלול ההפוך) · 4–5.1 (במקורי)',list:[
+  {n:'Octant Vila Monte',a:'מונקרפשו, מזרח אלגרבה',top:1,url:'https://vilamonte.octanthotels.com/en/rooms/pool-suite-adults-only',d:'Pool Suite למבוגרים בלבד: סוויטה לשניים עם בריכת טבילה פרטית מחוממת וגינה פרטית. ארוחת בוקר כלולה. כ־1:45 לסביליה.',f:['בריכה פרטית מחוממת','מבוגרים בלבד','ארוחת בוקר']},
+  {n:'Octant Praia Verde',a:'קסטרו מרים, מזרח אלגרבה',url:'https://praiaverde.octanthotels.com/en/rooms/pool-master-suite-praia-collection',d:'Pool Master Suite: כ־48 מ״ר ועוד מרפסת עם בריכת טבילה פרטית, ביער אורנים ליד החוף. לא כתוב אם הבריכה מחוממת.',f:['בריכה פרטית','ליד החוף','לוודא חימום']},
+  {n:'Viceroy at Ombria',a:'גבעות לולה, מרכז אלגרבה',url:'https://www.viceroyhotelsandresorts.com/ombria-algarve/accommodations/one-bedroom-suite-jacuzzi-terrace',d:'סוויטה עם מרפסת מוצלת וג׳קוזי פרטי, עם נוף לעמק. ריזורט שקט עם ספא.',f:['ג׳קוזי פרטי','ספא','כפרי']},
+  {n:'Vila Vita Parc',a:'פורשש, ליד כרבואירו',d:'הריזורט הכי מפנק באזור, על הצוקים, עם ספא ובריכה מקורה מחוממת. הווילות עם בריכה פרטית גדולות מדי לזוג.',f:['ספא','בריכה מקורה מחוממת','על הצוקים']},
+  {n:'Pine Cliffs (Ritz-Carlton)',a:'אלבופיירה',d:'ריזורט גדול על הצוק מעל פראיה דה פלזיה, עם ספא ובריכה מקורה מחוממת.',f:['ספא','בריכה מקורה מחוממת']}]},
+ {c:'sev',for:'2–3.1',list:[
+  {n:'Hotel Alfonso XIII',a:'מרכז, ליד האלקסר',top:1,d:'הארמון האייקוני של סביליה, עם חניה. ברגל לאלקסר, לקתדרלה ולסנטה קרוז.',f:['ארמון','חניה','ברגל להכול']},
+  {n:'Mercer Sevilla',a:'מרכז העיר העתיקה',d:'מלון בוטיק קטן בבית אנדלוסי משוחזר, עם גג ובריכת טבילה. לבדוק חניה.',f:['בוטיק','גג','לוודא חניה']}]},
+ {c:'ale',for:'1.1 (במקורי) · 4–5.1 (במסלול ההפוך)',list:[
+  {n:'Convento do Espinheiro',a:'ליד אבורה',top:1,d:'מנזר מהמאה ה־15 שהפך למלון עם ספא ובריכה מקורה. 5 דק׳ נסיעה לאבורה, ושני לילות באותו מקום באפשרות 3.',f:['ספא','מנזר היסטורי','ליד אבורה']},
+  {n:'São Lourenço do Barrocal',a:'ליד מונסראז',d:'אחוזת יין משפחתית של 780 הקטר, עם יקב ומסעדה. כפרי ושקט.',f:['יקב','מסעדה','כפרי']},
+  {n:'Octant Évora',a:'מחוץ לאבורה',d:'יש וילה עם בריכה פרטית, אבל לא כתוב שהבריכה מחוממת, ובינואר זה מה שקובע.',f:['וילה עם בריכה','לוודא חימום']}]}
+];
+function renderHotels(){
+  document.getElementById('hotelList').innerHTML=HOTELS.map(function(g){
+    var c=CITY[g.c];
+    return '<h3 style="--c:'+c.c+';font-family:Karantina,sans-serif;font-size:30px;margin:20px 0 2px;color:'+c.c+'">'+c.he+'</h3><p class="note" style="margin:0 0 6px">לילות: '+g.for+'</p>'+
+      '<div class="card hotel" style="--c:'+c.c+'">'+g.list.map(function(h){
+        var maps='https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(h.n);
+        return '<div class="hh"><div class="hb"><span class="hn">'+esc(h.n)+'</span>'+(h.top?'<span class="flag top">מומלץ</span>':'')+
+          '<span class="ha">📍 '+esc(h.a)+'</span><span class="hd">'+esc(h.d)+'</span>'+
+          '<span class="hf">'+h.f.map(function(x){return '<span>'+esc(x)+'</span>'}).join('')+'</span>'+
+          '<span class="hl">'+(h.url?'<a href="'+h.url+'" target="_blank" rel="noopener">לאתר החדר</a>':'')+'<a href="'+maps+'" target="_blank" rel="noopener">מפה וביקורות</a></span></div></div>';
+      }).join('')+'</div>';
+  }).join('');
+}
+function renderTasks(){
+  var open=TASKS.filter(function(x){return !x.done});
+  document.getElementById('taskSum').textContent=open.length+' פתוחות מתוך '+TASKS.length;
+  var n=document.getElementById('nTask'); n.hidden=!open.length; n.textContent=open.length;
+  document.getElementById('taskList').innerHTML=open.concat(TASKS.filter(function(x){return x.done})).map(function(x){
+    return '<div class="item'+(x.done?' done':'')+'" style="--c:'+(CITY[x.city]?CITY[x.city].c:'var(--line)')+'"><span class="mark">'+(x.done?'✓':'○')+'</span>'+
+      '<div class="body"><span class="t">'+esc(x.text)+(x.city?'<span class="pill" style="color:'+CITY[x.city].c+'">'+CITY[x.city].he+'</span>':'')+'</span>'+
+      (x.details?'<span class="m">'+esc(x.details)+'</span>':'')+'</div></div>';
+  }).join('');
+}
+function renderBooks(){
+  document.getElementById('bookList').innerHTML=BOOKINGS.map(function(x){
+    return '<div class="item"><span class="mark">✓</span><div class="body"><span class="t">'+esc(x.text)+'</span>'+(x.details?'<span class="m">'+esc(x.details)+'</span>':'')+'</div></div>';
+  }).join('');
+}
+function renderCount(){
+  var start=new Date('2026-12-30T13:40:00+02:00'), end=new Date('2027-01-06T19:15:00Z'), now=new Date(), el=document.getElementById('count');
+  if(now<start){el.textContent='עוד '+Math.ceil((start-now)/864e5)+' ימים'}
+  else if(now<end){var i=DAYS.map(function(x){return x.d}).indexOf(todayIso()); el.textContent=i>=0?'יום '+(i+1)+' מתוך 8':''}
+  else el.textContent='';
+}
+function showTab(t){
+  if(!document.querySelector('section[data-tab="'+t+'"]'))t='plan';
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.go===t)});
+  document.querySelectorAll('section[data-tab]').forEach(function(s){s.classList.toggle('on',s.dataset.tab===t)});
+  document.body.className='t-'+t;
+  try{sessionStorage.setItem('lisbon2027:tab',t)}catch(e){}
+  window.scrollTo(0,0);
+}
+document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button'); if(b)showTab(b.dataset.go)});
+document.getElementById('dayF').addEventListener('click',function(e){var b=e.target.closest('button'); if(b){dayF=b.dataset.v;renderDays();window.scrollTo(0,document.getElementById('dayF').offsetTop-8)}});
+document.getElementById('cityF').addEventListener('click',function(e){var b=e.target.closest('button'); if(b){cityF=b.dataset.v;renderGuide()}});
+
+/* during the trip the guide opens on today's city */
+(function(){var d=DAYS.filter(function(x){return x.d===todayIso()})[0]; if(d){cityF=d.city;dayF=d.d;}})();
+renderCount();renderDays();renderGuide();renderOpts();renderHotels();renderTasks();renderBooks();
+var lastTab=null; try{lastTab=sessionStorage.getItem('lisbon2027:tab'); if(lastTab)showTab(lastTab)}catch(e){}
+loadWeather();
+})();
+</script>
+</body>
+</html>
