@@ -103,6 +103,24 @@ h2 small{font-family:"Assistant",sans-serif;font-size:14px;color:var(--muted);fo
 .tabs button.on{color:var(--ink);font-weight:700}
 .tabs button.on::after{content:"";position:absolute;top:0;inset-inline:22%;height:3px;border-radius:0 0 3px 3px;background:var(--sign)}
 .tabs .n{position:absolute;top:4px;inset-inline-start:52%;font-size:11px;background:var(--bad);color:#fff;border-radius:999px;padding:0 5px;font-weight:700}
+/* v5.6: sights */
+.sday{margin:0 0 18px}
+.sday h3{font-family:"Karantina",sans-serif;font-size:30px;line-height:1;margin:14px 0 4px;color:var(--c)}
+.sday h3 small{font-family:inherit;font-size:15px;color:var(--muted);font-weight:400;margin-inline-start:6px}
+.sday .dn{font-size:13.5px;color:var(--warn);margin:0 0 6px}
+.sp{display:flex;gap:10px;padding:10px 14px;border-top:1px solid var(--line)}
+.sp:first-child{border-top:0}
+.sp .sc{flex:0 0 44px;text-align:center;font-family:"Karantina",sans-serif;font-size:26px;line-height:1;color:var(--c);direction:ltr}
+.sp .sc small{display:block;font-family:inherit;font-size:11px;color:var(--muted)}
+.sp .b{flex:1;min-width:0}
+.sp .n{font-weight:700}
+.sp .w,.sp .h{display:block;font-size:13.5px;color:var(--muted)}
+.sp .x{display:block;font-size:13.5px;color:var(--bad);font-weight:700}
+.sp .l{display:flex;gap:10px;font-size:13.5px;margin-top:3px}
+.sp.low{opacity:.7}
+.sx ul{margin:4px 0 0;padding-inline-start:20px}
+.sx li{margin:3px 0}
+@media (max-width:520px){.tabs button{font-size:11px;padding-inline:0}.tabs button b{font-size:18px}}
 section[data-tab]{display:none}
 section[data-tab].on{display:block}
 
@@ -210,7 +228,7 @@ body:not(.t-plan) .route{font-size:32px}
 
 <header class="board">
   <h1 class="route">ליסבון · לאגוש · סביליה · אלנטז׳ו</h1>
-  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v5.5</span></div>
+  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v5.6</span></div>
   <div class="count" id="count"></div>
   <div class="flights">
     <div class="fl"><small>הלוך · רביעי 30.12 · <span dir="ltr">LY375</span></small><b>13:40 → 17:50</b><span>תל אביב ← ליסבון</span></div>
@@ -242,6 +260,12 @@ body:not(.t-plan) .route{font-size:32px}
 <div class="card" id="schedBook"></div>
 <h3 class="sh">עוד לא אומת</h3>
 <div class="card" id="schedChk"></div>
+</section>
+
+<section data-tab="sights">
+<h2>אתרים <small>רק מקומות לראות · Muse, גרסה 6</small></h2>
+<p class="note">המדריך של Muse: מה רואים בכל יום, בלי אוכל, שתייה ומנוחה. הציון (מתוך 10) וזמני ההגעה הם של Muse והם הערכה. ⚠ = בעיה שבדקנו מול התוכנית. הלו״ז והמסלול לא השתנו.</p>
+<div id="sightList"></div>
 </section>
 
 <section data-tab="guide" class="guide">
@@ -297,12 +321,13 @@ body:not(.t-plan) .route{font-size:32px}
 </div>
 </section>
 
-<div class="foot">גרסה 5.5 · עודכן 21.12.2026 · טאבים חדשים למשימות, מלונות והזמנות · הוזמנו Sea Me ו־Bloco (31.12) ו־La Brunilda (4.1), עם מייל אישור · חלופות חדשות של Muse ל־14 מקומות, נבדקו לתאריך ולשעה שלנו · בלו״ז: סטטוס הזמנה ליד כל מקום, וחלופות של Muse רק אם פתוחות בזמן שלנו (עם ריל וקישור למפה) · חוות דעת מ־Muse עם קישורים, כל קישור נבדק (✓ = על המקום), ריל גם ל־Sea Me, Prado Wine Bar, Bloco ו־Mosto, והחלפות ל־31.12 ול־1.1 · מסלול חדש: ליסבון, לאגוש, סביליה, אלנטז׳ו · מזג אוויר נבדק 19.12.2026</div>
+<div class="foot">גרסה 5.6 · עודכן 21.12.2026 · טאב חדש "אתרים": המדריך של Muse לכל יום, רק מקומות לראות · טאבים חדשים למשימות, מלונות והזמנות · הוזמנו Sea Me ו־Bloco (31.12) ו־La Brunilda (4.1), עם מייל אישור · חלופות חדשות של Muse ל־14 מקומות, נבדקו לתאריך ולשעה שלנו · בלו״ז: סטטוס הזמנה ליד כל מקום, וחלופות של Muse רק אם פתוחות בזמן שלנו (עם ריל וקישור למפה) · חוות דעת מ־Muse עם קישורים, כל קישור נבדק (✓ = על המקום), ריל גם ל־Sea Me, Prado Wine Bar, Bloco ו־Mosto, והחלפות ל־31.12 ול־1.1 · מסלול חדש: ליסבון, לאגוש, סביליה, אלנטז׳ו · מזג אוויר נבדק 19.12.2026</div>
 </div>
 
 <nav class="tabs" id="tabs">
   <button type="button" data-go="plan" class="on"><b>🗺</b>מסלול</button>
   <button type="button" data-go="sched"><b>🕒</b>לו״ז</button>
+  <button type="button" data-go="sights"><b>📸</b>אתרים</button>
   <button type="button" data-go="guide"><b>🍷</b>מדריך</button>
   <button type="button" data-go="opt"><b>🔀</b>אפשרויות</button>
   <button type="button" data-go="hotel"><b>🛏</b>מלונות</button>
@@ -787,6 +812,18 @@ function renderCount(){
   else if(now<end){var i=DAYS.map(function(x){return x.d}).indexOf(todayIso()); el.textContent=i>=0?'יום '+(i+1)+' מתוך 8':''}
   else el.textContent='';
 }
+var SIGHTS={"days": [{"d": "30.12", "city": "ליסבון", "sub": "ערב", "c": "lis", "note": "נוחתים ב־17:50 ו־Ramiro ב־20:00, אז רק הליכה קצרה, בחושך.", "p": [{"n": "אלפמה ופורטש דו סול", "s": 9, "how": "מהמלון כ־20 דקות הליכה בעלייה, או מונית 8 דקות.", "what": "שכונה עתיקה, סמטאות ותצפית על הנהר והגגות.", "reel": "https://www.instagram.com/reel/DgmzskRRkD2/", "q": "Miradouro das Portas do Sol, Lisboa", "warn": null}, {"n": "פראסה דו קומרסיו", "s": 8, "how": "מאלפמה כ־15 דקות הליכה בירידה.", "what": "כיכר ענקית על הנהר, שער ניצחון.", "reel": "https://www.instagram.com/reel/DS-r4F2jSQr/", "q": "Praça do Comércio, Lisboa", "warn": null}]}, {"d": "31.12", "city": "ליסבון", "sub": "", "c": "lis", "note": "בתוכנית כבר יש Sea Me ב־14:30, Prado Wine Bar ב־18:00, Avillez ב־19:00 ו־Bloco ב־21:00. בפועל נכנסות בלם, תצפית שקיעה אחת ואולי Carmo.", "p": [{"n": "בלם: פסטייש דה בלם", "s": 10, "how": "מהמלון מונית כ־20 דקות.", "what": "מאפיית הפסטל דה נאטה המקורית.", "reel": "https://www.instagram.com/reel/DY15d5dqITA/", "q": "Pastéis de Belém, Lisboa", "warn": null}, {"n": "Jerónimos מבפנים", "s": 9, "how": "מפסטייש כ־3 דקות הליכה.", "what": "מנזר מנואליני, חצר וקלויסטר מרשימים.", "reel": "https://www.instagram.com/reel/DYOwKttNHdQ/", "q": "Mosteiro dos Jerónimos, Lisboa", "warn": "בשנה שעברה היה סגור ב־31.12, ולכן הוצא מהתוכנית. לוודא לפני."}, {"n": "LX Factory", "s": 8, "how": "מבלם כ־15 דקות הליכה.", "what": "מתחם מפעל ישן, חנויות ברים וגרפיטי בבלם.", "reel": "https://www.instagram.com/reel/DVLAcirDG4i/", "q": "LX Factory, Lisboa", "warn": null}, {"n": "טירת סאו ז׳ורז׳ה", "s": 8, "how": "מ־LX Factory מונית כ־20 דקות, או מהמרכז 25 דקות בעלייה.", "what": "טירה על גבעה, חומות ונוף על כל ליסבון.", "reel": "https://www.facebook.com/reel/1169521945825761/", "q": "Castelo de São Jorge, Lisboa", "warn": "סגורה ב־31.12 וגם ב־1.1 (נבדק)."}, {"n": "מירדורו דה סניורה דו מונטה", "s": 9, "how": "מהטירה כ־15 דקות הליכה בעלייה.", "what": "התצפית הגבוהה בעיר, שקיעה מצוינת.", "reel": "https://www.instagram.com/reel/DchIGwNoCLn/", "q": "Miradouro da Senhora do Monte, Lisboa", "warn": null}, {"n": "Miradouro da Graça", "s": 8, "how": "מסניורה דו מונטה כ־7 דקות הליכה.", "what": "תצפית שכונתית רגועה על הטירה והנהר.", "reel": "https://www.instagram.com/reel/DXUwLqOjNX1/", "q": "Miradouro da Graça, Lisboa", "warn": null}, {"n": "Carmo Convent", "s": 8, "how": "מגראסה מונית כ־10 דקות, או הליכה 25 דקות.", "what": "כנסייה הרוסה בלי גג מצ׳יאדו.", "reel": "https://www.instagram.com/reel/DfHi-7itFh8/", "q": "Convento do Carmo, Lisboa", "warn": null}, {"n": "מירדורו סאו פדרו דה אלקנטרה", "s": 8, "how": "מכרמו כ־8 דקות הליכה.", "what": "מרפסת תצפית בבאירו אלטו מול הטירה.", "reel": "https://www.facebook.com/reel/1088829216125594/", "q": "Miradouro de São Pedro de Alcântara, Lisboa", "warn": null}, {"n": "מירדורו דה סנטה קתרינה", "s": 8, "how": "מסאו פדרו כ־12 דקות הליכה.", "what": "תצפית שקיעה עם קיוסק וצעירים.", "reel": "https://www.instagram.com/reel/DfxfFplovHt/", "q": "Miradouro de Santa Catarina, Lisboa", "warn": null}]}, {"d": "1.1", "city": "לאגוש", "sub": "", "c": "alg", "note": "", "p": [{"n": "פונטה דה פיאדה", "s": 9, "how": "ברכב ממרכז לאגוש כ־7 דקות, חניה ליד המגדלור, משם ברגל.", "what": "מגדלור ומצוקי אבן בלאגוש.", "reel": "https://www.instagram.com/reel/DgiMffhxuhS/", "q": "Ponta da Piedade, Lagos", "warn": null}, {"n": "Praia do Camilo", "s": 9, "how": "ברכב כ־5 דקות, חניה למעלה, מדרגות ברגל לחוף.", "what": "מדרגות עץ לחוף קטן בין מצוקים בלאגוש.", "reel": "https://www.instagram.com/reel/DKSPQX8MfhT/", "q": "Praia do Camilo, Lagos", "warn": null}, {"n": "Praia Dona Ana", "s": 8, "how": "ברכב כ־5 דקות, חניה למעלה, מדרגות ברגל.", "what": "חוף רחב בין מצוקי אבן בלאגוש.", "reel": "https://www.facebook.com/reel/1234601852110215/", "q": "Praia Dona Ana, Lagos", "warn": null}]}, {"d": "2.1", "city": "אלגרבה", "sub": "לסביליה", "c": "alg", "note": "", "p": [{"n": "אלגר סקו", "s": 9, "how": "ברכב מלאגוש כ־45 דקות, חניה בקרבואיירו, משם ברגל.", "what": "מצוקים, מערות ושבילי עץ מעל הים.", "reel": "https://www.instagram.com/reel/DV1JoHPCOrv/", "q": "Algar Seco, Carvoeiro", "warn": null}, {"n": "שביל שבעת העמקים התלויים", "s": 9, "how": "ברכב כ־10 דקות לחניון השביל, משם ברגל.", "what": "שביל מצוקים בין חופים, נופים חזקים.", "reel": "https://www.instagram.com/reel/DgrZzCIM39s/", "q": "Percurso dos Sete Vales Suspensos", "warn": "מתאים לכם רק קטע קצר מהחניון לתצפית. השביל המלא הוא כמה שעות הליכה."}, {"n": "פראיה דה מרינייה", "s": 9, "how": "ברכב כ־10 דקות, חניה למעלה, תצפית ברגל.", "what": "חוף בין מצוקים וקשתות סלע.", "reel": "https://www.instagram.com/reel/Da0xTOlIwCB/", "q": "Praia da Marinha, Lagoa", "warn": null}, {"n": "בנגיל", "s": 9, "how": "ברכב כ־15 דקות, חניה בבנגיל, תצפית ברגל מלמעלה.", "what": "מערת ים עם חור בתקרה וחוף בפנים.", "reel": "https://www.facebook.com/reel/1505867845072459/", "q": "Benagil Cave, Lagoa", "warn": null}, {"n": "Ferragudo", "s": 8, "how": "ברכב כ־20 דקות, חניה בכניסה לכפר, משם ברגל.", "what": "כפר דייגים צבעוני ליד קרבואיירו.", "reel": "https://www.facebook.com/reel/1009796558394419/", "q": "Ferragudo, Portugal", "warn": null}, {"n": "טבירה", "s": 6, "how": "ברכב כ־1.5 שעות, חניה ליד הנהר, משם ברגל. משם לסביליה כ־1.5 שעות, חניה במלון.", "what": "עיירה שקטה, גשר רומי וטירה.", "reel": "https://www.instagram.com/reel/DgqtdDQunTa/", "q": "Tavira, Portugal", "warn": "לא נכנס ב־2.1: אחרי Levels ב־14:45 זה מוסיף כשעה וחצי נסיעה, ולא מגיעים לסביליה ב־19:00."}]}, {"d": "3.1", "city": "סביליה", "sub": "", "c": "sev", "note": "", "p": [{"n": "סנטה קרוז", "s": 8, "how": "מהמלון בסביליה כ־10 דקות הליכה.", "what": "רובע יהודי עתיק, סמטאות וחצרות.", "reel": "https://www.instagram.com/reel/DfLZUUguCAG/", "q": "Barrio de Santa Cruz, Sevilla", "warn": null}, {"n": "אלקסר המלכותי", "s": 10, "how": "מסנטה קרוז כ־5 דקות הליכה.", "what": "ארמון מורי וגנים, הכי מרשים בסביליה.", "reel": "https://www.instagram.com/reel/DIiqkogI3XY/", "q": "Real Alcázar de Sevilla", "warn": null}, {"n": "לאס סטאס", "s": 7, "how": "מהאלקסר כ־15 דקות הליכה.", "what": "מבנה עץ מודרני, תצפית גג.", "reel": "https://www.instagram.com/reel/DhLFbz9yeMr/", "q": "Setas de Sevilla", "warn": null}]}, {"d": "4.1", "city": "סביליה", "sub": "", "c": "sev", "note": "", "p": [{"n": "הקתדרלה והחירלדה", "s": 9, "how": "מהמלון כ־5 דקות הליכה.", "what": "קתדרלה ענקית ומגדל תצפית.", "reel": "https://www.facebook.com/reel/1562144898908384/", "q": "Catedral de Sevilla", "warn": null}, {"n": "טריאנה ושוק טריאנה", "s": 8, "how": "מהקתדרלה כ־20 דקות הליכה דרך הגשר.", "what": "שכונה מעבר לנהר, שוק וברים.", "reel": "https://www.instagram.com/reel/DbDyBv-tDSC/", "q": "Mercado de Triana, Sevilla", "warn": null}, {"n": "פלסה דה אספניה", "s": 10, "how": "מטריאנה כ־25 דקות הליכה לאורך הנהר.", "what": "חצי מעגל ענק, תעלות ואריחים.", "reel": "https://www.instagram.com/reel/DgVIZZyBRME/", "q": "Plaza de España, Sevilla", "warn": null}]}, {"d": "5.1", "city": "אלנטז׳ו", "sub": "", "c": "ale", "note": "", "p": [{"n": "מונסראז", "s": 9, "how": "ברכב כ־15 דקות, חניה מחוץ לחומות מונסראז, משם ברגל.", "what": "כפר מבוצר על גבעה מעל אגם אלקווה.", "reel": "https://www.instagram.com/reel/DJUIQkoMANQ/", "q": "Monsaraz, Portugal", "warn": null}]}, {"d": "6.1", "city": "אבורה", "sub": "לשדה", "c": "ale", "note": "", "p": [{"n": "Évora Cathedral roof", "s": 8, "how": "ברכב כ־50 דקות לאבורה, חניה מחוץ לעיר העתיקה, משם ברגל. משם לשדה כ־1.5 שעות.", "what": "הליכה על גג הקתדרלה, נוף על אבורה.", "reel": "https://www.instagram.com/reel/Da7TZOet4F3/", "q": "Sé de Évora", "warn": null}, {"n": "Roman Temple Évora", "s": 7, "how": "מהקתדרלה כ־3 דקות הליכה.", "what": "מקדש רומי עם עמודים בכיכר.", "reel": "https://www.instagram.com/reel/DZ6D9w3sm3s/", "q": "Templo Romano de Évora", "warn": null}]}], "hotels": ["ליסבון 30.12–1.1: Benfica Hotel FLH 1904, מוזמן.", "לאגוש 1.1: עדיין לא מוזמן.", "סביליה 2–5.1: Hotel Fernando III, מוזמן 3–5.1, הלילה 2–3.1 עוד לא.", "אלנטז׳ו 5.1: São Lourenço do Barrocal, עוד לא מוזמן."], "drives": ["ליסבון ללאגוש: כ־3 שעות, דרך גשר וסקו דה גאמה וכביש A2, נוף כפרי.", "לאגוש לקרבואיירו: כ־45 דקות.", "קרבואיירו לסביליה: כ־2.5 שעות, דרך A22 וגשר גואדיאנה לספרד.", "סביליה לאלנטז׳ו: כ־2 שעות.", "Barrocal לאבורה: כ־50 דקות. אבורה לשדה ליסבון: כ־1.5 שעות."], "walk": ["ליסבון: Benfica ל־Rossio כ־5 דקות, ל־Praça do Comércio כ־12 דקות, לאלפמה כ־20 דקות בעלייה, לטירה כ־25 דקות, ל־Graça כ־30 דקות, ל־Senhora do Monte כ־35 דקות. בלם מהמרכז מונית כ־20 דקות, Pastéis ל־Jerónimos כ־3 דקות, ל־LX Factory כ־15 דקות הליכה.", "לאגוש: מרכז העיר ל־Praia Dona Ana כ־15 דקות, ל־Camilo כ־20 דקות, ל־Ponta da Piedade כ־30 דקות.", "סביליה: Fernando III לקתדרלה כ־5 דקות, לאלקסר כ־7 דקות, לסנטה קרוז כ־10 דקות, ל־Las Setas כ־15 דקות, לטריאנה כ־20 דקות דרך הגשר, ל־Plaza España כ־25 דקות.", "אלנטז׳ו: Monsaraz קטן, הכל 5–10 דקות. אבורה: קתדרלה למקדש הרומי כ־3 דקות."], "way": ["ליסבון ללאגוש: גשר וסקו דה גאמה, מישורי אלנטז׳ו, עצי אלון שעם וזית, הרי מונשיקה לפני אלגרבה.", "לאגוש לסביליה: חוף אלגרבה, מטעי תפוזים, גשר גואדיאנה, מישורי אנדלוסיה.", "סביליה לאלנטז׳ו: כפרים לבנים, גבעות, כרמים ומטעי זית.", "אבורה לליסבון: מישורים, גשר 25 באפריל בכניסה לעיר."]};
+function renderSights(){
+  function mq(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+  function rl(u){return 'ריל '+(/instagram\.com/.test(u)?'באינסטגרם':'בפייסבוק')}
+  var h=SIGHTS.days.map(function(d){
+    var c=CITY[d.c]?CITY[d.c].c:'var(--ink)';
+    return '<div class="sday" style="--c:'+c+'"><h3>'+esc(d.d)+'<small>'+esc(d.city+(d.sub?' · '+d.sub:''))+'</small></h3>'+(d.note?'<p class="dn">'+esc(d.note)+'</p>':'')+'<div class="card">'+d.p.map(function(x){
+      return '<div class="sp'+(x.s<7?' low':'')+'"><div class="sc">'+x.s+'<small>/10</small></div><div class="b"><span class="n">'+esc(x.n)+'</span><span class="w">'+esc(x.what)+'</span><span class="h">🚗🚶 '+esc(x.how)+'</span>'+(x.warn?'<span class="x">⚠ '+esc(x.warn)+'</span>':'')+'<span class="l"><a href="'+esc(mq(x.q))+'" target="_blank" rel="noopener">📍 מפה</a><a href="'+esc(x.reel)+'" target="_blank" rel="noopener">▶ '+rl(x.reel)+'</a></span></div></div>'}).join('')+'</div></div>'}).join('');
+  function blk(t,a){return '<h3 class="sh">'+t+'</h3><div class="card sx"><div class="row"><div><ul>'+a.map(function(x){return '<li>'+esc(x)+'</li>'}).join('')+'</ul></div></div></div>'}
+  h+=blk('מלונות',SIGHTS.hotels)+blk('נסיעות',SIGHTS.drives)+blk('הליכה בין מקומות',SIGHTS.walk)+blk('מה רואים בדרך',SIGHTS.way);
+  document.getElementById('sightList').innerHTML=h;
+}
 function showTab(t){
   if(!document.querySelector('section[data-tab="'+t+'"]'))t='plan';
   document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.go===t)});
@@ -801,7 +838,7 @@ document.getElementById('cityF').addEventListener('click',function(e){var b=e.ta
 
 /* during the trip the guide opens on today's city */
 (function(){var d=DAYS.filter(function(x){return x.d===todayIso()})[0]; if(d){cityF=d.city;dayF=d.d;}})();
-renderCount();renderDays();renderSched();renderGuide();renderOpts();renderHotels();renderTasks();renderBooks();
+renderCount();renderDays();renderSched();renderGuide();renderOpts();renderHotels();renderTasks();renderBooks();renderSights();
 var lastTab=null; try{lastTab=sessionStorage.getItem('lisbon2027:tab'); if(lastTab)showTab(lastTab)}catch(e){}
 loadWeather();
 })();
