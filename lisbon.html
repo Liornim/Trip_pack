@@ -236,6 +236,11 @@ body:not(.t-plan) .route{font-size:32px}
 .place:first-child{border-top:0}
 .place .ic{flex:0 0 26px;font-size:19px;line-height:1.4;text-align:center}
 .place .b{flex:1;min-width:0}
+.place .ph{flex:0 0 96px;position:relative;display:block;border-radius:10px;overflow:hidden;background:var(--soft)}
+.place .ph img{display:block;width:96px;height:170px;object-fit:cover}
+.place .ph span{position:absolute;inset:auto 0 0 0;background:#000a;color:#fff;font-size:12px;font-weight:700;text-align:center;padding:3px 0}
+.place .rl{display:inline-block;margin-top:6px;background:#E1306C;color:#fff;font-weight:700;font-size:13.5px;text-decoration:none;border-radius:999px;padding:3px 12px}
+.place .rl.fb{background:#1877F2}
 .place .n{font-weight:700}
 .place .d{display:block;font-size:14px;color:var(--muted);line-height:1.4}
 .place .go{flex:0 0 auto;align-self:center;font-size:13px;font-weight:700;color:var(--c);border:1px solid currentColor;border-radius:999px;padding:1px 10px;text-decoration:none}
@@ -256,7 +261,7 @@ body:not(.t-plan) .route{font-size:32px}
 
 <header class="board">
   <h1 class="route">ליסבון · לאגוש · סביליה · אלנטז׳ו</h1>
-  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v5.10</span></div>
+  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v5.11</span></div>
   <div class="count" id="count"></div>
   <div class="flights">
     <div class="fl"><small>הלוך · רביעי 30.12 · <span dir="ltr">LY375</span></small><b>13:40 → 17:50</b><span>תל אביב ← ליסבון</span></div>
@@ -357,7 +362,7 @@ body:not(.t-plan) .route{font-size:32px}
 </div>
 </section>
 
-<div class="foot">גרסה 5.10 · עודכן 21.12.2026 · אתרים: תמונה וכפתור ריל לכל 29 המקומות · מסעדות: תמונה וכפתור ריל לכל מקום · טאב חדש "מסעדות": כל 35 המקומות של Muse · Levels הוזמן (אושר מהכתובת הרשמית) · טאב "אתרים": המדריך המתוקן של Muse (גרסה 7) · טאבים חדשים למשימות, מלונות והזמנות · הוזמנו Sea Me ו־Bloco (31.12) ו־La Brunilda (4.1), עם מייל אישור · חלופות חדשות של Muse ל־14 מקומות, נבדקו לתאריך ולשעה שלנו · בלו״ז: סטטוס הזמנה ליד כל מקום, וחלופות של Muse רק אם פתוחות בזמן שלנו (עם ריל וקישור למפה) · חוות דעת מ־Muse עם קישורים, כל קישור נבדק (✓ = על המקום), ריל גם ל־Sea Me, Prado Wine Bar, Bloco ו־Mosto, והחלפות ל־31.12 ול־1.1 · מסלול חדש: ליסבון, לאגוש, סביליה, אלנטז׳ו · מזג אוויר נבדק 19.12.2026</div>
+<div class="foot">גרסה 5.11 · עודכן 21.12.2026 · מדריך: תמונה וריל לברים ולשאר המקומות שיש להם חומר מ־Muse · אתרים: תמונה וכפתור ריל לכל 29 המקומות · מסעדות: תמונה וכפתור ריל לכל מקום · טאב חדש "מסעדות": כל 35 המקומות של Muse · Levels הוזמן (אושר מהכתובת הרשמית) · טאב "אתרים": המדריך המתוקן של Muse (גרסה 7) · טאבים חדשים למשימות, מלונות והזמנות · הוזמנו Sea Me ו־Bloco (31.12) ו־La Brunilda (4.1), עם מייל אישור · חלופות חדשות של Muse ל־14 מקומות, נבדקו לתאריך ולשעה שלנו · בלו״ז: סטטוס הזמנה ליד כל מקום, וחלופות של Muse רק אם פתוחות בזמן שלנו (עם ריל וקישור למפה) · חוות דעת מ־Muse עם קישורים, כל קישור נבדק (✓ = על המקום), ריל גם ל־Sea Me, Prado Wine Bar, Bloco ו־Mosto, והחלפות ל־31.12 ול־1.1 · מסלול חדש: ליסבון, לאגוש, סביליה, אלנטז׳ו · מזג אוויר נבדק 19.12.2026</div>
 </div>
 
 <nav class="tabs" id="tabs">
@@ -386,49 +391,49 @@ var CITY={
 /* ===== מקומות ===== k: food|bar|fado|see|stay  · f: book|chk|top */
 var P={
  /* ליסבון */
- ramiro:{c:'lis',k:'food',n:'Cervejaria Ramiro',q:'Cervejaria Ramiro Lisboa',d:'בית הפירות־ים הכי מפורסם בעיר: סרטנים, שרימפס בשום ולסיום סטייק בלחמנייה (prego). רועש וכיפי. לרוב יש תור, להגיע מוקדם. סגור בשני.',f:'top'},
- avillez:{c:'lis',k:'food',n:'Bairro do Avillez',q:'Bairro do Avillez Chiado',d:'מתחם של השף ז׳וזה אביליש בשיאדו: טברנה, מסעדת דגים ופטיו. בסילבסטר יש תפריט חג.',f:'book'},
- belcanto:{c:'lis',k:'food',n:'Belcanto',q:'Belcanto Lisboa',d:'שני כוכבי מישלן, ספינת הדגל של אביליש. ארוחת טעימות לערב מיוחד.',f:'book'},
- flores:{c:'lis',k:'food',n:'Taberna da Rua das Flores',q:'Taberna da Rua das Flores',d:'טברנה קטנה עם מנות פורטוגזיות קטנות ומעולות. אין הזמנות, נרשמים בדלת.'},
- pradowine:{c:'lis',k:'bar',n:'Prado Wine Bar',q:'Prado Wine Bar Rua das Pedras Negras 35 Lisboa',d:'בר היין של Prado, יין טבעי פורטוגלי, ליד הקתדרלה. החליף את By the Wine ב־31.12.',f:'book'},
- bloco:{c:'lis',k:'bar',n:'Bloco',q:'Bloco Rua Nova da Trindade 11 Lisboa',d:'בר יין טבעי וקוקטיילים עם DJ, 30 מטר מ־Bairro do Avillez. החליף את Pensão Amor ב־31.12.',f:'book'},
- prado:{c:'lis',k:'food',n:'Prado',q:'Prado restaurante Lisboa',d:'מטבח עונתי מקומי, עם יין טבעי. אווירה מודרנית ליד הקתדרלה.',f:'book'},
- timeout:{c:'lis',k:'food',n:'Time Out Market',q:'Time Out Market Lisboa',d:'שוק אוכל בקאיש דו סודרה, עם דוכנים של שפים מוכרים. טוב לצהריים מהירים.'},
- manteigaria:{c:'lis',k:'food',n:'Manteigaria',q:'Manteigaria Chiado',d:'פסטל דה נאטה חם מהתנור, הכי טובים בעיר. בשיאדו, בעמידה ליד הדלפק.'},
- redfrog:{c:'lis',k:'bar',n:'Red Frog',q:'Red Frog Lisboa',d:'ספיקאיזי שנמצא ברשימת 50 הברים הטובים בעולם. מצלצלים בפעמון מתחת לצפרדע האדומה.',f:'book'},
+ ramiro:{c:'lis',k:'food',n:'Cervejaria Ramiro',q:'Cervejaria Ramiro Lisboa',d:'בית הפירות־ים הכי מפורסם בעיר: סרטנים, שרימפס בשום ולסיום סטייק בלחמנייה (prego). רועש וכיפי. לרוב יש תור, להגיע מוקדם. סגור בשני.',f:'top',img:'img/food/cervejaria-ramiro.jpg',reel:'https://www.instagram.com/reel/DPZvy_cD3dr/'},
+ avillez:{c:'lis',k:'food',n:'Bairro do Avillez',q:'Bairro do Avillez Chiado',d:'מתחם של השף ז׳וזה אביליש בשיאדו: טברנה, מסעדת דגים ופטיו. בסילבסטר יש תפריט חג.',f:'book',img:'img/food/bairro-do-avillez-pteo.jpg',reel:'https://www.instagram.com/reel/DVbMQFGjfTO/'},
+ belcanto:{c:'lis',k:'food',n:'Belcanto',q:'Belcanto Lisboa',d:'שני כוכבי מישלן, ספינת הדגל של אביליש. ארוחת טעימות לערב מיוחד.',f:'book',img:'img/food/belcanto.jpg',reel:'https://www.instagram.com/reel/Dax9nzICKBd/'},
+ flores:{c:'lis',k:'food',n:'Taberna da Rua das Flores',q:'Taberna da Rua das Flores',d:'טברנה קטנה עם מנות פורטוגזיות קטנות ומעולות. אין הזמנות, נרשמים בדלת.',img:'img/food/taberna-da-rua-das-flores.jpg',reel:'https://www.instagram.com/reel/Dd4DNSctp43/'},
+ pradowine:{c:'lis',k:'bar',n:'Prado Wine Bar',q:'Prado Wine Bar Rua das Pedras Negras 35 Lisboa',d:'בר היין של Prado, יין טבעי פורטוגלי, ליד הקתדרלה. החליף את By the Wine ב־31.12.',f:'book',img:'img/food/prado-wine-bar.jpg',reel:'https://www.instagram.com/reel/DTnYC5CDoyT/'},
+ bloco:{c:'lis',k:'bar',n:'Bloco',q:'Bloco Rua Nova da Trindade 11 Lisboa',d:'בר יין טבעי וקוקטיילים עם DJ, 30 מטר מ־Bairro do Avillez. החליף את Pensão Amor ב־31.12.',f:'book',reel:'https://www.instagram.com/reel/DQS2douDcd2/'},
+ prado:{c:'lis',k:'food',n:'Prado',q:'Prado restaurante Lisboa',d:'מטבח עונתי מקומי, עם יין טבעי. אווירה מודרנית ליד הקתדרלה.',f:'book',img:'img/food/prado.jpg',reel:'https://www.instagram.com/reel/DbQ2AjOohzm/'},
+ timeout:{c:'lis',k:'food',n:'Time Out Market',q:'Time Out Market Lisboa',d:'שוק אוכל בקאיש דו סודרה, עם דוכנים של שפים מוכרים. טוב לצהריים מהירים.',reel:'https://www.facebook.com/reel/1244856458111133/'},
+ manteigaria:{c:'lis',k:'food',n:'Manteigaria',q:'Manteigaria Chiado',d:'פסטל דה נאטה חם מהתנור, הכי טובים בעיר. בשיאדו, בעמידה ליד הדלפק.',img:'img/food/manteigaria.jpg',reel:'https://www.instagram.com/reel/CSgbcSAjtxs/'},
+ redfrog:{c:'lis',k:'bar',n:'Red Frog',q:'Red Frog Lisboa',d:'ספיקאיזי שנמצא ברשימת 50 הברים הטובים בעולם. מצלצלים בפעמון מתחת לצפרדע האדומה.',f:'book',reel:'https://www.instagram.com/reel/DRDM0PkCO0M/'},
  monkey:{c:'lis',k:'bar',n:'Monkey Mash',q:'Monkey Mash Lisboa',d:'האח הצעיר והשמח של Red Frog, באותו בניין. קוקטיילים טרופיים.'},
  toca:{c:'lis',k:'bar',n:'Toca da Raposa',q:'Toca da Raposa Lisboa',d:'בר קוקטיילים אינטימי בשיאדו, עם צמחים מלוקטים. מתאים לדייט.',f:'book'},
- cinco:{c:'lis',k:'bar',n:'Cinco Lounge',q:'Cinco Lounge Principe Real',d:'בר הקוקטיילים הוותיק והמכובד בפרינסיפה ריאל.'},
+ cinco:{c:'lis',k:'bar',n:'Cinco Lounge',q:'Cinco Lounge Principe Real',d:'בר הקוקטיילים הוותיק והמכובד בפרינסיפה ריאל.',img:'img/food/cinco-lounge.jpg',reel:'https://www.instagram.com/reel/DVRcG4AALlN/'},
  bahr:{c:'lis',k:'bar',n:'BAHR Rooftop',q:'BAHR Bairro Alto Hotel',d:'גג מלון Bairro Alto Hotel, עם תצפית על הנהר. מושלם לשקיעה.'},
- bythewine:{c:'lis',k:'bar',n:'By the Wine',q:'By the Wine Chiado',d:'מרתף מקומר עם 200+ יינות פורטוגזיים בכוס ובקבוק, וקרש גבינות ונקניקים.'},
- pink:{c:'lis',k:'bar',n:'Pink Street · Pensão Amor',q:'Pensão Amor Lisboa',d:'הרחוב הוורוד בקאיש דו סודרה. פנסאו אמור הוא בית בושת לשעבר שהפך לבר. שם הלילה מתחיל.'},
+ bythewine:{c:'lis',k:'bar',n:'By the Wine',q:'By the Wine Chiado',d:'מרתף מקומר עם 200+ יינות פורטוגזיים בכוס ובקבוק, וקרש גבינות ונקניקים.',img:'img/food/by-the-wine.jpg',reel:'https://www.instagram.com/reel/DcZWLHTso9s/'},
+ pink:{c:'lis',k:'bar',n:'Pink Street · Pensão Amor',q:'Pensão Amor Lisboa',d:'הרחוב הוורוד בקאיש דו סודרה. פנסאו אמור הוא בית בושת לשעבר שהפך לבר. שם הלילה מתחיל.',reel:'https://www.instagram.com/p/DPj9GPjkbSH/'},
  lux:{c:'lis',k:'bar',n:'Lux Frágil',q:'Lux Fragil Lisboa',d:'המועדון הכי ידוע בליסבון, על הנהר. נפתח מאוחר, אחרי 1:00.',f:'chk'},
  chico:{c:'lis',k:'fado',n:'Tasca do Chico',q:'Tasca do Chico Bairro Alto',d:'פאדו אמיתי בטברנה צפופה. אין הזמנות, באים ונדחסים.'},
  frades:{c:'lis',k:'fado',n:'Mesa de Frades',q:'Mesa de Frades Lisboa',d:'פאדו אינטימי בכנסייה קטנה לשעבר עם קירות אזולז׳ו, באלפמה. ארוחת ערב ואז שירה.',f:'book'},
- alfama:{c:'lis',k:'see',n:'אלפמה ופורטש דו סול',q:'Miradouro das Portas do Sol',d:'השכונה העתיקה: סמטאות, כביסה על חבלים ותצפית על הגגות והנהר.'},
- castelo:{c:'lis',k:'see',n:'טירת סאו ז׳ורז׳ה',q:'Castelo de São Jorge',d:'הטירה מעל אלפמה, עם התצפית הרחבה ביותר על העיר. כשעה.'},
- monte:{c:'lis',k:'see',n:'מירדורו דה סניורה דו מונטה',q:'Miradouro da Senhora do Monte',d:'התצפית הכי גבוהה בעיר. המקום לשקיעה.'},
- comercio:{c:'lis',k:'see',n:'פראסה דו קומרסיו',q:'Praça do Comércio',d:'הכיכר הגדולה על הנהר. בחצות של הסילבסטר יש זיקוקים והופעות.'},
- belem:{c:'lis',k:'see',n:'בלם: פסטייש דה בלם',q:'Pastéis de Belém',d:'הפסטל דה נאטה המקורי מ־1837, ליד מנזר ז׳רונימוש. 15 דקות במונית מהמרכז.'},
- seame:{c:'lis',k:'food',n:'Sea Me',q:'Sea Me Peixaria Moderna Lisboa',d:'פירות ים ודגים בשיאדו, בגישה מודרנית. חלופה קרובה לרמירו.',f:'book'},
+ alfama:{c:'lis',k:'see',n:'אלפמה ופורטש דו סול',q:'Miradouro das Portas do Sol',d:'השכונה העתיקה: סמטאות, כביסה על חבלים ותצפית על הגגות והנהר.',img:'img/sights/s01.jpg',reel:'https://www.instagram.com/reel/DgmzskRRkD2/'},
+ castelo:{c:'lis',k:'see',n:'טירת סאו ז׳ורז׳ה',q:'Castelo de São Jorge',d:'הטירה מעל אלפמה, עם התצפית הרחבה ביותר על העיר. כשעה.',img:'img/sights/s10.jpg',reel:'https://www.facebook.com/reel/1169521945825761/'},
+ monte:{c:'lis',k:'see',n:'מירדורו דה סניורה דו מונטה',q:'Miradouro da Senhora do Monte',d:'התצפית הכי גבוהה בעיר. המקום לשקיעה.',img:'img/sights/s05.jpg',reel:'https://www.instagram.com/reel/DchIGwNoCLn/'},
+ comercio:{c:'lis',k:'see',n:'פראסה דו קומרסיו',q:'Praça do Comércio',d:'הכיכר הגדולה על הנהר. בחצות של הסילבסטר יש זיקוקים והופעות.',img:'img/sights/s00.jpg',reel:'https://www.instagram.com/reel/DS-r4F2jSQr/'},
+ belem:{c:'lis',k:'see',n:'בלם: פסטייש דה בלם',q:'Pastéis de Belém',d:'הפסטל דה נאטה המקורי מ־1837, ליד מנזר ז׳רונימוש. 15 דקות במונית מהמרכז.',img:'img/sights/s02.jpg',reel:'https://www.instagram.com/reel/DY15d5dqITA/'},
+ seame:{c:'lis',k:'food',n:'Sea Me',q:'Sea Me Peixaria Moderna Lisboa',d:'פירות ים ודגים בשיאדו, בגישה מודרנית. חלופה קרובה לרמירו.',f:'book',img:'img/food/sea-me.jpg',reel:'https://www.instagram.com/reel/DN-XCI-iOOy/'},
  trindade:{c:'lis',k:'food',n:'Cervejaria Trindade',q:'Cervejaria Trindade Lisboa',d:'בית בירה במנזר לשעבר, עם קירות אזולז׳ו. סטייק, פירות ים ובירה. בין שיאדו לבאיירו אלטו.'},
- spedro:{c:'lis',k:'see',n:'מירדורו סאו פדרו דה אלקנטרה',q:'Miradouro de São Pedro de Alcântara',d:'תצפית גן על העיר והטירה, בקצה באיירו אלטו. הכי קרובה למלון.'},
- scatarina:{c:'lis',k:'see',n:'מירדורו דה סנטה קתרינה',q:'Miradouro de Santa Catarina',d:'תצפית על הנהר והגשר, עם קיוסק ואווירה צעירה. מושלם לשקיעה.'},
- alfalfa:{c:'sev',k:'food',n:'Bar Alfalfa',q:'Bar Alfalfa Sevilla',d:'בר כפרי קטן ועמוס בכיכר אלפלפה. טאפאס איטלקיות־ספרדיות ויין טוב.'},
+ spedro:{c:'lis',k:'see',n:'מירדורו סאו פדרו דה אלקנטרה',q:'Miradouro de São Pedro de Alcântara',d:'תצפית גן על העיר והטירה, בקצה באיירו אלטו. הכי קרובה למלון.',img:'img/sights/s08.jpg',reel:'https://www.facebook.com/reel/1088829216125594/'},
+ scatarina:{c:'lis',k:'see',n:'מירדורו דה סנטה קתרינה',q:'Miradouro de Santa Catarina',d:'תצפית על הנהר והגשר, עם קיוסק ואווירה צעירה. מושלם לשקיעה.',img:'img/sights/s09.jpg',reel:'https://www.instagram.com/reel/DfxfFplovHt/'},
+ alfalfa:{c:'sev',k:'food',n:'Bar Alfalfa',q:'Bar Alfalfa Sevilla',d:'בר כפרי קטן ועמוס בכיכר אלפלפה. טאפאס איטלקיות־ספרדיות ויין טוב.',img:'img/food/bar-alfalfa.jpg',reel:'https://www.instagram.com/reel/DGiWFIfsXBA/'},
  carboneria:{c:'sev',k:'fado',n:'La Carbonería',q:'La Carboneria Sevilla',d:'מחסן פחם לשעבר עם פלמנקו חי, בלי כרטיס. מקומי ולא מלוטש. בדרך כלל מ־22:30.',f:'chk'},
  /* אלנטז'ו */
- barrocal:{c:'ale',k:'stay',n:'São Lourenço do Barrocal',q:'São Lourenço do Barrocal',d:'אחוזה של 780 הקטר עם כרמים, יקב ומסעדה בתוך המקום. 7 ק״מ ממונסראז. אפשר טעימות יין וסיור ביקב.',f:'top'},
- monsaraz:{c:'ale',k:'see',n:'מונסראז',q:'Monsaraz',d:'כפר מבוצר מימי הביניים על גבעה. רחובות מרוצפים, ומהמגדל רואים את אגם אלקבה ואת ספרד. הכי יפה בשקיעה.',f:'top'},
+ barrocal:{c:'ale',k:'stay',n:'São Lourenço do Barrocal',q:'São Lourenço do Barrocal',d:'אחוזה של 780 הקטר עם כרמים, יקב ומסעדה בתוך המקום. 7 ק״מ ממונסראז. אפשר טעימות יין וסיור ביקב.',f:'top',img:'img/food/so-loureno-do-barrocal.jpg',reel:'https://www.instagram.com/reel/Da0HWYQve1Y/'},
+ monsaraz:{c:'ale',k:'see',n:'מונסראז',q:'Monsaraz',d:'כפר מבוצר מימי הביניים על גבעה. רחובות מרוצפים, ומהמגדל רואים את אגם אלקבה ואת ספרד. הכי יפה בשקיעה.',f:'top',img:'img/sights/s26.jpg',reel:'https://www.instagram.com/reel/DJUIQkoMANQ/'},
  templarios:{c:'ale',k:'food',n:'Taverna Os Templários',q:'Taverna Os Templarios Monsaraz',d:'אוכל אלנטז׳ו כבד וטוב בתוך החומות, עם תצפית לאגם.',f:'chk'},
  sabores:{c:'ale',k:'food',n:'Sabores de Monsaraz',q:'Sabores de Monsaraz',d:'מסעדה קטנה בכפר עם נוף יפה.',f:'chk'},
  /* סביליה */
- rinconcillo:{c:'sev',k:'food',n:'El Rinconcillo',q:'El Rinconcillo Sevilla',d:'בר הטאפאס הוותיק בעיר, משנת 1670. חמון, ספינקה (תרד עם חומוס), והחשבון נרשם בגיר על הבר.',f:'top'},
- columnas:{c:'sev',k:'food',n:'Bodega Santa Cruz · Las Columnas',q:'Bodega Santa Cruz Las Columnas Sevilla',d:'בר עמידה תוסס בסנטה קרוז. זול, מהיר ומקומי.'},
+ rinconcillo:{c:'sev',k:'food',n:'El Rinconcillo',q:'El Rinconcillo Sevilla',d:'בר הטאפאס הוותיק בעיר, משנת 1670. חמון, ספינקה (תרד עם חומוס), והחשבון נרשם בגיר על הבר.',f:'top',img:'img/food/el-rinconcillo.jpg',reel:'https://www.instagram.com/reel/DQ47DSPCc0M/'},
+ columnas:{c:'sev',k:'food',n:'Bodega Santa Cruz · Las Columnas',q:'Bodega Santa Cruz Las Columnas Sevilla',d:'בר עמידה תוסס בסנטה קרוז. זול, מהיר ומקומי.',img:'img/food/las-columnas-bodega-santa-cruz.jpg',reel:'https://www.instagram.com/reel/Dg8vITXSR6q/'},
  eslava:{c:'sev',k:'food',n:'Espacio Eslava',q:'Espacio Eslava Sevilla',d:'טאפאס יצירתיות, מהמקומות הכי מדוברים בעיר. ביצה על עוגת פטריות, צלעות בדבש.',f:'chk'},
  traga:{c:'sev',k:'food',n:'El Traga',q:'El Traga Sevilla',d:'מהטאפאס היצירתיות הטובות בסביליה.',f:'chk'},
  romero:{c:'sev',k:'food',n:'Bodeguita Romero',q:'Bodeguita Romero Sevilla',d:'הטאפה הקלאסית: מונטדיטו דה פרינגה, לחמנייה עם בשר חזיר מבושל, צ׳וריסו ומורסייה.'},
  morales:{c:'sev',k:'food',n:'Casa Morales',q:'Casa Morales Sevilla',d:'בודגה משפחתית מ־1850, עם חביות ענק. כמעט לא השתנתה מאז.'},
- brunilda:{c:'sev',k:'food',n:'La Brunilda',q:'La Brunilda Tapas Sevilla',d:'טאפאס מודרניות ומדויקות, בשולי המרכז. הרבה מקומיים.',f:'chk'},
+ brunilda:{c:'sev',k:'food',n:'La Brunilda',q:'La Brunilda Tapas Sevilla',d:'טאפאס מודרניות ומדויקות, בשולי המרכז. הרבה מקומיים.',f:'chk',img:'img/food/la-brunilda.jpg',reel:'https://www.instagram.com/reel/DbO_5SVpyTw/'},
  dosmayo:{c:'sev',k:'food',n:'Dos de Mayo',q:'Bar Dos de Mayo Sevilla',d:'טאפאס דגים ופירות ים, בין האלמדה לסטאס.'},
  golondrinas:{c:'sev',k:'food',n:'Las Golondrinas',q:'Las Golondrinas Triana',d:'בר טאפאס קלאסי בטריאנה. פטריות על הפלאנצ׳ה וסלמורחו.',f:'chk'},
  memoria:{c:'sev',k:'fado',n:'Casa de la Memoria',q:'Casa de la Memoria Sevilla',d:'פלמנקו אותנטי בחצר של ארמון, כ־100 מקומות, בלי מיקרופונים. כשעה, החל מ־23 €. נמכר כמעט כל ערב.',f:'book'},
@@ -437,20 +442,20 @@ var P={
  corner:{c:'sev',k:'bar',n:'The Corner House',q:'The Corner House Sevilla',d:'גג עם דק עץ מעל האלמדה דה הרקולס. משם יורדים לבארים.'},
  alameda:{c:'sev',k:'bar',n:'אלמדה דה הרקולס',q:'Alameda de Hércules',d:'כיכר ענקית עם עשרות ברים. המרכז של חיי הלילה האלטרנטיביים והצעירים. מתחיל אחרי 23:00.'},
  garlochi:{c:'sev',k:'bar',n:'El Garlochi',q:'El Garlochi Sevilla',d:'בר קיטש של סמנה סנטה: קטורת, פסלי קדושים ושוט Sangre de Cristo. חוויה.'},
- alcazar:{c:'sev',k:'see',n:'אלקסר המלכותי',q:'Real Alcázar de Sevilla',d:'ארמון מורי־נוצרי וגנים. השיא של סביליה. שעתיים עד שלוש. כרטיס לשעה מסוימת.',f:'book'},
- catedral:{c:'sev',k:'see',n:'הקתדרלה והחירלדה',q:'Catedral de Sevilla',d:'הקתדרלה הגותית הגדולה בעולם. עולים לחירלדה ברמפה, בלי מדרגות. כ־75 דקות. בראשון רק מ־14:30.',f:'book'},
- espana:{c:'sev',k:'see',n:'פלסה דה אספניה',q:'Plaza de España Sevilla',d:'הכיכר החצי־עגולה עם האריחים והתעלה. הכי יפה אחה״צ.'},
- setas:{c:'sev',k:'see',n:'לאס סטאס (Metropol Parasol)',q:'Setas de Sevilla',d:'מבנה העץ הענק. בשקיעה הולכים על הגג.'},
- triana:{c:'sev',k:'see',n:'טריאנה ושוק טריאנה',q:'Mercado de Triana',d:'שכונת הפלמנקו והקרמיקה מעבר לנהר. מטיילים לאורך קאיה בטיס.'},
- santacruz:{c:'sev',k:'see',n:'סנטה קרוז',q:'Barrio Santa Cruz Sevilla',d:'הרובע היהודי לשעבר: סמטאות, פטיו ועצי תפוזים.'},
+ alcazar:{c:'sev',k:'see',n:'אלקסר המלכותי',q:'Real Alcázar de Sevilla',d:'ארמון מורי־נוצרי וגנים. השיא של סביליה. שעתיים עד שלוש. כרטיס לשעה מסוימת.',f:'book',img:'img/sights/s21.jpg',reel:'https://www.instagram.com/reel/DIiqkogI3XY/'},
+ catedral:{c:'sev',k:'see',n:'הקתדרלה והחירלדה',q:'Catedral de Sevilla',d:'הקתדרלה הגותית הגדולה בעולם. עולים לחירלדה ברמפה, בלי מדרגות. כ־75 דקות. בראשון רק מ־14:30.',f:'book',img:'img/sights/s23.jpg',reel:'https://www.facebook.com/reel/1562144898908384/'},
+ espana:{c:'sev',k:'see',n:'פלסה דה אספניה',q:'Plaza de España Sevilla',d:'הכיכר החצי־עגולה עם האריחים והתעלה. הכי יפה אחה״צ.',img:'img/sights/s25.jpg',reel:'https://www.instagram.com/reel/DgVIZZyBRME/'},
+ setas:{c:'sev',k:'see',n:'לאס סטאס (Metropol Parasol)',q:'Setas de Sevilla',d:'מבנה העץ הענק. בשקיעה הולכים על הגג.',img:'img/sights/s22.jpg',reel:'https://www.instagram.com/reel/DhLFbz9yeMr/'},
+ triana:{c:'sev',k:'see',n:'טריאנה ושוק טריאנה',q:'Mercado de Triana',d:'שכונת הפלמנקו והקרמיקה מעבר לנהר. מטיילים לאורך קאיה בטיס.',img:'img/sights/s24.jpg',reel:'https://www.instagram.com/reel/DbDyBv-tDSC/'},
+ santacruz:{c:'sev',k:'see',n:'סנטה קרוז',q:'Barrio Santa Cruz Sevilla',d:'הרובע היהודי לשעבר: סמטאות, פטיו ועצי תפוזים.',img:'img/sights/s20.jpg',reel:'https://www.instagram.com/reel/DfLZUUguCAG/'},
  /* אלגרבה */
- mosto:{c:'alg',k:'bar',n:'Mosto - Wine Shop & Bar',q:'Mosto Wine Shop Bar Rua dos Celeiros 7 Lagos',d:'בר יין עם טאפאס בלאגוש. בגוגל מפות פתוח ב־1.1 בשעות 12:00–23:30.',f:'book'},
- algarseco:{c:'alg',k:'see',n:'אלגר סקו',q:'Algar Seco Carvoeiro',d:'תצורות סלע וקשתות מעל המים, בקצה כרבואירו. מטיילים על שביל עץ. מושלם לשקיעה.',f:'top'},
- valleys:{c:'alg',k:'see',n:'שביל שבעת העמקים התלויים',q:'Percurso dos Sete Vales Suspensos',d:'שביל צוקים מפראיה דה מרינייה לבנגיל, כ־6 ק״מ לכיוון. אפשר ללכת חלק ולחזור.',f:'top'},
- marinha:{c:'alg',k:'see',n:'פראיה דה מרינייה',q:'Praia da Marinha',d:'אחד החופים היפים באירופה. התצפית מלמעלה שווה גם בחורף.'},
- benagil:{c:'alg',k:'see',n:'בנגיל',q:'Benagil Cave viewpoint',d:'מהצוק מעל רואים את חור המערה הידועה. בחורף שייט אליה תלוי בים.',f:'chk'},
- piedade:{c:'alg',k:'see',n:'פונטה דה פיאדה',q:'Ponta da Piedade Lagos',d:'צוקים זהובים ומדרגות לים, בקצה לאגוש. כמה דקות נסיעה מהעיר, כ־35 דקות מכרבואירו.'},
- tavira:{c:'alg',k:'see',n:'טבירה',q:'Tavira',d:'העיירה הכי יפה באלגרבה: גשר רומי וגגות פירמידה. על הדרך מלאגוש לסביליה.'},
+ mosto:{c:'alg',k:'bar',n:'Mosto - Wine Shop & Bar',q:'Mosto Wine Shop Bar Rua dos Celeiros 7 Lagos',d:'בר יין עם טאפאס בלאגוש. בגוגל מפות פתוח ב־1.1 בשעות 12:00–23:30.',f:'book',img:'img/food/mosto-wine-shop-bar.jpg',reel:'https://www.instagram.com/reel/DW_L8GkiDXp/'},
+ algarseco:{c:'alg',k:'see',n:'אלגר סקו',q:'Algar Seco Carvoeiro',d:'תצורות סלע וקשתות מעל המים, בקצה כרבואירו. מטיילים על שביל עץ. מושלם לשקיעה.',f:'top',img:'img/sights/s14.jpg',reel:'https://www.instagram.com/reel/DV1JoHPCOrv/'},
+ valleys:{c:'alg',k:'see',n:'שביל שבעת העמקים התלויים',q:'Percurso dos Sete Vales Suspensos',d:'שביל צוקים מפראיה דה מרינייה לבנגיל, כ־6 ק״מ לכיוון. אפשר ללכת חלק ולחזור.',f:'top',img:'img/sights/s15.jpg',reel:'https://www.instagram.com/reel/DgrZzCIM39s/'},
+ marinha:{c:'alg',k:'see',n:'פראיה דה מרינייה',q:'Praia da Marinha',d:'אחד החופים היפים באירופה. התצפית מלמעלה שווה גם בחורף.',img:'img/sights/s16.jpg',reel:'https://www.instagram.com/reel/Da0xTOlIwCB/'},
+ benagil:{c:'alg',k:'see',n:'בנגיל',q:'Benagil Cave viewpoint',d:'מהצוק מעל רואים את חור המערה הידועה. בחורף שייט אליה תלוי בים.',f:'chk',img:'img/sights/s17.jpg',reel:'https://www.facebook.com/reel/1505867845072459/'},
+ piedade:{c:'alg',k:'see',n:'פונטה דה פיאדה',q:'Ponta da Piedade Lagos',d:'צוקים זהובים ומדרגות לים, בקצה לאגוש. כמה דקות נסיעה מהעיר, כ־35 דקות מכרבואירו.',img:'img/sights/s13.jpg',reel:'https://www.instagram.com/reel/DgiMffhxuhS/'},
+ tavira:{c:'alg',k:'see',n:'טבירה',q:'Tavira',d:'העיירה הכי יפה באלגרבה: גשר רומי וגגות פירמידה. על הדרך מלאגוש לסביליה.',img:'img/sights/s19.jpg',reel:'https://www.instagram.com/reel/DgqtdDQunTa/'},
  reidaspraias:{c:'alg',k:'food',n:'Rei das Praias',q:'Rei das Praias Ferragudo',d:'מסעדת חוף בתוך צוק, ליד פרגודו. מהמעטות שפתוחות כל השנה, חוץ מכמה ימים סביב חג המולד. הכי טובה בצהריים.',f:'chk'},
  gaspacho:{c:'alg',k:'food',n:'Gaspacho & Migas',q:'Gaspacho & Migas Lagoa',d:'מסעדה מוערכת בלגואה, 10 דקות מכרבואירו.',f:'chk'},
  chefs:{c:'alg',k:'food',n:'Chef׳s Kitchen',q:'Chefs Kitchen Carvoeiro',d:'ארוחת ערב במרכז כרבואירו. פתוח שלישי עד שבת.',f:'chk'},
@@ -758,7 +763,7 @@ function renderGuide(){
     var list=Object.keys(P).map(function(id){return P[id]}).filter(function(p){return p.c===cityF&&p.k===k});
     if(!list.length)return;
     html+='<h3 style="--c:'+c.c+'">'+KIND[k][0]+' '+KIND[k][1]+'</h3><div class="card" style="--c:'+c.c+'">'+
-      list.map(function(p){return '<div class="place"><span class="ic">'+KIND[k][0]+'</span><div class="b"><span class="n">'+esc(p.n)+'</span>'+flag(p)+'<span class="d">'+esc(p.d)+'</span></div>'+
+      list.map(function(p){var rk=p.reel?(/facebook\.com/.test(p.reel)?['fb','ריל בפייסבוק']:(/\/p\//.test(p.reel)?['','פוסט באינסטגרם']:['','ריל באינסטגרם'])):null;return '<div class="place">'+(p.img?'<a class="ph" href="'+esc(p.reel||mapUrl(p))+'" target="_blank" rel="noopener"><img loading="lazy" src="'+esc(p.img)+'" alt="'+esc(p.n)+'">'+(p.reel?'<span>▶ ריל</span>':'')+'</a>':'<span class="ic">'+KIND[k][0]+'</span>')+'<div class="b"><span class="n">'+esc(p.n)+'</span>'+flag(p)+'<span class="d">'+esc(p.d)+'</span>'+(rk?'<a class="rl '+rk[0]+'" href="'+esc(p.reel)+'" target="_blank" rel="noopener">▶ '+rk[1]+'</a>':'')+'</div>'+
         '<a class="go" href="'+mapUrl(p)+'" target="_blank" rel="noopener">מפה</a></div>'}).join('')+'</div>';
   });
   document.getElementById('guideList').innerHTML=html;
