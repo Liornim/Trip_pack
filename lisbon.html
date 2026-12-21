@@ -138,6 +138,8 @@ body:not(.t-plan) .route{font-size:32px}
 .tl .opts{display:block;margin-top:2px}
 .tl .x small.rev{color:#7b3fa0}
 .tl .x small.rev a{text-decoration-color:#c9a8de}
+.tl .x small.rev .ok{color:#2e7d32;font-weight:700}
+.tl .x small.rev .gen{color:#8a6d00}
 .tl .opts>span{display:block;position:relative;padding-inline-start:14px;font-size:14.5px;line-height:1.45;margin:2px 0}
 .tl .opts>span::before{content:'';position:absolute;inset-inline-start:2px;top:.6em;width:6px;height:6px;border-radius:50%;background:var(--c)}
 .opt{background:var(--paper);border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
@@ -192,7 +194,7 @@ body:not(.t-plan) .route{font-size:32px}
 
 <header class="board">
   <h1 class="route">ליסבון · לאגוש · סביליה · אלנטז׳ו</h1>
-  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v4.4</span></div>
+  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v4.5</span></div>
   <div class="count" id="count"></div>
   <div class="flights">
     <div class="fl"><small>הלוך · רביעי 30.12 · <span dir="ltr">LY375</span></small><b>13:40 → 17:50</b><span>תל אביב ← ליסבון</span></div>
@@ -277,7 +279,7 @@ body:not(.t-plan) .route{font-size:32px}
 </div>
 </section>
 
-<div class="foot">גרסה 4.4 · עודכן 21.12.2026 · בלו״ז: חוות דעת מ־Muse עם קישורים לפוסטים ולרילים, והחלפות ל־31.12 ול־1.1 · מסלול חדש: ליסבון, לאגוש, סביליה, אלנטז׳ו · מזג אוויר נבדק 19.12.2026</div>
+<div class="foot">גרסה 4.5 · עודכן 21.12.2026 · בלו״ז: חוות דעת מ־Muse עם קישורים, כל קישור נבדק (✓ = על המקום), והחלפות ל־31.12 ול־1.1 · מסלול חדש: ליסבון, לאגוש, סביליה, אלנטז׳ו · מזג אוויר נבדק 19.12.2026</div>
 </div>
 
 <nav class="tabs" id="tabs">
@@ -472,7 +474,7 @@ var BOOKINGS=[
   {text:'טיסות אל על (בונוס)',details:'הלוך LY375 · 30.12 · 13:40 ← 17:50\nחזור LY376 · 6.1 · 19:15 ← 02:30'}
 ];
 
-/* ===== לו"ז סופי (v4.4, 21.12) ===== [שעה, מה, פרטים, דגלים: b=להזמין c=לוודא] */
+/* ===== לו"ז סופי (v4.5, 21.12) ===== [שעה, מה, פרטים, דגלים: b=להזמין c=לוודא] */
 var SCHED=[
  {d:'2026-12-30',lbl:'רביעי 30.12',city:'lis',place:'ליסבון · ערב נחיתה',s:[
   ['17:50','נחיתה',''],
@@ -565,50 +567,50 @@ var SCHED=[
   ['17:00','בטרמינל',''],
   ['19:15','המראה, LY376','']]}
 ];
-/* חוות דעת מ־Muse (פוסטים ורילים בפייסבוק ובאינסטגרם, 21.12; [טקסט, קישור, קישור...]). [] = אין עדיין חוות דעת */
-var SREV={"12-30 18:40":[["המלון: 19 תיעוד, אין חוות דעת על שינה","https://www.instagram.com/reel/Da0T8t2tJK1/"]],
- "12-30 19:35":[["שוק חג מואר, תיעוד בעיקר","https://www.facebook.com/reel/1479544784378478/","https://www.instagram.com/reel/DecsuXzqwft/"]],
- "12-30 20:05":[["4 חיובי, שרימפס וסרטן, צפוף ותוסס","https://www.instagram.com/p/DaiqikliFPt/"]],
- "12-30 22:10":[["פוסט אישי אחד, הקוקטיילים הכי טובים לפי הכיתוב","https://www.instagram.com/p/DeDH_LRAvpb/"]],
- "12-31 11:35":[["מאפייה מ־1829, 1–2 חיובי","https://www.instagram.com/reel/DekBp4XlLu6/"]],
- "12-31 12:45":[["12 חיובי מתוך 15, שווה הייפ, יש תור","https://www.instagram.com/reel/DcN8HSGAma-/"]],
- "12-31 13:15":[["מצלמים מבחוץ בשקיעה","https://www.facebook.com/becky.minks.prdsfnd/posts/pfbid024tQGQKNw3CSZ512kwXhFtvdzYM2X77QXQskki9P7LT1HLReR2tZcivFgqYFmUx6Nl","https://www.instagram.com/reel/DcnzjgxI9qJ/"]],
- "12-31 16:15":[["Santa Luzia: מומלצת חזק לשקיעה","https://www.facebook.com/reel/2223955548536725/","https://www.instagram.com/reel/DcEDCj0tSBr/"],["Portas do Sol: כמעט אין עדות נפרדת","https://www.facebook.com/reel/2223955548536725/"]],
- "12-31 19:00":[["2 חיובי, חצר ופירות ים","https://www.instagram.com/p/DfsvkP6DnGK/"]],
- "12-31 22:30":[["צפוף, קהל צעיר","https://www.instagram.com/reel/Db9bQ9ataTM/"]],
- "12-31 23:00":[["קהל ענק בסילבסטר, להגיע מוקדם","https://www.instagram.com/reel/DS-erHTghmb/"]],
- "01-01 15:45":[["חיובי חזק, להגיע לפני שקיעה","https://www.instagram.com/p/DMmv3d7t_L2/"]],
- "01-01 17:00":[["מרינה רגועה, עיר עתיקה עם ברים וקצת מסיבתית","https://www.instagram.com/p/DN6wI6ekcHI/","https://www.instagram.com/reel/DfSeXgQN6rf/"]],
- "01-01 17:45":[["ראיות חלשות, צילומי משקאות ומנות","https://www.facebook.com/jessica.g.dwyer.9/posts/pfbid0UZH5tTNivoHPFuwZsAF3FGdquDm91XChVT4PzbhgXvrA5WLcB7FSxbzsLTeSDLH4l","https://www.instagram.com/reel/DaFOyXxjfVQ/"]],
- "01-02 11:15":[["3 חיובי, תור אפשרי","https://www.instagram.com/reel/DPfHyLljMm-/"]],
- "01-02 12:45":[["10 חיובי, נוף מצוין גם בדצמבר","https://www.instagram.com/reel/DaH-rNLI3ux/"]],
- "01-02 13:45":[["9 חיובי, רואים מהצוק בלי סירה","https://www.instagram.com/reel/Deb1UmVOwWI/"]],
- "01-02 14:45":[["2 חיובי, בר אהוב","https://www.instagram.com/reel/DcpQtxZIRzr/"]],
- "01-02 19:00":[["כ־8 חיובי, מיקום וגג","https://facebook.com/groups/visit.seville/permalink/2005886640240778/"]],
- "01-02 19:45":[["חיובי אחד","https://facebook.com/groups/travelspain/permalink/1920215938807169/","https://www.instagram.com/reel/DWEy6znAEUk/"]],
- "01-03 11:30":[["בסיס טוב ללינה","https://facebook.com/groups/travelspain/permalink/1920208322141264/","https://www.instagram.com/reel/Dg2B_6UsUzz/"]],
- "01-03 12:50":[["תמונת בירה מול החזית, אין חוות דעת","https://www.facebook.com/mercedes.herranzsuarez.7/posts/pfbid0ZDhpLpDhRwVxRpqt3tMvP3Xb56pi5yvhZ1PxxWWKc3hQ1cbgJE7rv4gU99845Uohl","https://www.instagram.com/reel/Dg8vITXSR6q/"]],
- "01-03 14:15":[["חיובי חזק, תורים הם החיכוך","https://facebook.com/groups/visit.seville/permalink/1946519302844179/","https://www.instagram.com/reel/DTKtVpqjAp3/"]],
- "01-03 16:45":[["ממליצה מאוד, טאפאס טעים ואווירה אותנטית","https://www.facebook.com/groups/welovesevilla/permalink/1171740895369052/","https://www.instagram.com/reel/DEmH8hDtOn2/"]],
- "01-03 17:45":[["תמונות חזית ואינטריור, אין חוות דעת","https://www.instagram.com/p/DHZXrccO6PN/"]],
- "01-03 19:00":[["חיובי אחד, ריקוד חזק","https://www.instagram.com/p/Dfin5kwkRQg/"]],
- "01-03 20:15":[["תמונה מהשולחן, אין חוות דעת","https://www.facebook.com/valeria.correa.524/posts/pfbid02FHMq1WZXPzFBmND42tWFv8axrimpbm3EJphqjvqZ3uzPCbyv2uPDrAr9tx8G8e9dl","https://www.instagram.com/reel/DPBjYg6DO9A/"]],
- "01-03 22:00":[["אין פוסט נקי, רק העסק","https://www.instagram.com/p/DeKhGIOxf8n/","https://www.instagram.com/reel/DX12l_QC3MC/"]],
- "01-04 11:00":[["העדיפו אלקסר, דיווח על שיפוצים במגדל","https://facebook.com/groups/sevilletravelguide/permalink/1892076292038420/","https://www.instagram.com/reel/DTKtVpqjAp3/"]],
- "01-04 13:00":[["סלמורחו ממש טעים, לפעמים תור","https://www.facebook.com/cheong.k.foo/posts/pfbid0DCmY4FuzrQE8A8D27SGRGGHxG7YqdrqPU8NQGpAjfpkyJCcTeBuAFZtZ3eXENWDwl","https://www.instagram.com/reel/DGiWFIfsXBA/"]],
- "01-04 14:00":[["בר הטאפאס האהוב על הממליץ","https://facebook.com/groups/travelspain/permalink/1920215938807169/","https://www.instagram.com/reel/DcoXTD6RnJS/"]],
- "01-04 15:30":[["חיובי לדמדומים, עמוס בשקיעה","https://facebook.com/groups/visit.seville/permalink/1963823427780433/","https://www.instagram.com/reel/DdHbKHXBE9-/"]],
- "01-04 16:40":[["אין פוסט נקי","https://www.instagram.com/p/DE8OqmjKhgQ/","https://www.instagram.com/reel/DRu1j5XAgJC/"]],
- "01-04 18:00":[["חיובי, גלויה בכל זווית","https://facebook.com/groups/travelspain/permalink/1920208322141264/","https://www.instagram.com/reel/Dg6Jm9qAUfL/"]],
- "01-04 19:05":[["תמונה מהשולחן, אין חוות דעת","https://www.facebook.com/david.leane.9/posts/pfbid0S5uWbCcLKWYmwWksV4c9QMf22u9nGiXmCmidp7QVTXBYag4PfnP9b4dTGzreBqPxl","https://www.instagram.com/reel/DYaHj_UOBNs/"]],
- "01-04 20:30":[["2 חיובי 1 מעורב, חובה להזמין","https://facebook.com/groups/travelspain/permalink/2074924780002950/","https://www.instagram.com/reel/DbO_5SVpyTw/"]],
- "01-05 13:15":[["אוכל ויין מעולים, לקחת התאמת יין","https://www.instagram.com/p/DSih3s3D2mD/"]],
- "01-05 16:35":[["אין פוסט נקי","https://www.facebook.com/permalink.php?story_fbid=pfbid0NXHMVvrF3Pw5FQQJpAkcCvioohosGN7BnQ8G6S9jvFCZ96wJs6KdUSCURygDn8kdl&id=61580599324586"]],
- "01-05 17:00":[["שקיעה מרהיבה","https://www.instagram.com/p/DgiedFII5OL/","https://www.instagram.com/reel/DNLHhLZt54_/"]],
- "01-05 18:00":[["שהייה חורפית חיובית","https://www.instagram.com/p/DfDL9T6jPCW/","https://www.instagram.com/reel/Da0HWYQve1Y/"]],
- "01-06 13:15":[["אוכל נפלא, קטן ואינטימי","https://www.instagram.com/p/DRNi4s5jUw0/"]],
- "01-06 14:10":[["המקדש: עצירה קצרה מבחוץ","https://www.instagram.com/reel/DcZHxiuO7RR/"],["הקתדרלה: גג עם נוף יפה","https://www.instagram.com/reel/DbWFEqtIcRr/"]],
- "01-06 14:45":[["תיעוד בלבד","https://www.instagram.com/p/DRpFm1FiJLS/"]],
+/* חוות דעת מ־Muse (פוסטים ורילים בפייסבוק ובאינסטגרם, 21.12; [טקסט, קישור...]; לפני כל קישור: V=נבדק ועל המקום, G=לא מזכיר את המקום, L=נפתח רק עם התחברות. נבדק 21.12). [] = אין עדיין חוות דעת */
+var SREV={"12-30 18:40":[["המלון: 19 תיעוד, אין חוות דעת על שינה","Vhttps://www.instagram.com/reel/Da0T8t2tJK1/"]],
+ "12-30 19:35":[["שוק חג מואר, תיעוד בעיקר · בדקתי: אין בפוסטים אורות חג או שוק","Ghttps://www.facebook.com/reel/1479544784378478/","Vhttps://www.instagram.com/reel/DecsuXzqwft/"]],
+ "12-30 20:05":[["4 חיובי, שרימפס וסרטן, צפוף ותוסס","Vhttps://www.instagram.com/p/DaiqikliFPt/"]],
+ "12-30 22:10":[["פוסט אישי אחד, הקוקטיילים הכי טובים לפי הכיתוב","Vhttps://www.instagram.com/p/DeDH_LRAvpb/"]],
+ "12-31 11:35":[["מאפייה מ־1829, 1–2 חיובי","Vhttps://www.instagram.com/reel/DekBp4XlLu6/"]],
+ "12-31 12:45":[["12 חיובי מתוך 15, שווה הייפ, יש תור","Ghttps://www.instagram.com/reel/DcN8HSGAma-/"]],
+ "12-31 13:15":[["מצלמים מבחוץ בשקיעה","Vhttps://www.facebook.com/becky.minks.prdsfnd/posts/pfbid024tQGQKNw3CSZ512kwXhFtvdzYM2X77QXQskki9P7LT1HLReR2tZcivFgqYFmUx6Nl","Vhttps://www.instagram.com/reel/DcnzjgxI9qJ/"]],
+ "12-31 16:15":[["Santa Luzia: מומלצת חזק לשקיעה · בדקתי: הפוסטים מזריחה, לא משקיעה","Ghttps://www.facebook.com/reel/2223955548536725/","Vhttps://www.instagram.com/reel/DcEDCj0tSBr/"],["Portas do Sol: כמעט אין עדות נפרדת","Ghttps://www.facebook.com/reel/2223955548536725/"]],
+ "12-31 19:00":[["2 חיובי, חצר ופירות ים","Vhttps://www.instagram.com/p/DfsvkP6DnGK/"]],
+ "12-31 22:30":[["צפוף, קהל צעיר","Vhttps://www.instagram.com/reel/Db9bQ9ataTM/"]],
+ "12-31 23:00":[["קהל ענק בסילבסטר, להגיע מוקדם","Ghttps://www.instagram.com/reel/DS-erHTghmb/"]],
+ "01-01 15:45":[["חיובי חזק, להגיע לפני שקיעה","Vhttps://www.instagram.com/p/DMmv3d7t_L2/"]],
+ "01-01 17:00":[["מרינה רגועה, עיר עתיקה עם ברים וקצת מסיבתית","Ghttps://www.instagram.com/p/DN6wI6ekcHI/","Vhttps://www.instagram.com/reel/DfSeXgQN6rf/"]],
+ "01-01 17:45":[["ראיות חלשות, צילומי משקאות ומנות","Ghttps://www.facebook.com/jessica.g.dwyer.9/posts/pfbid0UZH5tTNivoHPFuwZsAF3FGdquDm91XChVT4PzbhgXvrA5WLcB7FSxbzsLTeSDLH4l","Vhttps://www.instagram.com/reel/DaFOyXxjfVQ/"]],
+ "01-02 11:15":[["3 חיובי, תור אפשרי","Vhttps://www.instagram.com/reel/DPfHyLljMm-/"]],
+ "01-02 12:45":[["10 חיובי, נוף מצוין גם בדצמבר","Vhttps://www.instagram.com/reel/DaH-rNLI3ux/"]],
+ "01-02 13:45":[["9 חיובי, רואים מהצוק בלי סירה","Ghttps://www.instagram.com/reel/Deb1UmVOwWI/"]],
+ "01-02 14:45":[["2 חיובי, בר אהוב","Vhttps://www.instagram.com/reel/DcpQtxZIRzr/"]],
+ "01-02 19:00":[["כ־8 חיובי, מיקום וגג","Lhttps://facebook.com/groups/visit.seville/permalink/2005886640240778/"]],
+ "01-02 19:45":[["חיובי אחד","Lhttps://facebook.com/groups/travelspain/permalink/1920215938807169/","Ghttps://www.instagram.com/reel/DWEy6znAEUk/"]],
+ "01-03 11:30":[["בסיס טוב ללינה","Lhttps://facebook.com/groups/travelspain/permalink/1920208322141264/","Vhttps://www.instagram.com/reel/Dg2B_6UsUzz/"]],
+ "01-03 12:50":[["תמונת בירה מול החזית, אין חוות דעת","Vhttps://www.facebook.com/mercedes.herranzsuarez.7/posts/pfbid0ZDhpLpDhRwVxRpqt3tMvP3Xb56pi5yvhZ1PxxWWKc3hQ1cbgJE7rv4gU99845Uohl","Vhttps://www.instagram.com/reel/Dg8vITXSR6q/"]],
+ "01-03 14:15":[["חיובי חזק, תורים הם החיכוך","Lhttps://facebook.com/groups/visit.seville/permalink/1946519302844179/","Vhttps://www.instagram.com/reel/DTKtVpqjAp3/"]],
+ "01-03 16:45":[["ממליצה מאוד, טאפאס טעים ואווירה אותנטית","Vhttps://www.facebook.com/groups/welovesevilla/permalink/1171740895369052/","Vhttps://www.instagram.com/reel/DEmH8hDtOn2/"]],
+ "01-03 17:45":[["תמונות חזית ואינטריור, אין חוות דעת","Vhttps://www.instagram.com/p/DHZXrccO6PN/"]],
+ "01-03 19:00":[["חיובי אחד, ריקוד חזק","Vhttps://www.instagram.com/p/Dfin5kwkRQg/"]],
+ "01-03 20:15":[["תמונה מהשולחן, אין חוות דעת","Ghttps://www.facebook.com/valeria.correa.524/posts/pfbid02FHMq1WZXPzFBmND42tWFv8axrimpbm3EJphqjvqZ3uzPCbyv2uPDrAr9tx8G8e9dl","Vhttps://www.instagram.com/reel/DPBjYg6DO9A/"]],
+ "01-03 22:00":[["אין פוסט נקי, רק העסק · בדקתי: יש גם פוסט חיובי של לקוחה","Vhttps://www.instagram.com/p/DeKhGIOxf8n/","Vhttps://www.instagram.com/reel/DX12l_QC3MC/"]],
+ "01-04 11:00":[["העדיפו אלקסר, דיווח על שיפוצים במגדל","Vhttps://facebook.com/groups/sevilletravelguide/permalink/1892076292038420/"]],
+ "01-04 13:00":[["סלמורחו ממש טעים, לפעמים תור","Ghttps://www.facebook.com/cheong.k.foo/posts/pfbid0DCmY4FuzrQE8A8D27SGRGGHxG7YqdrqPU8NQGpAjfpkyJCcTeBuAFZtZ3eXENWDwl","Vhttps://www.instagram.com/reel/DGiWFIfsXBA/"]],
+ "01-04 14:00":[["בר הטאפאס האהוב על הממליץ","Lhttps://facebook.com/groups/travelspain/permalink/1920215938807169/","Ghttps://www.instagram.com/reel/DcoXTD6RnJS/"]],
+ "01-04 15:30":[["חיובי לדמדומים, עמוס בשקיעה","Lhttps://facebook.com/groups/visit.seville/permalink/1963823427780433/","Vhttps://www.instagram.com/reel/DdHbKHXBE9-/"]],
+ "01-04 16:40":[["אין פוסט נקי · בדקתי: יש פוסט ברור על המקום עם תמונות אוכל","Vhttps://www.instagram.com/p/DE8OqmjKhgQ/","Vhttps://www.instagram.com/reel/DRu1j5XAgJC/"]],
+ "01-04 18:00":[["חיובי, גלויה בכל זווית","Lhttps://facebook.com/groups/travelspain/permalink/1920208322141264/","Vhttps://www.instagram.com/reel/Dg6Jm9qAUfL/"]],
+ "01-04 19:05":[["תמונה מהשולחן, אין חוות דעת","Vhttps://www.facebook.com/david.leane.9/posts/pfbid0S5uWbCcLKWYmwWksV4c9QMf22u9nGiXmCmidp7QVTXBYag4PfnP9b4dTGzreBqPxl","Ghttps://www.instagram.com/reel/DYaHj_UOBNs/"]],
+ "01-04 20:30":[["2 חיובי 1 מעורב, חובה להזמין","Lhttps://facebook.com/groups/travelspain/permalink/2074924780002950/","Vhttps://www.instagram.com/reel/DbO_5SVpyTw/"]],
+ "01-05 13:15":[["אוכל ויין מעולים, לקחת התאמת יין","Vhttps://www.instagram.com/p/DSih3s3D2mD/"]],
+ "01-05 16:35":[["אין פוסט נקי","Lhttps://www.facebook.com/permalink.php?story_fbid=pfbid0NXHMVvrF3Pw5FQQJpAkcCvioohosGN7BnQ8G6S9jvFCZ96wJs6KdUSCURygDn8kdl&id=61580599324586"]],
+ "01-05 17:00":[["שקיעה מרהיבה","Vhttps://www.instagram.com/p/DgiedFII5OL/","Vhttps://www.instagram.com/reel/DNLHhLZt54_/"]],
+ "01-05 18:00":[["שהייה חורפית חיובית","Vhttps://www.instagram.com/p/DfDL9T6jPCW/","Vhttps://www.instagram.com/reel/Da0HWYQve1Y/"]],
+ "01-06 13:15":[["אוכל נפלא, קטן ואינטימי","Vhttps://www.instagram.com/p/DRNi4s5jUw0/"]],
+ "01-06 14:10":[["המקדש: עצירה קצרה מבחוץ","Vhttps://www.instagram.com/reel/DcZHxiuO7RR/"],["הקתדרלה: גג עם נוף יפה","Ghttps://www.instagram.com/reel/DbWFEqtIcRr/"]],
+ "01-06 14:45":[["תיעוד בלבד","Ghttps://www.instagram.com/p/DRpFm1FiJLS/"]],
  "12-31 14:30":[],
  "12-31 18:00":[],
  "12-31 21:00":[],
@@ -779,7 +781,7 @@ function renderBooks(){
 function lnk(s){return esc(s).replace(/@([a-z]+)/g,function(m,id){var p=P[id]; return p?'<a href="'+mapUrl(p)+'" target="_blank" rel="noopener">'+esc(p.n)+'</a>':m})}
 function sflags(f){return (f||'').split('').map(function(c){return c==='b'?'<span class="flag book">להזמין</span>':c==='c'?'<span class="flag chk">לוודא</span>':''}).join('')}
 function srev(key){var r=SREV[key]; if(!r)return ''; if(!r.length)return '<small class="rev">💬 Muse: אין עדיין חוות דעת</small>';
-  return r.map(function(v){return '<small class="rev">💬 Muse: '+esc(v[0])+v.slice(1).map(function(u){return ' · <a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+(/\/reel\//.test(u)?'ריל':'פוסט')+(/instagram\.com/.test(u)?' באינסטגרם':' בפייסבוק')+'</a>'}).join('')+'</small>'}).join('')}
+  return r.map(function(v){return '<small class="rev">💬 Muse: '+esc(v[0])+v.slice(1).map(function(x){var st=x.charAt(0),u=x.slice(1); return ' · <a href="'+esc(u)+'" target="_blank" rel="noopener noreferrer">'+(/\/reel\//.test(u)?'ריל':'פוסט')+(/instagram\.com/.test(u)?' באינסטגרם':' בפייסבוק')+'</a>'+(st==='V'?' <span class="ok">✓</span>':st==='G'?' <span class="gen">(לא מזכיר את המקום)</span>':' <span class="gen">(רק עם התחברות לפייסבוק)</span>')}).join('')+'</small>'}).join('')}
 function renderSched(){
   var today=todayIso();
   document.getElementById('schedList').innerHTML=SCHED.map(function(d){
