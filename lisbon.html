@@ -57,6 +57,7 @@ h2 small{font-family:"Assistant",sans-serif;font-size:14px;color:var(--muted);fo
 .wxt{border-collapse:collapse;margin:8px 0;font-size:13.5px;width:100%}
 .wxt th,.wxt td{text-align:start;padding:3px 6px;border-bottom:1px solid var(--line)}
 .wxt th{color:var(--muted);font-weight:600}
+.cart{min-width:640px}.cart td:nth-child(4){font-weight:700;white-space:nowrap}
 .day ul{margin:6px 0 10px;padding-inline-start:34px;padding-inline-end:16px}
 .day li{margin:2px 0}
 .day li.mine{color:var(--c)}
@@ -261,7 +262,7 @@ body:not(.t-plan) .route{font-size:32px}
 
 <header class="board">
   <h1 class="route">ליסבון · לאגוש · סביליה · אלנטז׳ו</h1>
-  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v5.11</span></div>
+  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v5.12</span></div>
   <div class="count" id="count"></div>
   <div class="flights">
     <div class="fl"><small>הלוך · רביעי 30.12 · <span dir="ltr">LY375</span></small><b>13:40 → 17:50</b><span>תל אביב ← ליסבון</span></div>
@@ -325,6 +326,12 @@ body:not(.t-plan) .route{font-size:32px}
 <h2>מלונות <small>7 לילות · מעודכן 21.12</small></h2>
 <p class="note">הוזמנו 4 לילות: ליסבון 30.12–1.1 וסביליה 3.1–5.1. עוד 3 לילות לא הוזמנו: לאגוש 1.1, סביליה 2.1 ו־Barrocal 5.1. המחירים מ־Booking, נבדקו ב־20.12, ויכולים להשתנות.</p>
 <div id="hotelList"></div>
+<h3 class="sh">🚗 השכרת רכב: השוואת מחירים (עוד לא הוזמן)</h3>
+<div class="card"><div class="row"><div>
+<p class="note">ליסבון שדה תעופה, 1.1 ב־11:30 עד 6.1 ב־17:00. אוטומטי בלבד, קומפקט ומעלה. כל מחיר כולל אפס השתתפות ישירות מהחברה, תוספת נסיעה לספרד ומע״מ. נבדק באתרי החברות ב־22.12.2026. ≈ = חישוב מסכומים באתר, לא סכום שהאתר הציג.</p>
+<div style="overflow-x:auto"><table class="wxt cart"><tr><th>#</th><th>חברה</th><th>רכב</th><th>סה&quot;כ</th><th>פיקדון</th><th>ביטול</th><th>תשלום / כרטיס</th></tr><tr><td>1</td><td>Centauro</td><td>Peugeot 408</td><td>€305 (221 + ספרד 84)</td><td>אין לפי האתר*</td><td>חינם עד 48 ש&#x27; לפני</td><td>צריך לפתוח חשבון באתר; לא בדקתי אם משלמים מראש</td></tr><tr><td>2</td><td>Centauro</td><td>Nissan Qashqai</td><td>€315 (231 + 84)</td><td>אין לפי האתר*</td><td>חינם עד 48 ש&#x27; לפני</td><td>כמו למעלה</td></tr><tr><td>3</td><td>Alamo</td><td>Toyota Corolla</td><td>€372</td><td>€500</td><td>חינם בכל זמן</td><td>משלמים באיסוף, בלי כרטיס בהזמנה</td></tr><tr><td>4</td><td>Alamo</td><td>Skoda Octavia</td><td>€384</td><td>€500</td><td>חינם בכל זמן</td><td>כמו למעלה</td></tr><tr><td>5</td><td>Alamo</td><td>Nissan Qashqai</td><td>€384</td><td>€500</td><td>חינם בכל זמן</td><td>כמו למעלה</td></tr><tr><td>6</td><td>Goldcar</td><td>Opel Grandland</td><td>≈€409 (האתר הציג US$436.63)</td><td>אין</td><td>חינם עד 48 ש&#x27; לפני</td><td>תשלום מראש באתר</td></tr><tr><td>7</td><td>Europcar</td><td>Skoda Scala</td><td>€426</td><td>€100</td><td>חינם עד 48 ש&#x27;, אח&quot;כ €50</td><td>תשלום מראש, כרטיס אשראי</td></tr><tr><td>8</td><td>Europcar</td><td>Peugeot 2008</td><td>≈€432</td><td>€100</td><td>חינם עד 48 ש&#x27;</td><td>תשלום מראש</td></tr><tr><td>9</td><td>Sixt</td><td>Omoda 5</td><td>€454</td><td>€500</td><td>חינם רק 24 ש&#x27; מההזמנה (במחיר המוזל)</td><td>תשלום מראש; גמיש ומשלמים באיסוף בערך +€16</td></tr><tr><td>10</td><td>Avis</td><td>Ford Kuga</td><td>€497 תשלום מראש / €588 באיסוף</td><td>לא הוצג</td><td>חינם עד 48 ש&#x27; (מראש)</td><td>כרטיס נדרש בהזמנה</td></tr><tr><td>11</td><td>Alamo</td><td>BMW 3 Touring</td><td>≈€513</td><td>€500</td><td>חינם בכל זמן</td><td>בלי כרטיס בהזמנה</td></tr><tr><td>12</td><td>Europcar</td><td>BMW 2 Gran Coupé</td><td>≈€563</td><td>לא ידוע (ייתכן €1,000 + 2 כרטיסים)</td><td>חינם עד 48 ש&#x27;</td><td>תשלום מראש</td></tr><tr><td>13</td><td>Europcar</td><td>Mercedes C-Class</td><td>≈€685</td><td>לא ידוע</td><td>חינם עד 48 ש&#x27;</td><td>תשלום מראש</td></tr><tr><td>14</td><td>Sixt</td><td>Mercedes E-Class Wagon</td><td>€1,128 (גמיש)</td><td>€1,250</td><td>חינם עד האיסוף (גמיש)</td><td>כרטיס נדרש</td></tr></table></div><p class="note">* Centauro: דף הכיסוי אומר &quot;ללא פיקדון&quot;, אבל התנאים אומרים שאפשר לבקש פיקדון בכרטיס או כרטיס טיסה חזור.</p>
+<ul><li>סוכן ישראלי לשם השוואה: שלמה SIXT, C4 בערך €401 כולל ספרד, בלי כיסוי צמיגים וזכוכית.</li><li>Europcar: תוספת ה-Cross Border (€95.64) מתוארת כשירות חירום בחו&quot;ל; לא כתוב במפורש שהיא חובה לספרד.</li><li>Hertz: מנגנון החיפוש באתר לא עבד בדפדפן שלי; לפי התנאים, ספרד €30.75 ו-SuperCover לא מכסה זכוכית וצמיגים.</li><li>Alamo BMW 1: אין חבילות הגנה באתר (רק בדלפק), ולכן אין מחיר סופי.</li><li>לא נבדקו: Drivalia, Firefly, Budget.</li><li>ה-BMW 2 של אלאמו (€489) כבר לא מוצע באתר מהבוקר.</li></ul>
+</div></div></div>
 </section>
 
 <section data-tab="task">
@@ -362,7 +369,7 @@ body:not(.t-plan) .route{font-size:32px}
 </div>
 </section>
 
-<div class="foot">גרסה 5.11 · עודכן 21.12.2026 · מדריך: תמונה וריל לברים ולשאר המקומות שיש להם חומר מ־Muse · אתרים: תמונה וכפתור ריל לכל 29 המקומות · מסעדות: תמונה וכפתור ריל לכל מקום · טאב חדש "מסעדות": כל 35 המקומות של Muse · Levels הוזמן (אושר מהכתובת הרשמית) · טאב "אתרים": המדריך המתוקן של Muse (גרסה 7) · טאבים חדשים למשימות, מלונות והזמנות · הוזמנו Sea Me ו־Bloco (31.12) ו־La Brunilda (4.1), עם מייל אישור · חלופות חדשות של Muse ל־14 מקומות, נבדקו לתאריך ולשעה שלנו · בלו״ז: סטטוס הזמנה ליד כל מקום, וחלופות של Muse רק אם פתוחות בזמן שלנו (עם ריל וקישור למפה) · חוות דעת מ־Muse עם קישורים, כל קישור נבדק (✓ = על המקום), ריל גם ל־Sea Me, Prado Wine Bar, Bloco ו־Mosto, והחלפות ל־31.12 ול־1.1 · מסלול חדש: ליסבון, לאגוש, סביליה, אלנטז׳ו · מזג אוויר נבדק 19.12.2026</div>
+<div class="foot">גרסה 5.12 · עודכן 22.12.2026 · מלונות: טבלת השוואת רכבים (14 אפשרויות, נבדק 22.12, לא הוזמן) · מדריך: תמונה וריל לברים ולשאר המקומות שיש להם חומר מ־Muse · אתרים: תמונה וכפתור ריל לכל 29 המקומות · מסעדות: תמונה וכפתור ריל לכל מקום · טאב חדש "מסעדות": כל 35 המקומות של Muse · Levels הוזמן (אושר מהכתובת הרשמית) · טאב "אתרים": המדריך המתוקן של Muse (גרסה 7) · טאבים חדשים למשימות, מלונות והזמנות · הוזמנו Sea Me ו־Bloco (31.12) ו־La Brunilda (4.1), עם מייל אישור · חלופות חדשות של Muse ל־14 מקומות, נבדקו לתאריך ולשעה שלנו · בלו״ז: סטטוס הזמנה ליד כל מקום, וחלופות של Muse רק אם פתוחות בזמן שלנו (עם ריל וקישור למפה) · חוות דעת מ־Muse עם קישורים, כל קישור נבדק (✓ = על המקום), ריל גם ל־Sea Me, Prado Wine Bar, Bloco ו־Mosto, והחלפות ל־31.12 ול־1.1 · מסלול חדש: ליסבון, לאגוש, סביליה, אלנטז׳ו · מזג אוויר נבדק 19.12.2026</div>
 </div>
 
 <nav class="tabs" id="tabs">
