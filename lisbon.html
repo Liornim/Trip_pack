@@ -151,6 +151,43 @@ h2 small{font-family:"Assistant",sans-serif;font-size:14px;color:var(--muted);fo
 .rchk p:first-child{border-top:0}
 @media (max-width:420px){.tabs button{font-size:10px}.tabs button b{font-size:17px}}
 section[data-tab]{display:none}
+/* v6.0: four tabs */
+.dpick{display:flex;gap:6px;overflow-x:auto;padding:2px 0 10px;margin:0 -2px;scrollbar-width:none;position:sticky;top:0;z-index:3;background:var(--bg)}
+.dpick::-webkit-scrollbar{display:none}
+.dpick button{flex:0 0 auto;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 12px;font-size:14px;cursor:pointer;white-space:nowrap}
+.dpick button.on{background:var(--ink);color:var(--paper);border-color:var(--ink);font-weight:700}
+.tday{scroll-margin-top:52px;margin-bottom:18px}
+.tday h3{margin:6px 0 2px;font-size:20px;color:var(--c)}
+.tday h3 small{font-size:14px;color:var(--muted);font-weight:600;margin-inline-start:6px}
+.tday .tn{font-size:14px;color:var(--muted);margin:0 0 4px}
+.tday .twx{font-size:13.5px;color:var(--muted);margin:0 0 6px}
+.ts{display:flex;gap:10px;padding:9px 14px;border-top:1px solid var(--line)}
+.ts:first-child{border-top:0}
+.ts .tt{flex:0 0 44px;font-weight:700;font-size:14.5px;direction:ltr;text-align:start;padding-top:1px}
+.ts .tb{flex:1;min-width:0}
+.ts .tnm{font-weight:700}
+.ts .tnm a{color:inherit;text-decoration:underline;text-decoration-color:var(--line);text-underline-offset:3px}
+.ts .th,.ts .tc{display:block;font-size:13.5px;color:var(--muted);line-height:1.4}
+.ts .tc{color:var(--ink)}
+.ts details{margin-top:3px;font-size:13.5px}
+.ts summary{cursor:pointer;color:var(--c);font-weight:700}
+.ts details a{display:block;color:var(--ink);padding:2px 0}
+.tsl{font-size:14px;padding:8px 14px;border-top:1px dashed var(--line);color:var(--muted)}
+.bkU{background:#fdecea;color:#a8231a;border-color:#f3c1bb}
+.bkM{background:#e8f0fe;color:#1a4fa3;border-color:#c3d4f7}
+.bkl{width:100%;border-collapse:collapse;font-size:14.5px}
+.bkl td{padding:7px 10px;border-top:1px solid var(--line);vertical-align:top}
+.bkl tr:first-child td{border-top:0}
+.bkl td:first-child{white-space:nowrap;font-weight:700;width:1%}
+.bkl small{display:block;color:var(--muted);font-size:13px}
+.oldbar{display:none;position:sticky;top:0;z-index:4;background:var(--sign);color:#131C28;font-size:14px;font-weight:700;padding:6px 12px;margin:0 -14px 8px;align-items:center;justify-content:space-between;gap:8px}
+body.old .oldbar{display:flex}
+.oldbar button{border:0;background:#131C28;color:var(--sign);border-radius:999px;padding:2px 12px;font-weight:700;cursor:pointer}
+.morel button{display:block;width:100%;text-align:start;border:0;border-top:1px solid var(--line);background:none;padding:10px 14px;cursor:pointer}
+.morel button:first-child{border-top:0}
+.morel button b{display:block}
+.morel button small{display:block;color:var(--muted);font-size:13.5px}
+
 section[data-tab].on{display:block}
 
 /* sheet */
@@ -267,7 +304,7 @@ body:not(.t-plan) .route{font-size:32px}
 
 <header class="board">
   <h1 class="route">ליסבון · לאגוש · סביליה · אלנטז׳ו</h1>
-  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v5.14</span></div>
+  <div class="sub">7 לילות ברכב · 30.12.2026 – 6.1.2027 <span class="ver">v6.0</span></div>
   <div class="count" id="count"></div>
   <div class="flights">
     <div class="fl"><small>הלוך · רביעי 30.12 · <span dir="ltr">LY375</span></small><b>13:40 → 17:50</b><span>תל אביב ← ליסבון</span></div>
@@ -275,13 +312,56 @@ body:not(.t-plan) .route{font-size:32px}
   </div>
   <div class="legend">
     <span style="--c:var(--lis)">ליסבון 2</span>
-    <span style="--c:var(--alg)">לאגוש 2</span>
-    <span style="--c:var(--sev)">סביליה 2</span>
+    <span style="--c:var(--alg)">לאגוש 1</span>
+    <span style="--c:var(--sev)">סביליה 3</span>
     <span style="--c:var(--ale)">אלנטז׳ו 1</span>
   </div>
 </header>
 
-<section data-tab="plan" class="on">
+<div class="oldbar" id="oldbar"><span>זה עמוד ישן מתוך "עוד"</span><button type="button" id="oldback">חזרה</button></div>
+<section data-tab="trip" class="on">
+<h2>התוכנית <small>מעודכן 25.12.2026</small></h2>
+<p class="note">מסלול אחד, יום אחרי יום. לחיצה על שם פותחת מפה. התגית אומרת אם הוזמן. מה שאנשים כתבו על המקום נמצא מתחת ל"מה אומרים".</p>
+<div class="dpick" id="dpick"></div>
+<div id="tripList"></div>
+</section>
+<section data-tab="bk">
+<h2>הזמנות <small>מעודכן 25.12.2026</small></h2>
+<p class="note">מה הוזמן ומה עוד צריך לסגור. ההזמנות בירוק נבדקו מול מייל או אישור.</p>
+<h3 class="sh">מה עוד צריך לסגור</h3>
+<div class="card"><table class="bkl">
+<tr><td>עד 28.12</td><td>מלון בלאגוש ל־1.1 <span class="bk bkU">לא הוזמן</span><small>ההמלצה: Lagos Avenida, €266 עם ארוחת בוקר. המחיר עם ביטול חינם היה עד 28.12 (Booking, נבדק 20.12)</small></td></tr><tr><td>עד 28.12</td><td>São Lourenço do Barrocal ל־5.1 <span class="bk bkU">לא הוזמן</span><small>€472.50 עם ארוחת בוקר. המחיר עם ביטול חינם היה עד 28.12 (Booking, נבדק 20.12)</small></td></tr><tr><td>31.12</td><td>Bairro do Avillez · Páteo, 19:00 <span class="bk bkA">להזמין: אתה, עם כרטיס</span><small>היה פנוי ב־19:00. ביטול חינם עד 24 שעות לפני, אחר כך €50 לאדם</small></td></tr><tr><td>5.1</td><td>Esporão, צהריים 13:15 <span class="bk bkA">להזמין: אתה, עם כרטיס</span><small>הזמנה רק באתר שלהם, עם כרטיס</small></td></tr><tr><td>3.1</td><td>כרטיס לאלקסר, 14:15 <span class="bk bkA">להזמין: אתה, עם כרטיס</span><small>כרטיס לשעה מסוימת</small></td></tr><tr><td>3.1</td><td>מופע ב־La Casa del Flamenco, 19:00 <span class="bk bkA">להזמין: אתה, עם כרטיס</span><small>שעת המופע ב־3.1 לא אומתה</small></td></tr><tr><td>4.1</td><td>כרטיס לקתדרלה, 11:00 <span class="bk bkA">להזמין: אתה, עם כרטיס</span><small>מבקרים ממליצים לקנות מראש</small></td></tr><tr><td>6.1</td><td>Tasquinha do Oliveira, 13:15 <span class="bk bkU">לא הוזמן</span><small>מקום קטן, הזמנה בטלפון</small></td></tr></table></div>
+<h3 class="sh">טיסות</h3>
+<div class="card"><table class="bkl">
+<tr><td>30.12</td><td>אל על LY375, תל אביב 13:40 ← ליסבון 17:50 <span class="bk bkB">הוזמן</span></td></tr><tr><td>6.1</td><td>אל על LY376, ליסבון 19:15 ← תל אביב 02:30 (7.1) <span class="bk bkB">הוזמן</span></td></tr></table></div>
+<h3 class="sh">מלונות</h3>
+<div class="card"><table class="bkl">
+<tr><td>30.12–1.1</td><td>Benfica Hotel FLH 1904, ליסבון <span class="bk bkB">הוזמן</span><small>שני לילות, עם ארוחת בוקר. צ׳ק־אאוט 11:00</small></td></tr><tr><td>1.1</td><td>לאגוש <span class="bk bkU">לא הוזמן</span><small>ראו למעלה</small></td></tr><tr><td>2.1–5.1</td><td>Hotel Fernando III, סביליה <span class="bk bkB">הוזמן</span><small>שלושה לילות בשתי הזמנות. המלון אישר לחבר אותן. צ׳ק־אאוט 12:00</small></td></tr><tr><td>5.1</td><td>São Lourenço do Barrocal <span class="bk bkU">לא הוזמן</span><small>ראו למעלה. צ׳ק־אאוט 12:00</small></td></tr></table></div>
+<h3 class="sh">רכב</h3>
+<div class="card"><table class="bkl">
+<tr><td>1.1–6.1</td><td>BMW 3 או דומה, אוטומט <span class="bk bkB">הוזמן</span><small>איסוף בשדה התעופה של ליסבון 1.1 ב־11:30, החזרה שם 6.1 עד 17:00. שולם מראש €245.05</small></td></tr><tr><td>ספרד</td><td>€60, משלמים באיסוף<small>כך כתבה Guerin במייל ב־24.12. לבדוק בדלפק שספרד רשומה בחוזה</small></td></tr><tr><td>פיקדון</td><td>€500 בכרטיס אשראי פיזי<small>כיסוי €0 השתתפות על פחחות וגניבה בלבד. צמיגים וזכוכית לא מכוסים</small></td></tr><tr><td>ביטול</td><td>חינם עד 30.12 ב־11:30</td></tr><tr><td>איחור</td><td>יש 24 שעות חסד לאיסוף<small>לפי Guerin במייל ב־23.12. כדאי להתקשר לדלפק חצי שעה לפני</small></td></tr><tr><td>לקחת</td><td>רישיון בינלאומי, דרכון, כרטיס טיסה חזור<small>לפי השובר</small></td></tr><tr><td>פתוח</td><td>איסוף ממרכז ליסבון במקום מהשדה<small>נשאל ב־24.12, עוד אין תשובה. יש עוד הצעה לרכב אחר שבודקים</small></td></tr></table></div>
+<h3 class="sh">מסעדות וברים</h3>
+<div class="card"><table class="bkl">
+<tr><td>30.12</td><td>Cervejaria Ramiro, 20:00 <span class="bk bkM">לפי Muse הוזמן, אין מייל</span><small>שאלת המקדמה (€25 לאדם) עוד פתוחה</small></td></tr><tr><td>31.12</td><td>Sea Me, 14:30 <span class="bk bkB">הוזמן</span></td></tr><tr><td>31.12</td><td>Prado Wine Bar, 18:00 <span class="bk bkE">מחכים לתשובה</span><small>האתר דורש כרטיס אשראי לשריון</small></td></tr><tr><td>31.12</td><td>Bairro do Avillez · Páteo, 19:00 <span class="bk bkA">להזמין: אתה, עם כרטיס</span></td></tr><tr><td>31.12</td><td>Bloco, 21:00 <span class="bk bkB">הוזמן</span></td></tr><tr><td>1.1</td><td>Barbosa, 17:45 <span class="bk bkB">הוזמן</span><small>אישרו במייל ב־23.12, לשניים</small></td></tr><tr><td>2.1</td><td>Levels, 14:45 <span class="bk bkB">הוזמן</span><small>נוף לים לא אושר</small></td></tr><tr><td>4.1</td><td>La Brunilda, 20:30 <span class="bk bkB">הוזמן</span></td></tr><tr><td>5.1</td><td>Esporão, 13:15 <span class="bk bkA">להזמין: אתה, עם כרטיס</span></td></tr><tr><td>5.1</td><td>Xarez, 15:00 <span class="bk bkE">מחכים לתשובה</span><small>מחכים לתשובה למייל מ־21.12</small></td></tr><tr><td>6.1</td><td>Tasquinha do Oliveira, 13:15 <span class="bk bkU">לא הוזמן</span></td></tr></table>
+<p class="tsl">בלי הזמנה, נכנסים: Pavilhão Chinês, Pensão Amor, Pastéis de Belém, LX Factory, Black and White, Mosto, Casa Morales, Las Teresas, Las Columnas, Taberna Peregil, Pelayo, Pura Vida, Casa Marciano, Bar Alfalfa, El Rinconcillo, La Malvaloca. CINCO סגור לחופשה 29.12–12.1.</p></div>
+</section>
+<section data-tab="more">
+<h2>עוד <small>גרסאות קודמות ומידע נוסף</small></h2>
+<p class="note">כאן כל מה שהיה באתר לפני הסידור. שום דבר לא נמחק. התוכנית העדכנית נמצאת בטאב "התוכנית", וההזמנות בטאב "הזמנות".</p>
+<div class="card morel">
+<button type="button" data-open="newroute"><b>🧭 המסלול שנבנה עם Muse (22.12)</b><small>הבסיס לתוכנית. עם כל הבדיקות וההערות של Muse</small></button>
+<button type="button" data-open="sights"><b>📸 אתרים</b><small>29 מקומות עם תמונה וריל מ־Muse</small></button>
+<button type="button" data-open="food"><b>🍽 מסעדות</b><small>35 מקומות של Muse, עם ציונים, מנות ותמונות</small></button>
+<button type="button" data-open="guide"><b>🍷 מדריך לפי עיר</b><small>מסעדות, ברים ואטרקציות</small></button>
+<button type="button" data-open="hotel"><b>🛏 מלונות והשוואת רכבים</b><small>מחירי מלונות מ־20.12 וטבלת 14 רכבים מ־22.12</small></button>
+<button type="button" data-open="sched"><b>🕒 לו״ז ישן (21.12)</b><small>גרסה ישנה. לא מעודכן</small></button>
+<button type="button" data-open="plan"><b>🗺 טיוטת מסלול ראשונה (19.12)</b><small>גרסה ישנה, עם שני לילות בלאגוש</small></button>
+<button type="button" data-open="opt"><b>🔀 אפשרויות מסלול (19.12)</b><small>ההשוואה שממנה בחרנו את המסלול</small></button>
+<button type="button" data-open="task"><b>✓ משימות (21.12)</b><small>רשימה ישנה. העדכנית בטאב "הזמנות"</small></button>
+<button type="button" data-open="info"><b>🎫 הזמנות, רשימה ישנה (21.12)</b><small>העדכנית בטאב "הזמנות"</small></button>
+</div>
+</section>
+<section data-tab="plan">
 <h2>יום אחרי יום</h2>
 <p class="note">בכל שלב יש כמה אפשרויות, והעדפה למה שקרוב ברגל (🚶 = זמן הליכה מהמלון). בליסבון ובסביליה אפשר להסתדר כמעט בלי מוניות. שעות מקומיות. בספרד השעון שעה קדימה מפורטוגל. מחשיך בסביבות 17:30 (בסביליה 18:20). כל שם מקום הוא קישור למפה. 🌡 = מזג אוויר ליום (יום / לילה).
 <span class="flag book">להזמין</span> = צריך הזמנה מראש · <span class="flag chk">לוודא</span> = לבדוק שפתוח בתאריך</p>
@@ -353,10 +433,10 @@ body:not(.t-plan) .route{font-size:32px}
 <section data-tab="know">
 <h2>לדעת</h2>
 <div class="card">
-  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>1.1 הוא חג בפורטוגל.</b> רוב המסעדות, היקבים והאתרים סגורים. לכן זה יום הנסיעה ללאגוש. לארוחת הערב בלאגוש לוודא מראש מה פתוח.</div></div>
-  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>ראשון 3.1 בסביליה:</b> יום ההגעה. בקתדרלה יש ביקור רק אחה״צ, וחלק מבארי הטאפאס סגורים בערב. לכן האלקסר והקתדרלה ביום שני 4.1.</div></div>
-  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>אלגרבה בינואר:</b> הרבה מסעדות חוף סגורות לחורף, וחיי הלילה דלילים. הריזורט והנוף הם העיקר.</div></div>
-  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>מזג אוויר (נבדק 19.12.2026):</b> רק 30.12 בליסבון הוא תחזית אמיתית. שאר הימים הם הערכה לפי נתונים היסטוריים, ובלאגוש רק ממוצע ינואר. הלילה הכי קר צפוי באלנטז׳ו, 4–6°. להביא מעיל ומטרייה.
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>1.1 הוא חג בפורטוגל.</b> רוב המסעדות, היקבים והאתרים סגורים. לכן זה יום הנסיעה ללאגוש. ארוחת הערב ב־Barbosa כבר הוזמנה ל־17:45.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>ראשון 3.1 בסביליה:</b> בקתדרלה יש ביקור רק אחה״צ (14:30–19:00), וחלק מבארי הטאפאס סגורים בערב. לכן ב־3.1 האלקסר, והקתדרלה ביום שני 4.1 ב־11:00.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>אלגרבה בינואר:</b> הרבה מסעדות חוף סגורות לחורף, וחיי הלילה דלילים. הצוקים והנוף הם העיקר. ב־Praia do Camilo המדרגות לחוף סגורות מ־2.12, רואים רק מלמעלה.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>מזג אוויר (הערכה מ־19.12.2026, התחזית החיה מופיעה בטאב "התוכנית" ליד כל יום):</b> רק 30.12 בליסבון הוא תחזית אמיתית. שאר הימים הם הערכה לפי נתונים היסטוריים, ובלאגוש רק ממוצע ינואר. הלילה הכי קר צפוי באלנטז׳ו, 4–6°. להביא מעיל ומטרייה.
     <table class="wxt">
       <tr><th>יום</th><th>איפה</th><th>יום / לילה</th><th></th></tr>
       <tr><td>30.12</td><td>ליסבון</td><td>15° / 13°</td><td>תחזית · טפטוף קל</td></tr>
@@ -369,7 +449,10 @@ body:not(.t-plan) .route{font-size:32px}
       <tr><td>6.1</td><td>אלנטז׳ו ← ליסבון</td><td>12–13° / 4–8°</td><td>הערכה</td></tr>
     </table>
     כשתחזית אמיתית תכסה יום מסוים, היא מופיעה בעמוד המסלול במקום ההערכה (תחזית חיה, עד כ־15 יום קדימה).</div></div>
-  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>רכב:</b> לבקש משדר Via Verde לאגרות, ואישור לנסוע לספרד. בסביליה חונים בחניון של המלון או בחניון ציבורי, לא ברחוב.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>רכב:</b> ספרד עולה €60 באיסוף, לבדוק שהיא רשומה בחוזה. לבקש משדר Via Verde לאגרות. הפיקדון €500 בכרטיס אשראי פיזי. בסביליה חונים בחניון של המלון או בחניון ציבורי, לא ברחוב.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>31.12 בליסבון:</b> הודיעו על שביתת מטרו של 24 שעות. מתכננים מוניות והליכה. בלילה של הזיקוקים קשה למצוא מונית.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>5.1 בסביליה:</b> מצעד המלכים 16:00–22:00 עם סגירת כבישים, לכן יוצאים מהעיר ב־11:00.</div></div>
+  <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>שעון:</b> בספרד השעה מאוחרת בשעה מפורטוגל. ב־2.1 מזיזים קדימה, ב־5.1 אחורה.</div></div>
   <div class="row" style="--c:var(--warn)"><i class="dot"></i><div><b>שעות אוכל בספרד:</b> צהריים 14:00–16:00, ערב מ־21:00. בפורטוגל מוקדם יותר, ערב מ־19:30.</div></div>
 </div>
 </section>
@@ -406,7 +489,7 @@ body:not(.t-plan) .route{font-size:32px}
 <p class="dnote" style="color:var(--muted);margin:0 0 6px">חג בפורטוגל. איסוף רכב, נסיעה, חופים ושקיעה.</p>
 <div class="card">
 <div class="row nrr" style="--c:var(--muted)"><span class="nrt">11:00</span><div><b>צ׳ק־אאוט Benfica</b><span class="nrh">🚕 כ־15 דק׳ לשדה</span><span class="nrc">צ׳ק־אאוט עד 11:00</span></div></div>
-<div class="row nrr" style="--c:var(--muted)"><span class="nrt">11:30</span><div><b>איסוף רכב, שדה התעופה</b> <span class="bk bkE">מחכים לתשובה</span><span class="nrh">HolidayCars 9205060216 · Guerin</span><span class="nrc">בהזמנה: On request. Muse אומר שאושר ויש שובר, אני לא מוצא על זה מייל</span></div></div>
+<div class="row nrr" style="--c:var(--muted)"><span class="nrt">11:30</span><div><b>איסוף רכב, שדה התעופה</b> <span class="bk bkE">מחכים לתשובה</span><span class="nrh">הזמנה דרך HolidayCars, הרכב של Guerin (Alamo)</span><span class="nrc">בהזמנה: On request. Muse אומר שאושר ויש שובר, אני לא מוצא על זה מייל</span></div></div>
 <div class="row nrr" style="--c:var(--muted)"><span class="nrt">12:15</span><div><b>נסיעה ללאגוש</b><span class="nrh">🚗 כ־3 שעות</span></div></div>
 <div class="row nrr" style="--c:var(--ok)"><span class="nrt">15:30</span><div><b>Praia Dona Ana</b> <span class="nrv" style="--c:var(--ok)">שווה</span><span class="nrh">25 דק׳</span><span class="nrc">מלון בלאגוש עוד לא הוזמן</span></div></div>
 <div class="row nrr" style="--c:var(--warn)"><span class="nrt">16:00</span><div><b>Praia do Camilo מלמעלה</b> <span class="nrv" style="--c:var(--warn)">בינוני</span><span class="nrh">10 דק׳ · רק תצפית</span><span class="nrc">המדרגות לחוף סגורות: מחסומים מ־2.12, בלי תאריך פתיחה (Algarve Beach Guide, עודכן 11.12.2026)</span></div></div>
@@ -491,21 +574,15 @@ body:not(.t-plan) .route{font-size:32px}
 <h3 class="sh">מה Muse שלח למקומות והזמין</h3><div class="card"><div class="row" style="--c:var(--muted)"><i class="dot"></i><div>עדיין כלום (22.12, 19:00). Muse רק חקר. כל הודעה או הזמנה שלו תירשם כאן עם תאריך, שעה ואיך אושרה.</div></div></div>
 </section>
 
-<div class="foot">גרסה 5.14 · עודכן 22.12.2026 · טאב "חדש", סבב 2: כל לינק של Muse נבדק, CINCO סגור לחופשה, Camilo רק מלמעלה · טאב חדש "חדש": מסלול שנבנה עם Muse, שאר הטאבים לא השתנו · מלונות: טבלת השוואת רכבים (14 אפשרויות, נבדק 22.12, לא הוזמן) · מדריך: תמונה וריל לברים ולשאר המקומות שיש להם חומר מ־Muse · אתרים: תמונה וכפתור ריל לכל 29 המקומות · מסעדות: תמונה וכפתור ריל לכל מקום · טאב חדש "מסעדות": כל 35 המקומות של Muse · Levels הוזמן (אושר מהכתובת הרשמית) · טאב "אתרים": המדריך המתוקן של Muse (גרסה 7) · טאבים חדשים למשימות, מלונות והזמנות · הוזמנו Sea Me ו־Bloco (31.12) ו־La Brunilda (4.1), עם מייל אישור · חלופות חדשות של Muse ל־14 מקומות, נבדקו לתאריך ולשעה שלנו · בלו״ז: סטטוס הזמנה ליד כל מקום, וחלופות של Muse רק אם פתוחות בזמן שלנו (עם ריל וקישור למפה) · חוות דעת מ־Muse עם קישורים, כל קישור נבדק (✓ = על המקום), ריל גם ל־Sea Me, Prado Wine Bar, Bloco ו־Mosto, והחלפות ל־31.12 ול־1.1 · מסלול חדש: ליסבון, לאגוש, סביליה, אלנטז׳ו · מזג אוויר נבדק 19.12.2026</div>
+<div class="foot">גרסה 6.0 · עודכן 25.12.2026 · סידור מחדש: ארבעה טאבים (התוכנית, הזמנות, לדעת, עוד). שום דבר לא נמחק, הגרסאות הקודמות ב"עוד" · טאב "חדש", סבב 2: כל לינק של Muse נבדק, CINCO סגור לחופשה, Camilo רק מלמעלה · טאב חדש "חדש": מסלול שנבנה עם Muse, שאר הטאבים לא השתנו · מלונות: טבלת השוואת רכבים (14 אפשרויות, נבדק 22.12, לא הוזמן) · מדריך: תמונה וריל לברים ולשאר המקומות שיש להם חומר מ־Muse · אתרים: תמונה וכפתור ריל לכל 29 המקומות · מסעדות: תמונה וכפתור ריל לכל מקום · טאב חדש "מסעדות": כל 35 המקומות של Muse · Levels הוזמן (אושר מהכתובת הרשמית) · טאב "אתרים": המדריך המתוקן של Muse (גרסה 7) · טאבים חדשים למשימות, מלונות והזמנות · הוזמנו Sea Me ו־Bloco (31.12) ו־La Brunilda (4.1), עם מייל אישור · חלופות חדשות של Muse ל־14 מקומות, נבדקו לתאריך ולשעה שלנו · בלו״ז: סטטוס הזמנה ליד כל מקום, וחלופות של Muse רק אם פתוחות בזמן שלנו (עם ריל וקישור למפה) · חוות דעת מ־Muse עם קישורים, כל קישור נבדק (✓ = על המקום), ריל גם ל־Sea Me, Prado Wine Bar, Bloco ו־Mosto, והחלפות ל־31.12 ול־1.1 · מסלול חדש: ליסבון, לאגוש, סביליה, אלנטז׳ו · מזג אוויר נבדק 19.12.2026</div>
 </div>
 
 <nav class="tabs" id="tabs">
-  <button type="button" data-go="plan" class="on"><b>🗺</b>מסלול</button>
-  <button type="button" data-go="sched"><b>🕒</b>לו״ז</button>
-  <button type="button" data-go="sights"><b>📸</b>אתרים</button>
-  <button type="button" data-go="food"><b>🍽</b>מסעדות</button>
-  <button type="button" data-go="guide"><b>🍷</b>מדריך</button>
-  <button type="button" data-go="opt"><b>🔀</b>אפשרויות</button>
-  <button type="button" data-go="hotel"><b>🛏</b>מלונות</button>
-  <button type="button" data-go="task"><b>✓</b>משימות<span class="n" id="nTask" hidden></span></button>
-  <button type="button" data-go="info"><b>🎫</b>הזמנות</button>
+  <button type="button" data-go="trip" class="on"><b>🗺</b>התוכנית</button>
+  <button type="button" data-go="bk"><b>🎫</b>הזמנות</button>
   <button type="button" data-go="know"><b>💡</b>לדעת</button>
-  <button type="button" data-go="newroute"><b>🧭</b>חדש</button>
+  <button type="button" data-go="more"><b>☰</b>עוד</button>
+  <span id="nTask" hidden></span>
 </nav>
 
 <script>
@@ -672,8 +749,8 @@ var DAYS=[
 ];
 
 /* ===== משימות והזמנות ===== */
-var TASKS=[{"text": "Barrocal: מלון ללילה של 5.1", "city": "ale", "due": "עד 28.12", "details": "€472.50 עם ארוחת בוקר, ביטול חינם עד 28.12 (Booking, נבדק 20.12). לא הוזמן. ארוחת הערב שם באותה הזמנה"}, {"text": "מלון בלאגוש ללילה של 1.1", "city": "alg", "due": "עד 28.12", "details": "ההמלצה: Lagos Avenida, €266.20 עם ארוחת בוקר, ביטול חינם עד 28.12, חניה €10 (Booking, נבדק 20.12). לא הוזמן"}, {"text": "Fernando III: להוסיף את הלילה של 2.1", "city": "sev", "due": "עד 30.12", "details": "הזמנה נפרדת: חדר זוגי €242 בלי ארוחת בוקר או €286 עם, ביטול חינם עד 30.12 (Booking, נבדק 20.12). ההזמנה הקיימת מתחילה ב־3.1"}, {"text": "רכב: לבחור ולהזמין", "due": "לפני 1.1", "details": "איסוף בשדה ליסבון 1.1 ב־11:30, החזרה 6.1 ב־17:00. Discover Cars (Alamo, BMW סדרה 2) כ־€249 עם כיסוי מלא: שלחת שאלות על ספרד, השתתפות עצמית ופיקדון, ומחכים לתשובה. או Alamo ישירות כ־€420 בלי השתתפות עצמית (לפי מה שבדקת). צריך אישור בכתב לנסוע לספרד"}, {"text": "Bairro do Avillez: ארוחת סילבסטר 31.12 ב־19:00", "city": "lis", "due": "לפני 31.12", "details": "יש מקום, אבל מזמינים רק אונליין עם כרטיס אשראי. ביטול חינם עד 24 שעות לפני, אחר כך €50 לאדם. הזמנה שלך"}, {"text": "Esporão: צהריים 5.1 ב־13:15", "city": "ale", "due": "לפני 5.1", "details": "ענו במייל ב־21.12: צהריים רק בהזמנה אונליין עם כרטיס אשראי כערבון. הזמנה שלך"}, {"text": "Prado Wine Bar: 31.12 ב־18:00", "city": "lis", "details": "יש מקום, אבל דורשים כרטיס (€20 לאדם אם לא מגיעים). Muse ביקש שריון בלי כרטיס, מחכים"}, {"text": "Cervejaria Ramiro: לוודא את ההזמנה ל־30.12", "city": "lis", "details": "Muse אומר שמאושר ל־20:00, אבל אין מייל אישור בג׳ימייל. Muse שאל אם נדרשת מקדמה של €25 לאדם"}, {"text": "Tasquinha do Oliveira: צהריים 6.1 ב־13:15", "city": "ale", "details": "רק בטלפון (מספר לפי Muse: ‎+351 266 744 841). לא הוזמן"}, {"text": "כרטיס לאלקסר: 3.1 ב־14:15", "city": "sev", "details": "כרטיס לשעה באתר הרשמי. עוד לא נקנה"}, {"text": "כרטיסים ל־La Casa del Flamenco: 3.1 ב־19:00", "city": "sev", "details": "באתר שלהם. עוד לא נקנו"}, {"text": "כרטיס לקתדרלה: 4.1 ב־11:00", "city": "sev", "details": "באתר. עוד לא נקנה"}, {"text": "Barbosa ו־Mosto בלאגוש, 1.1", "city": "alg", "details": "Muse שלח הודעות באינסטגרם ב־21.12, מחכים לתשובה"}, {"text": "Levels 2.1 ב־14:45: הוזמן", "city": "alg", "details": "ענית ב־21.12 שזה למסעדה, ו־Augusto אישר מהכתובת הרשמית. נוף לים לא אושר", "done": 1}, {"text": "ביטוח נסיעות", "details": "לא מצאתי במייל שנעשה"}, {"text": "טיסות אל על (YQ6OKV)", "done": true}, {"text": "מלון בליסבון 30.12–1.1 (Benfica)", "city": "lis", "done": true}, {"text": "מלון בסביליה 3.1–5.1 (Fernando III)", "city": "sev", "done": true}, {"text": "Sea Me 31.12 ב־14:30", "city": "lis", "done": true}, {"text": "Bloco 31.12 ב־21:00", "city": "lis", "done": true}, {"text": "La Brunilda 4.1 ב־20:30", "city": "sev", "done": true}];
-var BOOKINGS=[{"text": "טיסות אל על · קוד הזמנה YQ6OKV", "details": "הלוך LY375 · 30.12 · 13:40 ← 17:50\nחזור LY376 · 6.1 · 19:15 ← 02:30 (7.1)\nמקור: אישור ההזמנה של אל על בג׳ימייל"}, {"text": "Benfica Hotel FLH Hotels 1904, ליסבון · 30.12–1.1", "details": "Rua do Jardim do Regedor 9 · כולל ארוחת בוקר · צ׳ק־אאוט 11:00\nמקור: צילום מסך מ־EL AL Travel ששלחת; אין מייל אישור בג׳ימייל"}, {"text": "Hotel Fernando III, סביליה · 3.1–5.1", "details": "San José 21 · צ׳ק־אאוט 12:00 · הלילה של 2.1 עוד לא בהזמנה\nמקור: צילום מסך מ־EL AL Travel ששלחת; אין מייל אישור בג׳ימייל"}, {"text": "Sea Me · 31.12 · 14:30 · ל־2", "details": "השולחן שמור לשעתיים, עד 16:30 · אישור במייל מ־21.12"}, {"text": "Bloco · 31.12 · 21:00 · ל־2", "details": "Rua Nova da Trindade 11 · ביטול עד 3 שעות לפני, מחזיקים את השולחן 15 דק׳ · אישור במייל מ־21.12 (UMAI)"}, {"text": "Levels · 2.1 · 14:45 · ל־2", "details": "Augusto אישר מהכתובת הרשמית ב־21.12 (\"I already confirmed with the team\"). נוף לים לא אושר. המייל מהכתובת הדומה (בלי a) לא נחשב. אישור במייל מ־21.12"}, {"text": "La Brunilda · 4.1 · 20:30 · ל־2", "details": "שולחן לשעה וחצי · אישור במייל מ־21.12 (CoverManager)"}, {"pend": 1, "text": "Cervejaria Ramiro · 30.12 · 20:00", "details": "Muse אומר שמאושר, אבל אין מייל אישור. מחכים לתשובה על המקדמה"}, {"pend": 1, "text": "CINCO Lounge · 30.12 · 22:10", "details": "Muse שלח טופס קשר, מחכים לתשובה במייל"}, {"pend": 1, "text": "Prado Wine Bar · 31.12 · 18:00", "details": "Muse ביקש שריון בלי כרטיס, מחכים"}, {"pend": 1, "text": "Xarez · 5.1 · 16:35", "details": "נשלח מייל ב־21.12, אין עדיין תשובה"}, {"pend": 1, "text": "Barbosa ו־Mosto (1.1), Confeitaria Nacional (31.12), El Rinconcillo (4.1)", "details": "Muse שלח הודעות באינסטגרם ב־21.12, מחכים"}];
+var TASKS=[{"text": "Barrocal: מלון ללילה של 5.1", "city": "ale", "due": "עד 28.12", "details": "€472.50 עם ארוחת בוקר, ביטול חינם עד 28.12 (Booking, נבדק 20.12). לא הוזמן. ארוחת הערב שם באותה הזמנה"}, {"text": "מלון בלאגוש ללילה של 1.1", "city": "alg", "due": "עד 28.12", "details": "ההמלצה: Lagos Avenida, €266.20 עם ארוחת בוקר, ביטול חינם עד 28.12, חניה €10 (Booking, נבדק 20.12). לא הוזמן"}, {"text": "Fernando III: להוסיף את הלילה של 2.1", "city": "sev", "due": "עד 30.12", "details": "הזמנה נפרדת: חדר זוגי €242 בלי ארוחת בוקר או €286 עם, ביטול חינם עד 30.12 (Booking, נבדק 20.12). ההזמנה הקיימת מתחילה ב־3.1"}, {"text": "רכב: לבחור ולהזמין", "due": "לפני 1.1", "details": "איסוף בשדה ליסבון 1.1 ב־11:30, החזרה 6.1 ב־17:00. Discover Cars (Alamo, BMW סדרה 2) כ־€249 עם כיסוי מלא: שלחת שאלות על ספרד, השתתפות עצמית ופיקדון, ומחכים לתשובה. או Alamo ישירות כ־€420 בלי השתתפות עצמית (לפי מה שבדקת). צריך אישור בכתב לנסוע לספרד"}, {"text": "Bairro do Avillez: ארוחת סילבסטר 31.12 ב־19:00", "city": "lis", "due": "לפני 31.12", "details": "יש מקום, אבל מזמינים רק אונליין עם כרטיס אשראי. ביטול חינם עד 24 שעות לפני, אחר כך €50 לאדם. הזמנה שלך"}, {"text": "Esporão: צהריים 5.1 ב־13:15", "city": "ale", "due": "לפני 5.1", "details": "ענו במייל ב־21.12: צהריים רק בהזמנה אונליין עם כרטיס אשראי כערבון. הזמנה שלך"}, {"text": "Prado Wine Bar: 31.12 ב־18:00", "city": "lis", "details": "יש מקום, אבל דורשים כרטיס (€20 לאדם אם לא מגיעים). Muse ביקש שריון בלי כרטיס, מחכים"}, {"text": "Cervejaria Ramiro: לוודא את ההזמנה ל־30.12", "city": "lis", "details": "Muse אומר שמאושר ל־20:00, אבל אין מייל אישור בג׳ימייל. Muse שאל אם נדרשת מקדמה של €25 לאדם"}, {"text": "Tasquinha do Oliveira: צהריים 6.1 ב־13:15", "city": "ale", "details": "רק בטלפון (מספר לפי Muse: ‎+351 266 744 841). לא הוזמן"}, {"text": "כרטיס לאלקסר: 3.1 ב־14:15", "city": "sev", "details": "כרטיס לשעה באתר הרשמי. עוד לא נקנה"}, {"text": "כרטיסים ל־La Casa del Flamenco: 3.1 ב־19:00", "city": "sev", "details": "באתר שלהם. עוד לא נקנו"}, {"text": "כרטיס לקתדרלה: 4.1 ב־11:00", "city": "sev", "details": "באתר. עוד לא נקנה"}, {"text": "Barbosa ו־Mosto בלאגוש, 1.1", "city": "alg", "details": "Muse שלח הודעות באינסטגרם ב־21.12, מחכים לתשובה"}, {"text": "Levels 2.1 ב־14:45: הוזמן", "city": "alg", "details": "ענית ב־21.12 שזה למסעדה, ו־Augusto אישר מהכתובת הרשמית. נוף לים לא אושר", "done": 1}, {"text": "ביטוח נסיעות", "details": "לא מצאתי במייל שנעשה"}, {"text": "טיסות אל על", "done": true}, {"text": "מלון בליסבון 30.12–1.1 (Benfica)", "city": "lis", "done": true}, {"text": "מלון בסביליה 3.1–5.1 (Fernando III)", "city": "sev", "done": true}, {"text": "Sea Me 31.12 ב־14:30", "city": "lis", "done": true}, {"text": "Bloco 31.12 ב־21:00", "city": "lis", "done": true}, {"text": "La Brunilda 4.1 ב־20:30", "city": "sev", "done": true}];
+var BOOKINGS=[{"text": "טיסות אל על", "details": "הלוך LY375 · 30.12 · 13:40 ← 17:50\nחזור LY376 · 6.1 · 19:15 ← 02:30 (7.1)\nמקור: אישור ההזמנה של אל על בג׳ימייל"}, {"text": "Benfica Hotel FLH Hotels 1904, ליסבון · 30.12–1.1", "details": "Rua do Jardim do Regedor 9 · כולל ארוחת בוקר · צ׳ק־אאוט 11:00\nמקור: צילום מסך מ־EL AL Travel ששלחת; אין מייל אישור בג׳ימייל"}, {"text": "Hotel Fernando III, סביליה · 3.1–5.1", "details": "San José 21 · צ׳ק־אאוט 12:00 · הלילה של 2.1 עוד לא בהזמנה\nמקור: צילום מסך מ־EL AL Travel ששלחת; אין מייל אישור בג׳ימייל"}, {"text": "Sea Me · 31.12 · 14:30 · ל־2", "details": "השולחן שמור לשעתיים, עד 16:30 · אישור במייל מ־21.12"}, {"text": "Bloco · 31.12 · 21:00 · ל־2", "details": "Rua Nova da Trindade 11 · ביטול עד 3 שעות לפני, מחזיקים את השולחן 15 דק׳ · אישור במייל מ־21.12 (UMAI)"}, {"text": "Levels · 2.1 · 14:45 · ל־2", "details": "Augusto אישר מהכתובת הרשמית ב־21.12 (\"I already confirmed with the team\"). נוף לים לא אושר. המייל מהכתובת הדומה (בלי a) לא נחשב. אישור במייל מ־21.12"}, {"text": "La Brunilda · 4.1 · 20:30 · ל־2", "details": "שולחן לשעה וחצי · אישור במייל מ־21.12 (CoverManager)"}, {"pend": 1, "text": "Cervejaria Ramiro · 30.12 · 20:00", "details": "Muse אומר שמאושר, אבל אין מייל אישור. מחכים לתשובה על המקדמה"}, {"pend": 1, "text": "CINCO Lounge · 30.12 · 22:10", "details": "Muse שלח טופס קשר, מחכים לתשובה במייל"}, {"pend": 1, "text": "Prado Wine Bar · 31.12 · 18:00", "details": "Muse ביקש שריון בלי כרטיס, מחכים"}, {"pend": 1, "text": "Xarez · 5.1 · 16:35", "details": "נשלח מייל ב־21.12, אין עדיין תשובה"}, {"pend": 1, "text": "Barbosa ו־Mosto (1.1), Confeitaria Nacional (31.12), El Rinconcillo (4.1)", "details": "Muse שלח הודעות באינסטגרם ב־21.12, מחכים"}];
 
 /* ===== לו"ז סופי (v5.1, 21.12) ===== [שעה, מה, פרטים, דגלים: b=להזמין c=לוודא] */
 var SCHED=[
@@ -1022,14 +1099,50 @@ function renderFood(){
   h+='<h3 class="sh">בדיקות פתיחה וחלופות (Muse)</h3><div class="card rchk">'+FOOD.checks.map(function(c){return '<p>'+esc(c.t)+(c.l.length?' · '+c.l.map(function(l){return '<a href="'+esc(l[0])+'" target="_blank" rel="noopener">'+esc(l[1])+'</a>'}).join(' · '):'')+'</p>'}).join('')+'</div>';
   document.getElementById('foodList').innerHTML=h;
 }
+
+var TRIP=[{"d": "2026-12-30", "lab": "30.12", "wd": "רביעי", "city": "ליסבון", "c": "lis", "lat": 38.72, "lon": -9.14, "note": "נחיתה, ארוחת ערב ושני ברים. בלי רכב.", "sleep": ["Benfica Hotel FLH 1904", "B"], "p": [{"t": "17:50", "n": "נחיתה, LY375", "q": null, "h": "🚕 כ־20 דק׳ למלון", "s": "", "c": "", "l": []}, {"t": "20:00", "n": "Cervejaria Ramiro", "q": "Cervejaria Ramiro Lisboa", "h": "🚕 מהמלון · פירות ים, עמוס ויקר", "s": "M", "c": "פתוח רביעי עד 24:00 · שאלת המקדמה (€25 לאדם) עוד פתוחה", "l": [{"u": "https://www.instagram.com/reel/DadsqSByf5b/", "t": "יולי 2026: \"אולי פירות הים הכי טובים שאכלתי\""}, {"u": "https://www.facebook.com/roberto.mirabelli.3/posts/pfbid0Pjp6mi8FwyzVtNdg11efBN7nxbvsbqZp9YMmYA8Whu2VweomyscRPa7D5iRqBzY5l", "t": "נוב׳ 2026: חזר אחרי שנתיים, \"שווה את הבזבוז\""}, {"u": "https://www.instagram.com/p/DY58RqkDX_K/", "t": "מאי 2026: שרימפס, צדפות בשום, פרגו"}]}, {"t": "21:45", "n": "Pavilhão Chinês", "q": "Pavilhão Chinês Lisboa", "h": "🚕 כ־10 דק׳ · בר מלא צעצועים ישנים", "s": "N", "c": "פתוח רביעי עד 02:00", "l": [{"u": "https://www.instagram.com/reel/DZvp806xyPj/", "t": "יוני 2026: \"המקום האהוב עליי בליסבון\", שולחן ביליארד נסתר"}, {"u": "https://www.instagram.com/p/DdgyFpzjogi/", "t": "ספט׳ 2026: תמונות של האוספים"}]}, {"t": "23:00", "n": "Pensão Amor", "q": "Pensão Amor Lisboa", "h": "🚕 כ־10 דק׳ ל־Cais do Sodré · בר עם DJ", "s": "N", "c": "פתוח 30.12 (ענו במייל) · לא מקבלים הזמנות", "l": []}]}, {"d": "2026-12-31", "lab": "31.12", "wd": "חמישי", "city": "ליסבון", "c": "lis", "lat": 38.72, "lon": -9.14, "note": "שביתת מטרו של 24 שעות: רק מוניות והליכה.", "sleep": ["Benfica Hotel FLH 1904", "B"], "p": [{"t": "11:30", "n": "מונית לבלם", "q": null, "h": "🚕 כ־25 דק׳", "s": "", "c": "", "l": []}, {"t": "12:00", "n": "Pastéis de Belém", "q": "Pastéis de Belém Lisboa", "h": "פסטל דה נאטה המקורי", "s": "N", "c": "פתוח 08:00–19:00", "l": [{"u": "https://www.facebook.com/groups/lisbontraveltips/permalink/1475743751000211/", "t": "אפר׳ 2026: \"שווה\", לא לעמוד בתור לטייק־אוויי, יש מקום בפנים"}]}, {"t": "12:30", "n": "Jerónimos ומגדל בלם מבחוץ", "q": "Mosteiro dos Jerónimos", "h": "🚶 30–40 דק׳ בחוץ", "s": "", "c": "מבפנים כנראה סגור ב־31.12", "l": []}, {"t": "13:15", "n": "LX Factory", "q": "LX Factory Lisboa", "h": "🚕 כ־10 דק׳ · 40 דק׳ חנויות וקפה", "s": "N", "c": "שעות החג לא אומתו", "l": [{"u": "https://www.instagram.com/p/Dg5h7BXEc8Q/", "t": "דצמ׳ 2026: חנות הספרים Ler Devagar, חיובי"}, {"u": "https://facebook.com/groups/1164394998921650/permalink/1376840901010391/", "t": "נוב׳ 2026: מבקר כתב \"אכזבה\", 14 תגובות לא מסכימות"}]}, {"t": "14:30", "n": "Sea Me", "q": "Sea Me Peixaria Moderna Lisboa", "h": "🚕 · צהריים, דגים, עד 15:30", "s": "B", "c": "ב־31.12 פתוחים בצהריים 12:30–15:30", "l": [{"u": "https://www.instagram.com/p/DZDuAM2DZyc/", "t": "יוני 2026: מלא כבר ב־19:00, חמאת ים וקרוקט צדפות"}, {"u": "https://www.instagram.com/p/DS_I7cqiPMd/", "t": "ינו׳ 2026: ארוחת יום הולדת, דג טרי"}, {"u": "https://www.facebook.com/ken.akuma.5/posts/pfbid02Pst9kc5uE1J1f3Zuep955qQiPg53EaXDuyNiynLU6TMcTD6YrzTP3zENV8wwLZhql", "t": "אוג׳ 2026: \"הכי טוב בליסבון\""}]}, {"t": "15:45", "n": "Portas do Sol ו־Santa Luzia", "q": "Miradouro das Portas do Sol", "h": "🚕 כ־15 דק׳ · שתי תצפיות צמודות", "s": "", "c": "", "l": [{"u": "https://www.instagram.com/p/DhG5wR_GG7s/", "t": "דצמ׳ 2026: שקט, \"כל המרפסת הייתה שלי\""}]}, {"t": "17:00", "n": "Miradouro da Senhora do Monte", "q": "Miradouro da Senhora do Monte", "h": "🚕 קצרה · שקיעה בערך 17:25", "s": "", "c": "", "l": [{"u": "https://www.instagram.com/p/Df5HEVpCHG2/", "t": "נוב׳ 2026: גגות ונהר"}, {"u": "https://www.instagram.com/reel/DeR8ErmsPnW/", "t": "אוק׳ 2026: ריל מהתצפית"}]}, {"t": "18:00", "n": "Prado Wine Bar", "q": "Prado Wine Bar Lisboa", "h": "🚕 כ־10–15 דק׳ · יין", "s": "E", "c": "האתר דורש כרטיס אשראי לשריון", "l": [{"u": "https://www.instagram.com/p/DceRZccDqpM/", "t": "אוג׳ 2026: אירוח מצוין, צדפות וטוסט שרימפס"}, {"u": "https://www.instagram.com/p/DYsYi5QzhRK/", "t": "מאי 2026: ציון 9.0"}, {"u": "https://www.instagram.com/p/DZA4dQ8EXCj/", "t": "מאי 2026: יין וצדפות"}]}, {"t": "19:00", "n": "Bairro do Avillez · Páteo", "q": "Páteo Bairro do Avillez Lisboa", "h": "🚶 · ארוחת ערב", "s": "A", "c": "ביטול חינם עד 24 שעות לפני, אחר כך €50 לאדם", "l": [{"u": "https://www.instagram.com/p/DT3PcvQjHrG/", "t": "ינו׳ 2026: 4.5/5, כ־€45 לאדם, טרטרים ושרימפס"}, {"u": "https://www.instagram.com/p/Dg5MLiWiK32/", "t": "דצמ׳ 2026: הקוזידו 7/10, המקום יפה"}]}, {"t": "21:00", "n": "Bloco", "q": "Bloco Rua Nova da Trindade Lisboa", "h": "🚶 כ־1 דק׳ · יין וקוקטיילים", "s": "B", "c": "", "l": []}, {"t": "23:30", "n": "Miradouro de São Pedro de Alcântara", "q": "Miradouro de São Pedro de Alcântara", "h": "🚶 כ־5 דק׳ · חצות וזיקוקים מלמעלה", "s": "", "c": "צפוי צפוף", "l": [{"u": "https://www.instagram.com/p/DgzrmJYlydU/", "t": "דצמ׳ 2026: שעת זהב"}, {"u": "https://www.instagram.com/p/DdTW0ueCH4j/", "t": "ספט׳ 2026: שקיעה"}]}]}, {"d": "2027-01-01", "lab": "1.1", "wd": "שישי", "city": "ליסבון ← לאגוש", "c": "alg", "lat": 37.1, "lon": -8.67, "note": "חג בפורטוגל, הרבה סגור. איסוף רכב, נסיעה, חופים ושקיעה.", "sleep": ["מלון בלאגוש", "U"], "p": [{"t": "11:00", "n": "צ׳ק־אאוט מהמלון", "q": null, "h": "🚕 כ־15 דק׳ לשדה התעופה", "s": "", "c": "", "l": []}, {"t": "11:30", "n": "איסוף רכב בשדה", "q": "Lisbon Airport car rental", "h": "BMW 3 או דומה, אוטומט", "s": "B", "c": "ספרד: €60, משלמים באיסוף · פיקדון €500 בכרטיס אשראי פיזי", "l": []}, {"t": "12:15", "n": "נסיעה ללאגוש", "q": null, "h": "🚗 כ־3 שעות", "s": "", "c": "", "l": []}, {"t": "15:20", "n": "Praia Dona Ana", "q": "Praia Dona Ana Lagos", "h": "🚗 · 25 דק׳", "s": "", "c": "", "l": []}, {"t": "15:50", "n": "Praia do Camilo מלמעלה", "q": "Praia do Camilo Lagos", "h": "🚗 5 דק׳ · רק תצפית", "s": "", "c": "המדרגות לחוף סגורות מ־2.12", "l": []}, {"t": "16:15", "n": "Ponta da Piedade", "q": "Ponta da Piedade Lagos", "h": "🚗 5 דק׳ · עד השקיעה, בערך 17:28", "s": "", "c": "יוצאים מיד בשקיעה", "l": [{"u": "https://www.facebook.com/groups/280474330029043/permalink/1352946402781825/", "t": "דצמ׳ 2025: זריחה בסוף דצמבר"}, {"u": "https://www.instagram.com/p/DfChdQQjY03/", "t": "אוק׳ 2026: שקיעה"}, {"u": "https://www.instagram.com/p/De0VPvGFrbE/", "t": "אוק׳ 2026"}]}, {"t": "17:45", "n": "Barbosa Bar & Kitchen", "q": "Barbosa Bar & Kitchen Lagos", "h": "🚗 כ־10 דק׳ לעיר העתיקה · ארוחת ערב", "s": "B", "c": "אישרו במייל: 17:45 לשניים", "l": [{"u": "https://www.instagram.com/p/DZ52RVsCZmU/", "t": "יוני 2026: תמונה מהשולחן, בלי ביקורת"}]}, {"t": "19:30", "n": "Mosto", "q": "Mosto Wine Shop Bar Lagos", "h": "🚶 · בר יין", "s": "N", "c": "פתוח 1.1 עד 23:30 · הנהג לא שותה", "l": []}]}, {"d": "2027-01-02", "lab": "2.1", "wd": "שבת", "city": "אלגרבה ← סביליה", "c": "sev", "lat": 37.39, "lon": -5.99, "note": "צוקים בבוקר, Levels, ונסיעה לסביליה. בספרד השעון שעה קדימה.", "sleep": ["Hotel Fernando III", "B"], "p": [{"t": "11:15", "n": "Black and White", "q": "Black and White Coffee Lagos", "h": "בראנץ׳ · יש תור", "s": "N", "c": "מטבח עד 15:00", "l": [{"u": "https://www.instagram.com/p/DbB_V4wkduJ/", "t": "יולי 2026: \"שווה את התור\", קפה וארוחת בוקר"}, {"u": "https://www.instagram.com/reel/DaaRB2FAkfa/", "t": "יולי 2026: אנשים בפתח"}]}, {"t": "12:45", "n": "Praia da Marinha", "q": "Praia da Marinha", "h": "🚗 כ־45 דק׳ · תצפית, 40 דק׳", "s": "", "c": "", "l": [{"u": "https://www.instagram.com/p/DhGw8xjEXHK/", "t": "דצמ׳ 2026: הליכה על הצוק"}, {"u": "https://www.facebook.com/sarah.tattersfield/posts/pfbid0fvFPghy7qMfVnqYPKExD3wka7uJqAW5pniuipRTpBCgycNx8s9ZPX4DjkSbo6xcfl", "t": "מרץ 2026: בוקר ראשון"}]}, {"t": "13:40", "n": "Benagil מלמעלה", "q": "Benagil Cave viewpoint", "h": "🚗 כ־5 דק׳ · 25 דק׳", "s": "", "c": "", "l": [{"u": "https://www.facebook.com/reel/1036640329043061/", "t": "ריל \"Benagil מלמעלה\", בלי תאריך"}]}, {"t": "14:15", "n": "Algar Seco", "q": "Algar Seco Carvoeiro", "h": "🚗 כ־10 דק׳ · סלעים ומערה", "s": "", "c": "חונים פעם אחת ליד Levels", "l": [{"u": "https://www.facebook.com/sergio.rosario.1238/posts/pfbid02bSgUqQwa5ogBfGcbYrxkbfcrZEw15iiXUCjqe1U2ToshPABmrLnRZNCnVjewV8zDl", "t": "דצמ׳ 2026: הליכת בוקר, שמש וים"}, {"u": "https://www.instagram.com/p/DZUUe7HjZNv/", "t": "יוני 2026: מדרגות תלולות, להגיע בבוקר בגלל חניה"}]}, {"t": "14:45", "n": "Levels", "q": "Levels Carvoeiro", "h": "🚶 · נוף לים", "s": "B", "c": "נוף לים לא אושר · קוקטייל לא לנהג", "l": [{"u": "https://www.facebook.com/andy.rowell.397/posts/pfbid01SuCjELTEeVdhamqYXQdMQVYrAqyw7uAmCGMwg2dpQxvY9FhwX8iLaySmvEarw2Hl", "t": "21.12.2026: \"בראנץ׳ מצוין\", תפריט חג"}]}, {"t": "15:30", "n": "נסיעה לסביליה", "q": null, "h": "🚗 כ־2:15 · מגיעים בערך 18:45 שעון ספרד", "s": "", "c": "", "l": []}, {"t": "20:00", "n": "Bar Casa Morales", "q": "Bar Casa Morales Sevilla", "h": "🚶 · טברנה ותיקה", "s": "N", "c": "לא מקבלים הזמנות", "l": [{"u": "https://www.instagram.com/p/DgI5oWQjdH7/", "t": "נוב׳ 2026: \"זנב השור הכי טוב שאכלנו\", חזרו פעמיים"}, {"u": "https://www.instagram.com/p/DfAgIFEAd3c/", "t": "אוק׳ 2026: רוב הטאפאס €4, מלא ב־20:00, תור"}]}, {"t": "21:00", "n": "Las Teresas", "q": "Las Teresas Sevilla", "h": "🚶 כ־10 דק׳ · טאפאס בסנטה קרוס", "s": "N", "c": "", "l": [{"u": "https://www.instagram.com/p/DhIldW5Aohz/", "t": "דצמ׳ 2026: \"מקום שאני אוהב\""}, {"u": "https://www.facebook.com/janet.mcnulty.18/posts/pfbid0vxBfAyyF8eJC2g92UpC6rNM6BHGzccpfR84adTz4jgYTzPyUPCSY27NsQsv9G7sol", "t": "אוק׳ 2026: \"עוד מקום אהוב\""}]}]}, {"d": "2027-01-03", "lab": "3.1", "wd": "ראשון", "city": "סביליה", "c": "sev", "lat": 37.39, "lon": -5.99, "note": "סנטה קרוס, האלקסר, ושקיעה על גג מול הקתדרלה.", "sleep": ["Hotel Fernando III", "B"], "p": [{"t": "11:30", "n": "Barrio Santa Cruz", "q": "Barrio Santa Cruz Sevilla", "h": "🚶 · סמטאות", "s": "", "c": "", "l": []}, {"t": "13:00", "n": "Bodega Santa Cruz · Las Columnas", "q": "Bodega Santa Cruz Las Columnas Sevilla", "h": "🚶 · טאפאס צהריים בעמידה", "s": "N", "c": "", "l": []}, {"t": "14:15", "n": "Real Alcázar", "q": "Real Alcázar de Sevilla", "h": "🚶 · שעה וחצי", "s": "A", "c": "כרטיס לשעה מסוימת · כניסה אחרונה 16:30", "l": []}, {"t": "16:15", "n": "Taberna Peregil", "q": "Taberna Peregil Sevilla", "h": "🚶 כ־15 דק׳ · יין תפוזים", "s": "N", "c": "", "l": []}, {"t": "17:15", "n": "Pelayo Bar", "q": "Pelayo Bar Sevilla", "h": "🚶 כ־15 דק׳", "s": "N", "c": "", "l": []}, {"t": "17:50", "n": "Pura Vida Terraza", "q": "Pura Vida Terraza Sevilla", "h": "🚶 2 דק׳ · גג מול הגירלדה, שקיעה בערך 18:20", "s": "N", "c": "תלוי במזג האוויר", "l": []}, {"t": "19:00", "n": "La Casa del Flamenco", "q": "La Casa del Flamenco Sevilla", "h": "🚶 כ־5 דק׳ · מופע", "s": "A", "c": "שעת המופע ב־3.1 לא אומתה", "l": []}, {"t": "20:30", "n": "Casa Marciano", "q": "Casa Marciano Sevilla", "h": "🚶 כ־15 דק׳ · ארוחת ערב", "s": "N", "c": "מטבח 20:00–23:30 · לא מקבלים הזמנות", "l": []}]}, {"d": "2027-01-04", "lab": "4.1", "wd": "שני", "city": "סביליה", "c": "sev", "lat": 37.39, "lon": -5.99, "note": "הקתדרלה, טאפאס בצהריים, פלסה דה אספניה בשקיעה, טריאנה בערב.", "sleep": ["Hotel Fernando III", "B"], "p": [{"t": "11:00", "n": "הקתדרלה והגירלדה", "q": "Catedral de Sevilla", "h": "🚶 · שעה", "s": "A", "c": "שני 11:00–17:00", "l": [{"u": "https://www.facebook.com/ziggy.lavelle/posts/pfbid02nruwtBvvFXVyP4uQL9wH9M8dVp542hCdPsFk6dWjNdxFdiFLfdLE2UMt8MCaQEuxl", "t": "נוב׳ 2026: לקנות כרטיס מראש, אחרת תור"}, {"u": "https://www.instagram.com/p/DeSAF1NEbUF/", "t": "אוק׳ 2026: 34 רמפות למעלה"}, {"u": "https://www.facebook.com/groups/welovesevilla/permalink/1133224105887398/", "t": "אוג׳ 2026: \"הפעמונים שווים כל מדרגה\""}]}, {"t": "12:30", "n": "Bar Casa Morales", "q": "Bar Casa Morales Sevilla", "h": "🚶 כ־5 דק׳ · ורמוט ומונטדיטו", "s": "N", "c": "", "l": []}, {"t": "13:15", "n": "Bar Alfalfa", "q": "Bar Alfalfa Sevilla", "h": "🚶 כ־10 דק׳", "s": "N", "c": "", "l": [{"u": "https://www.facebook.com/cheong.k.foo/posts/pfbid0DCmY4FuzrQE8A8D27SGRGGHxG7YqdrqPU8NQGpAjfpkyJCcTeBuAFZtZ3eXENWDwl", "t": "אוק׳ 2026: סלמורחו \"טעים מאוד\", לפעמים תור"}, {"u": "https://www.instagram.com/p/Dd2OtdsCSQL/", "t": "ספט׳ 2026: טאפאס טריים במחיר הוגן"}]}, {"t": "14:00", "n": "El Rinconcillo", "q": "El Rinconcillo Sevilla", "h": "🚶 כ־8 דק׳ · צהריים", "s": "N", "c": "ב־4.1 פתוח", "l": [{"u": "https://www.facebook.com/groups/welovesevilla/permalink/1098115046064971/", "t": "יולי 2026: \"היה תור, שווה לגמרי\""}, {"u": "https://www.facebook.com/reel/1095474839528979/", "t": "ריל, בלי תאריך"}]}, {"t": "15:30", "n": "Las Setas", "q": "Setas de Sevilla", "h": "🚶 כ־5 דק׳ · הגג", "s": "", "c": "כרטיס לגג עוד לא נקנה", "l": [{"u": "https://www.facebook.com/georgie.stone.144/posts/pfbid02Xq1BwaohNDsnGY1N6c7f94s4hTpHb3awcKgY9p6vxHDZ9bb4gX9zFReHoaR9BLA6l", "t": "דצמ׳ 2026: מעלית למעלה ומדריך קולי"}, {"u": "https://www.instagram.com/p/DfxQQADmpEc/", "t": "נוב׳ 2026: שקיעה"}]}, {"t": "16:00", "n": "La Malvaloca", "q": "La Malvaloca Sevilla", "h": "🚶 · מול Las Setas", "s": "N", "c": "", "l": []}, {"t": "17:00", "n": "Plaza de España", "q": "Plaza de España Sevilla", "h": "🚕 כ־10 דק׳ · שקיעה בערך 18:20", "s": "", "c": "", "l": [{"u": "https://www.facebook.com/reel/2533396110467661/", "t": "ריל מהכיכר, בלי תאריך"}]}, {"t": "18:40", "n": "Triana ו־Calle Betis", "q": "Calle Betis Sevilla", "h": "🚕 כ־10 דק׳ · הליכה על הנהר", "s": "", "c": "", "l": []}, {"t": "20:30", "n": "La Brunilda", "q": "La Brunilda Tapas Sevilla", "h": "🚶 על הגשר, כ־10 דק׳", "s": "B", "c": "", "l": [{"u": "https://www.instagram.com/reel/DbRT07joRoq/", "t": "יולי 2026: ריזוטו פטריות הכי טוב, ברווז רך, שירות מצוין"}, {"u": "https://www.instagram.com/p/DXFUuPGAPbE/", "t": "אפר׳ 2026: חזר אחרי 4 שנים, \"אותו שולחן\""}]}]}, {"d": "2027-01-05", "lab": "5.1", "wd": "שלישי", "city": "סביליה ← אלנטז׳ו", "c": "ale", "lat": 38.33, "lon": -7.45, "note": "יוצאים ב־11:00 בגלל מצעד המלכים וסגירת כבישים. בפורטוגל השעון שעה אחורה.", "sleep": ["São Lourenço do Barrocal", "U"], "p": [{"t": "11:00", "n": "צ׳ק־אאוט ויציאה מסביליה", "q": null, "h": "🚗 כ־2:30 · מגיעים בערך 12:45 שעון פורטוגל", "s": "", "c": "", "l": []}, {"t": "13:15", "n": "Esporão", "q": "Herdade do Esporão", "h": "🚗 · ארוחת צהריים ביקב", "s": "A", "c": "הזמנה רק באתר שלהם, עם כרטיס", "l": []}, {"t": "15:00", "n": "Xarez, מונסראז", "q": "Xarez Monsaraz", "h": "🚗 כ־15 דק׳ · טעימה", "s": "E", "c": "גיבוי: Adega José de Sousa, שלישי 14:00–17:00", "l": []}, {"t": "16:45", "n": "Monsaraz", "q": "Monsaraz", "h": "🚶 · שקיעה מהחומה", "s": "", "c": "", "l": []}, {"t": "18:15", "n": "São Lourenço do Barrocal", "q": "São Lourenço do Barrocal", "h": "🚗 כ־25 דק׳ · לינה וארוחת ערב", "s": "U", "c": "", "l": []}]}, {"d": "2027-01-06", "lab": "6.1", "wd": "רביעי", "city": "אבורה ← שדה התעופה", "c": "ale", "lat": 38.57, "lon": -7.91, "note": "צהריים באבורה ונסיעה לשדה. החזרת רכב עד 17:00.", "sleep": null, "p": [{"t": "12:00", "n": "צ׳ק־אאוט מהמלון", "q": null, "h": "🚗 כ־45 דק׳ לאבורה", "s": "", "c": "", "l": []}, {"t": "12:45", "n": "Praça do Giraldo והמקדש הרומי", "q": "Praça do Giraldo Évora", "h": "🚶 · 25 דק׳", "s": "", "c": "", "l": []}, {"t": "13:15", "n": "Tasquinha do Oliveira", "q": "Tasquinha do Oliveira Évora", "h": "🚶 · ארוחת צהריים", "s": "U", "c": "מקום קטן, הזמנה בטלפון · גיבוי: Botequim da Mouraria, בלי הזמנות", "l": []}, {"t": "14:20", "n": "הקתדרלה של אבורה", "q": "Sé de Évora", "h": "🚶 · 30 דק׳", "s": "", "c": "העלייה לגג ב־6.1 לא אומתה", "l": []}, {"t": "15:00", "n": "נסיעה לשדה התעופה", "q": null, "h": "🚗 כ־1:30 · דלק והחזרת רכב עד 17:00", "s": "", "c": "", "l": []}, {"t": "19:15", "n": "המראה, LY376", "q": null, "h": "נחיתה בתל אביב ב־02:30 ב־7.1", "s": "", "c": "", "l": []}]}];
+var BKL={B:['bkB','הוזמן'],M:['bkM','לפי Muse הוזמן, אין מייל'],E:['bkE','מחכים לתשובה'],A:['bkA','להזמין: אתה, עם כרטיס'],U:['bkU','לא הוזמן'],N:['bkN','בלי הזמנה']};
+var wx2={};
+function renderTrip(){
+  function mq(q){return 'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(q)}
+  var today=todayIso();
+  document.getElementById('dpick').innerHTML=TRIP.map(function(d){return '<button type="button" data-d="'+d.d+'" class="'+(d.d===today?'on':'')+'">'+(d.d===today?'היום · ':'')+esc(d.lab)+'</button>'}).join('');
+  document.getElementById('tripList').innerHTML=TRIP.map(function(d){
+    var c=CITY[d.c]?CITY[d.c].c:'var(--ink)';
+    return '<div class="tday" id="d-'+d.d+'" style="--c:'+c+'"><h3>'+esc(d.lab)+' · '+esc(d.wd)+'<small>'+esc(d.city)+'</small></h3>'+
+      (d.note?'<p class="tn">'+esc(d.note)+'</p>':'')+(wx2[d.d]?'<p class="twx">'+esc(wx2[d.d])+' · תחזית</p>':'')+
+      '<div class="card" style="--c:'+c+'">'+d.p.map(function(x){
+        var nm=x.q?'<a href="'+esc(mq(x.q))+'" target="_blank" rel="noopener">'+esc(x.n)+'</a>':esc(x.n);
+        var b=x.s?' <span class="bk '+BKL[x.s][0]+'">'+BKL[x.s][1]+'</span>':'';
+        var l=x.l.length?'<details><summary>מה אומרים ('+x.l.length+')</summary>'+x.l.map(function(k){return '<a href="'+esc(k.u)+'" target="_blank" rel="noopener">▶ '+esc(k.t)+'</a>'}).join('')+'</details>':'';
+        return '<div class="ts"><span class="tt">'+esc(x.t)+'</span><div class="tb"><span class="tnm">'+nm+'</span>'+b+(x.h?'<span class="th">'+esc(x.h)+'</span>':'')+(x.c?'<span class="tc">'+esc(x.c)+'</span>':'')+l+'</div></div>';
+      }).join('')+(d.sleep?'<div class="tsl">🛏 לינה: '+esc(d.sleep[0])+' <span class="bk '+BKL[d.sleep[1]][0]+'">'+BKL[d.sleep[1]][1]+'</span></div>':'')+'</div></div>';
+  }).join('');
+}
+function loadWx2(){
+  var now=new Date(), lim=new Date(now.getTime()+15*864e5);
+  TRIP.forEach(function(d){
+    var t=new Date(d.d+'T12:00:00'); if(t<new Date(now.toDateString())||t>lim)return;
+    fetch('https://api.open-meteo.com/v1/forecast?latitude='+d.lat+'&longitude='+d.lon+'&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=auto&start_date='+d.d+'&end_date='+d.d)
+    .then(function(r){return r.json()}).then(function(j){
+      if(!j.daily||!j.daily.time.length)return;
+      wx2[d.d]=(WXI[j.daily.weather_code[0]]||'🌡')+' '+Math.round(j.daily.temperature_2m_max[0])+'° / '+Math.round(j.daily.temperature_2m_min[0])+'°'+(j.daily.precipitation_probability_max[0]!=null?' · גשם '+j.daily.precipitation_probability_max[0]+'%':'');
+      renderTrip();
+    }).catch(function(){});
+  });
+}
 function showTab(t){
-  if(!document.querySelector('section[data-tab="'+t+'"]'))t='plan';
-  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.go===t)});
+  if(!document.querySelector('section[data-tab="'+t+'"]'))t='trip';
+  var main=['trip','bk','know','more'], isOld=main.indexOf(t)<0;
+  document.querySelectorAll('#tabs button').forEach(function(b){b.classList.toggle('on',b.dataset.go===t||(isOld&&b.dataset.go==='more'))});
   document.querySelectorAll('section[data-tab]').forEach(function(s){s.classList.toggle('on',s.dataset.tab===t)});
-  document.body.className='t-'+t;
-  try{sessionStorage.setItem('lisbon2027:tab',t)}catch(e){}
+  document.body.className='t-'+t+(isOld?' old':'');
+  try{sessionStorage.setItem('lisbon2027:tab6',t)}catch(e){}
   window.scrollTo(0,0);
 }
+document.querySelector('section[data-tab="more"]').addEventListener('click',function(e){var b=e.target.closest('button[data-open]'); if(b)showTab(b.dataset.open)});
+document.getElementById('oldback').addEventListener('click',function(){showTab('more')});
+document.getElementById('dpick').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; document.querySelectorAll('#dpick button').forEach(function(x){x.classList.toggle('on',x===b)}); var el=document.getElementById('d-'+b.dataset.d); if(el)el.scrollIntoView({behavior:'smooth',block:'start'})});
 document.getElementById('tabs').addEventListener('click',function(e){var b=e.target.closest('button'); if(b)showTab(b.dataset.go)});
 document.getElementById('dayF').addEventListener('click',function(e){var b=e.target.closest('button'); if(b){dayF=b.dataset.v;renderDays();window.scrollTo(0,document.getElementById('dayF').offsetTop-8)}});
 document.getElementById('foodS').addEventListener('click',function(e){var b=e.target.closest('button'); if(b){foodS=+b.dataset.v;renderFood()}});
@@ -1039,8 +1152,11 @@ document.getElementById('cityF').addEventListener('click',function(e){var b=e.ta
 /* during the trip the guide opens on today's city */
 (function(){var d=DAYS.filter(function(x){return x.d===todayIso()})[0]; if(d){cityF=d.city;dayF=d.d;}})();
 renderCount();renderDays();renderSched();renderGuide();renderOpts();renderHotels();renderTasks();renderBooks();renderSights();renderFood();
-var lastTab=null; try{lastTab=sessionStorage.getItem('lisbon2027:tab'); if(lastTab)showTab(lastTab)}catch(e){}
-loadWeather();
+renderTrip();
+var lastTab=null; try{lastTab=sessionStorage.getItem('lisbon2027:tab6')}catch(e){}
+showTab(lastTab||'trip');
+if(!lastTab||lastTab==='trip'){var tEl=document.getElementById('d-'+todayIso()); if(tEl)setTimeout(function(){tEl.scrollIntoView({block:'start'})},50)}
+loadWeather();loadWx2();
 })();
 </script>
 </body>
