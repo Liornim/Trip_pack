@@ -200,7 +200,7 @@ dialog::backdrop{background:#0008}
 .sheet textarea{min-height:76px;resize:vertical}
 .sheet .two{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sheet input[dir=ltr]{text-align:left}
-body:not(.t-plan) .board .flights,body:not(.t-plan) .board .legend,body:not(.t-plan) .board .sub{display:none}
+body:not(.t-plan):not(.t-trip) .board .flights,body:not(.t-plan):not(.t-trip) .board .legend,body:not(.t-plan):not(.t-trip) .board .sub{display:none}
 body:not(.t-plan) .route{font-size:32px}
 .sheet .acts{display:flex;gap:8px;margin-top:16px}
 .btn{border:0;border-radius:10px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--soft)}
@@ -582,7 +582,7 @@ body:not(.t-plan) .route{font-size:32px}
   <button type="button" data-go="bk"><b>🎫</b>הזמנות</button>
   <button type="button" data-go="know"><b>💡</b>לדעת</button>
   <button type="button" data-go="more"><b>☰</b>עוד</button>
-  <span id="nTask" hidden></span>
+  <span id="nTask" hidden style="display:none"></span>
 </nav>
 
 <script>
@@ -1021,7 +1021,7 @@ function renderHotels(){
 function renderTasks(){
   var open=TASKS.filter(function(x){return !x.done});
   document.getElementById('taskSum').textContent=open.length+' פתוחות מתוך '+TASKS.length;
-  var n=document.getElementById('nTask'); n.hidden=!open.length; n.textContent=open.length;
+  var n=document.getElementById('nTask'); n.hidden=true; n.textContent=open.length;
   document.getElementById('taskList').innerHTML=open.concat(TASKS.filter(function(x){return x.done})).map(function(x){
     return '<div class="item'+(x.done?' done':'')+'" style="--c:'+(CITY[x.city]?CITY[x.city].c:'var(--line)')+'"><span class="mark">'+(x.done?'✓':'○')+'</span>'+
       '<div class="body"><span class="t">'+esc(x.text)+(x.due&&!x.done?'<span class="bk bkA">'+esc(x.due)+'</span>':'')+(x.city?'<span class="pill" style="color:'+CITY[x.city].c+'">'+CITY[x.city].he+'</span>':'')+'</span>'+
