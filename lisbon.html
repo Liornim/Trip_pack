@@ -1340,7 +1340,8 @@ renderTrip();
               Q2[i].x-=dx*push; Q2[i].y-=dy*push; Q2[j].x+=dx*push; Q2[j].y+=dy*push; moved=true } } 
           H.forEach(function(h){ var dx=Q2[i].x-h.x, dy=Q2[i].y-h.y, dd=Math.hypot(dx,dy); if(dd<HMIN){ if(dd<.01){var an=A[i].k._s.n*2.399;dx=Math.cos(an);dy=Math.sin(an);dd=1} Q2[i].x=h.x+dx/dd*HMIN; Q2[i].y=h.y+dy/dd*HMIN; moved=true } });
           // pull back gently towards the true spot so the spread stays small
-          Q2[i].x+=(A[i].p.x-Q2[i].x)*.02; Q2[i].y+=(A[i].p.y-Q2[i].y)*.02; }
+          Q2[i].x+=(A[i].p.x-Q2[i].x)*.02; Q2[i].y+=(A[i].p.y-Q2[i].y)*.02;
+          Q2[i].x=Math.max(20,Math.min(el.clientWidth-20,Q2[i].x)); Q2[i].y=Math.max(20,Math.min(el.clientHeight-24,Q2[i].y)); }
         if(!moved&&it>5)break; }
       A.forEach(function(a,i){ var dx=Math.round(Q2[i].x-a.p.x), dy=Math.round(Q2[i].y-a.p.y), k=a.k; k._d=[dx,dy];
         var sp=k._icon&&k._icon.firstChild; if(sp)sp.style.transform=(dx||dy)?'translate('+dx+'px,'+dy+'px)':'';
