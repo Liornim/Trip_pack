@@ -1302,7 +1302,7 @@ renderTrip();
       var cls=(s.k==='break'||s.k==='end'||s.k==='hotel')?'kh':s.k==='revisit'?'kr':'';
       var x=s.i>=0?d.p[s.i]:null, tip=s.k==='revisit'?s.nm:(atH?null:(x?x.n:''));
       var mk=L.marker(s.ll,{icon:icon(s.n,cls,ax,ay),zIndexOffset:1000+s.n,title:s.n+' '+sname(d,s)}).addTo(G[s.part||0]).on('click',function(){openCard(d.d,k)});
-      MK.push(mk); if(tip)mk.bindTooltip(esc(tip.length>26?tip.slice(0,25)+'…':tip),{permanent:true,direction:ax<0?'left':'right',offset:[ax<0?ax-16:ax+16,ay],className:'lnm'+(s.k==='revisit'?' lr':'')});
+      mk._k=k; mk._s=s; MK.push(mk); if(tip)mk.bindTooltip(esc(tip.length>26?tip.slice(0,25)+'…':tip),{permanent:true,direction:ax<0?'left':'right',offset:[ax<0?ax-16:ax+16,ay],className:'lnm'+(s.k==='revisit'?' lr':'')});
     });
     m.fitBounds(B,{padding:[30,30]});
     function declutter(){ var P=MK.map(function(k){return m.latLngToContainerPoint(k.getLatLng())});
@@ -1312,13 +1312,20 @@ renderTrip();
     if(hasP){var bar=el.parentNode.querySelector('.lpart'); if(bar)bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return;
       bar.querySelectorAll('button').forEach(function(z){z.classList.toggle('on',z===b)}); var v=b.dataset.p;
       [0,1].forEach(function(i){if(v==='a'||+v===i)G[i].addTo(m);else m.removeLayer(G[i])})})}
-    el.parentNode.classList.add('lok');
+    el._mk=MK; el.parentNode.classList.add('lok');
   }
   var io=('IntersectionObserver' in window)?new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){io.unobserve(e.target);build(e.target)}})},{rootMargin:'300px'}):null;
   window._initMaps=function(){ if(!LOADED)return; document.querySelectorAll('.lmap').forEach(function(el){if(el._m)return; if(io)io.observe(el); else build(el)}) };
   var css=document.createElement('link');css.rel='stylesheet';css.href='https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';document.head.appendChild(css);
   var js=document.createElement('script');js.src='https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
-  js.onload=function(){LOADED=true;document.body.classList.add('lmapok');window._initMaps()};
+  js.onload=function(){LOADED=true;document.body.classList.add('lmapok');window._initMaps(); if(/selftest/.test(location.search))setTimeout(selftest,1500)};
+  function selftest(){var out=[],ok=0,bad=0; document.querySelectorAll('.lmap').forEach(function(el){ if(!el._m)build(el); var d=byD(el.dataset.d), Q=cyc(d);
+      (el._mk||[]).forEach(function(mk){ mk.fire('click'); var t=document.getElementById('pct').textContent, s=mk._s, x=s.i>=0?d.p[s.i]:null, want=s.n+' · '+(s.nm||(x?x.n:''));
+        var body=document.getElementById('pcc').textContent, good=t===want&&(!x||body.indexOf(x.n)>=0)&&(!s.c.length||body.indexOf(s.c[0])>=0); good?ok++:(bad++,out.push(d.lab+' #'+s.n+' got "'+t+'" want "'+want+'"'));
+        document.querySelector('#pcard [data-nv="1"]').click(); var nx=Q[(mk._k+1)%Q.length], t2=document.getElementById('pct').textContent; if(t2.indexOf(nx.n?nx.n+' · ':'▶')!==0){bad++;out.push(d.lab+' next after #'+s.n+' got "'+t2+'"')}
+        document.querySelector('#pcard [data-x]').click(); });
+      out.push(d.lab+': '+(el._mk||[]).length+' points'); });
+    var b=document.createElement('pre'); b.id='selftest'; b.textContent='SELFTEST ok='+ok+' bad='+bad+'\n'+out.join('\n'); b.style.cssText='direction:ltr;white-space:pre-wrap;font-size:11px;background:#fff;border:2px solid red;margin:8px'; document.body.prepend(b); }
   document.head.appendChild(js);
 })();
 var lastTab=null; try{lastTab=sessionStorage.getItem('lisbon2027:tab6')}catch(e){}
