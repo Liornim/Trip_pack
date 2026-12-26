@@ -1295,16 +1295,20 @@ renderTrip();
       L.marker(h,{icon:hicon(),zIndexOffset:-100}).addTo(m).bindTooltip(esc('המלון'+(lab?' · '+lab:'')),{direction:'top',offset:[0,-14],className:'lnm lh'})
        .on('click',function(){var k=Q.findIndex(function(s){return same(s.ll,h)}); if(k>=0)openCard(d.d,k)});
     });
-    var slots={}, OFF=[[-22,24],[22,24],[-26,-2],[26,-2]];
+    var MK=[]; var slots={}, OFF=[[-22,24],[22,24],[-26,-2],[26,-2]];
     Q.forEach(function(s,k){ if(s.n===0)return; B.push(s.ll);
       var key=s.ll.join(','), atH=HH.some(function(h){return same(h,s.ll)}), first=SQ.findIndex(function(z){return same(z.ll,s.ll)&&z.n>0})===SQ.indexOf(s);
       var ax=0,ay=0; if(atH||!first){var n=slots[key]=(slots[key]||0); var o=OFF[n%4]; ax=o[0]; ay=o[1]; slots[key]=n+1}
       var cls=(s.k==='break'||s.k==='end'||s.k==='hotel')?'kh':s.k==='revisit'?'kr':'';
       var x=s.i>=0?d.p[s.i]:null, tip=s.k==='revisit'?s.nm:(atH?null:(x?x.n:''));
       var mk=L.marker(s.ll,{icon:icon(s.n,cls,ax,ay),zIndexOffset:1000+s.n,title:s.n+' '+sname(d,s)}).addTo(G[s.part||0]).on('click',function(){openCard(d.d,k)});
-      if(tip)mk.bindTooltip(esc(tip.length>26?tip.slice(0,25)+'…':tip),{permanent:true,direction:ax<0?'left':'right',offset:[ax<0?ax-16:ax+16,ay],className:'lnm'+(s.k==='revisit'?' lr':'')});
+      MK.push(mk); if(tip)mk.bindTooltip(esc(tip.length>26?tip.slice(0,25)+'…':tip),{permanent:true,direction:ax<0?'left':'right',offset:[ax<0?ax-16:ax+16,ay],className:'lnm'+(s.k==='revisit'?' lr':'')});
     });
     m.fitBounds(B,{padding:[30,30]});
+    function declutter(){ var P=MK.map(function(k){return m.latLngToContainerPoint(k.getLatLng())});
+      MK.forEach(function(k,i){var t=k.getTooltip(); if(!t)return; var near=P.some(function(q,j){return j!==i&&Math.abs(q.x-P[i].x)<110&&Math.abs(q.y-P[i].y)<30});
+        t.setOpacity(near?0:1)}) }
+    m.on('zoomend moveend',declutter); declutter();
     if(hasP){var bar=el.parentNode.querySelector('.lpart'); if(bar)bar.addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return;
       bar.querySelectorAll('button').forEach(function(z){z.classList.toggle('on',z===b)}); var v=b.dataset.p;
       [0,1].forEach(function(i){if(v==='a'||+v===i)G[i].addTo(m);else m.removeLayer(G[i])})})}
