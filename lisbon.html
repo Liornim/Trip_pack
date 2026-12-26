@@ -366,12 +366,12 @@ body.mapsonly .tday .card,body.mapsonly .tday .tn,body.mapsonly .tday .twx,body.
 .grw{display:block;margin:2px 0}.grt{display:inline-block;font-size:.82em;font-weight:700;color:#6b4e00;background:#fff3c4;border-radius:8px;padding:1px 7px}.grt.grn{font-weight:400;color:#555;background:#eee}.gtc{display:inline-block;font-size:.82em;font-weight:700;color:#b00020;margin-inline-start:6px}.grnote{display:block;font-size:.78em;color:#6b6b6b}.grsrc{font-size:.8em;color:#6b4e00}
 .mnl{display:inline-block;margin:4px 0 2px;margin-inline-end:6px;padding:2px 10px;border-radius:999px;background:#fff4e6;border:1px solid #f0c987;color:#8a4b00;font-size:13px;font-weight:700;text-decoration:none}
 .mnls{display:block}
-#mnback{position:sticky;top:0;z-index:4;padding:6px 0;background:var(--bg,#f3f5f8)}#mnback button{border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer}
+#mnback{position:fixed;bottom:calc(74px + env(safe-area-inset-bottom,0px));inset-inline-start:12px;z-index:6}#mnback button{box-shadow:0 2px 8px rgba(0,0,0,.25);border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:7px 14px;font-size:14px;font-weight:700;cursor:pointer}
 .mnq{width:100%;box-sizing:border-box;padding:10px 12px;font-size:16px;border:1px solid var(--line);border-radius:10px;margin:4px 0 8px}
 details.mnp{background:var(--paper);border:1px solid var(--line);border-radius:12px;margin:0 0 8px;overflow:hidden}
 details.mnp>summary{padding:10px 12px;cursor:pointer;list-style-position:inside}
 .mnn{font-weight:800;font-size:16px}.mnw{font-size:12px;color:#2f5d23}.mnc{display:block;font-size:12px;color:var(--muted)}
-.mnb{padding:0 12px 10px}.mmeta{font-size:12.5px;color:#444;margin:2px 0 4px}.mnote{font-size:13px;background:#f6f7f9;border-radius:8px;padding:6px 8px;margin:4px 0}
+.mnbd{padding:0 12px 10px}.mmeta{font-size:12.5px;color:#444;margin:2px 0 4px}.mnote{font-size:13px;background:#f6f7f9;border-radius:8px;padding:6px 8px;margin:4px 0}
 .mwarn{font-size:13px;color:#8a4b00;font-weight:700;margin:4px 0}
 .mpick{font-size:13.5px;background:#eef7ea;border-radius:8px;padding:6px 8px;margin:4px 0}.mpick.mpd{background:#fff8e6}
 h4.msec{margin:12px 0 4px;font-size:15px;border-bottom:1px solid var(--line);padding-bottom:2px}h4.msec small{font-weight:400;color:var(--muted);font-size:12px}
@@ -1322,7 +1322,7 @@ function loadWx2(){
 /* v6.24 menus tab */
 var MN=null, MNF={q:'',c:'all',d:'all'}, MNBACK=null, MNOPEN={};
 var MNCITY=['ליסבון','אלגרבה','סביליה','אלנטז׳ו'], MNW={plan:'✅ בתוכנית',alternative:'🥗 חלופה צמחונית',nye_option:'🎆 סילבסטר'}, MNWO={plan:0,nye_option:1,alternative:2};
-var TABN={trip:'התוכנית',bk:'הזמנות',guide:'המדריך',know:'לדעת',more:'עוד'};
+var TABN={trip:'לתוכנית',bk:'להזמנות',guide:'למדריך',know:'לדף "לדעת"'};
 function mnLoad(cb){if(MN)return cb();document.getElementById('mnList').innerHTML='<p class="note">טוען את התפריטים…</p>';
   fetch('menus.json?v=1').then(function(r){return r.json()}).then(function(j){MN=j;cb()}).catch(function(){document.getElementById('mnList').innerHTML='<p class="note">לא הצלחתי לטעון את התפריטים. נסו לרענן את הדף.</p>'})}
 function mnMatch(i){if(MNF.d==='veg'&&!(i.v==='v'||i.v==='vg'))return false; if(MNF.d==='ds'&&!(i.d||i.s))return false;
@@ -1354,12 +1354,12 @@ function renderMenus(){if(!MN)return; var filt=MNF.q||MNF.d!=='all', h=[];
     if(!ks.length)return;
     h.push('<h3>'+esc(c)+' <small>('+ks.length+')</small></h3>');
     ks.forEach(function(k){var p=MN.pl[k], cnt=mnCount(k), op=MNOPEN[k]||(filt&&MNF.q&&cnt>0);
-      h.push('<details class="mnp" id="m-'+k+'" data-k="'+k+'"'+(op?' open':'')+'><summary><span class="mnn">'+esc(p.n)+'</span> <span class="mnw">'+(MNW[p.w]||'')+'</span>'+rtB(k)+'<span class="mnc">'+cnt+(filt?' מנות מתאימות':' מנות')+(p.st==='full'?'':' · תפריט חלקי')+(p.old?' · מחירים ישנים':'')+'</span></summary><div class="mnb">'+(op?mnBody(k):'')+'</div></details>')})});
+      h.push('<details class="mnp" id="m-'+k+'" data-k="'+k+'"'+(op?' open':'')+'><summary><span class="mnn">'+esc(p.n)+'</span> <span class="mnw">'+(MNW[p.w]||'')+'</span>'+rtB(k)+'<span class="mnc">'+cnt+(filt?' מנות מתאימות':' מנות')+(p.st==='full'?'':' · תפריט חלקי')+(p.old?' · מחירים ישנים':'')+'</span></summary><div class="mnbd">'+(op?mnBody(k):'')+'</div></details>')})});
   if(!h.length)h.push('<p class="note">לא נמצא כלום. נסו מילה אחרת.</p>');
   document.getElementById('mnList').innerHTML=h.join('')}
 function mnCtl(){var rows=[['c',[['all','הכל']].concat(MNCITY.map(function(c){return [c,c]}))],['d',[['all','כל המנות'],['veg','🥗 צמחוני'],['ds','🧀 חלבי או סלט']]]];
   document.getElementById('mnF').innerHTML=rows.map(function(r){return '<div class="gfr" data-f="'+r[0]+'">'+r[1].map(function(o){return '<button type="button" data-v="'+esc(o[0])+'"'+(MNF[r[0]]===o[0]?' class="on"':'')+'>'+esc(o[1])+'</button>'}).join('')+'</div>'}).join('')}
-function mnBackBar(){var b=document.getElementById('mnback'); if(MNBACK){b.hidden=false;b.innerHTML='<button type="button">→ חזרה '+(MNBACK.card?'לכרטיס במפה':'ל'+(TABN[MNBACK.tab]||'מקום הקודם'))+'</button>'}else{b.hidden=true;b.innerHTML=''}}
+function mnBackBar(){var b=document.getElementById('mnback'); if(MNBACK){b.hidden=false;b.innerHTML='<button type="button">→ חזרה '+(MNBACK.card?'לכרטיס במפה':(TABN[MNBACK.tab]||'למקום הקודם'))+'</button>'}else{b.hidden=true;b.innerHTML=''}}
 function mnGo(k){MNF.q='';MNF.d='all';MNF.c='all';document.getElementById('mnq').value='';MNOPEN={};MNOPEN[k]=1;mnCtl();renderMenus();
   var el=document.getElementById('m-'+k); if(el)setTimeout(function(){el.scrollIntoView({block:'start'});window.scrollBy(0,-56)},30)}
 document.addEventListener('click',function(e){var a=e.target.closest('a.mnl'); if(!a)return; e.preventDefault(); var k=a.dataset.mk;
@@ -1370,7 +1370,7 @@ document.addEventListener('click',function(e){var a=e.target.closest('a.mnl'); i
 document.getElementById('mnback').addEventListener('click',function(e){if(!e.target.closest('button')||!MNBACK)return; var B=MNBACK; MNBACK=null; mnBackBar(); showTab(B.tab); window.scrollTo(0,B.y); setTimeout(function(){window.scrollTo(0,B.y)},60); if(B.card&&window._openCard)window._openCard(B.card.d,B.card.k)});
 document.getElementById('mnF').addEventListener('click',function(e){var b=e.target.closest('button'); if(!b)return; MNF[b.closest('.gfr').dataset.f]=b.dataset.v; mnCtl(); renderMenus()});
 var mnT; document.getElementById('mnq').addEventListener('input',function(e){clearTimeout(mnT); var v=e.target.value.trim(); mnT=setTimeout(function(){MNF.q=v.length>=2?v:''; renderMenus()},250)});
-document.getElementById('mnList').addEventListener('toggle',function(e){var d=e.target; if(!d.classList||!d.classList.contains('mnp'))return; var k=d.dataset.k; MNOPEN[k]=d.open?1:0; if(d.open){var b=d.querySelector('.mnb'); if(!b.innerHTML)b.innerHTML=mnBody(k)}},true);
+document.getElementById('mnList').addEventListener('toggle',function(e){var d=e.target; if(!d.classList||!d.classList.contains('mnp'))return; var k=d.dataset.k; MNOPEN[k]=d.open?1:0; if(d.open){var b=d.querySelector('.mnbd'); if(!b.innerHTML)b.innerHTML=mnBody(k)}},true);
 function showTab(t){
   if(!document.querySelector('section[data-tab="'+t+'"]'))t='trip';
   var main=['trip','bk','guide','menus','know','more'], isOld=main.indexOf(t)<0;
