@@ -1375,14 +1375,14 @@ function mnLoad(cb){if(MN)return cb();document.getElementById('mnList').innerHTM
   fetch('menus.json?v=2').then(function(r){return r.json()}).then(function(j){MN=j;cb()}).catch(function(){document.getElementById('mnList').innerHTML='<p class="note">לא הצלחתי לטעון את התפריטים. נסו לרענן את הדף.</p>'})}
 function mnMatch(i){if(MNF.d==='veg'&&!(i.v==='v'||i.v==='vg'))return false; if(MNF.d==='ds'&&!(i.d||i.s))return false;
   if(MNF.q){var q=MNF.q.toLowerCase(); if((i.n+' '+i.he).toLowerCase().indexOf(q)<0)return false} return true}
-function mnPrice(i,old){var p=i.z&&i.z.length?i.z.map(function(z){return esc(z[0])+' '+esc(z[1]||'')}).join(' · '):(i.p?esc(i.p):(i.set?'בתוך התפריט הקבוע':'אין מחיר בתפריט'));
+function mnPrice(i,old){var p=i.z&&i.z.length?i.z.map(function(z){var s=Array.isArray(z)?z[0]:z.s, q=Array.isArray(z)?z[1]:z.p; return esc(s||'')+' '+esc(q||'')}).join(' · '):(i.p?esc(i.p):(i.set?'בתוך התפריט הקבוע':'אין מחיר בתפריט'));
   return '<span class="mip'+(i.p||i.z?'':' mnp0')+'">'+p+(old&&(i.p||i.z)?' <em class="mold">מחיר ישן</em>':'')+'</span>'}
 function mnItem(i,old){var t=[];if(i.v==='vg')t.push('<span class="mtg mtv">🌱 טבעוני</span>');else if(i.v==='v')t.push('<span class="mtg mtv">🥗 צמחוני</span>');
   if(i.d)t.push('<span class="mtg mtd">🧀 חלבי</span>');if(i.s)t.push('<span class="mtg mts">🥬 סלט</span>');
   return '<div class="mi"><div class="mih"><b>'+esc(i.n)+'</b>'+mnPrice(i,old)+'</div><div class="mhe">'+esc(i.he)+'</div>'+
     '<div class="mie">'+(i.po?esc(i.po)+' · ':'')+'🔥 '+i.k[0]+'–'+i.k[1]+' קל׳ · 💪 '+i.pr[0]+'–'+i.pr[1]+' ג׳ חלבון'+t.join('')+'</div>'+(i.src?'<div class="msrc">מקור למנה הזו: '+esc(i.src)+'</div>':'')+'</div>'}
 function mnBody(k){var p=MN.pl[k], filt=MNF.q||MNF.d!=='all', h=[];
-  h.push(hrLine(k)); h.push('<div class="mmeta">מקור: '+(/^https:\/\//.test(p.u)?'<a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+esc(p.src)+'</a>':esc(p.src))+' · תאריך התפריט: '+esc(p.md)+' · '+(p.st==='full'?'תפריט מלא':'תפריט חלקי')+'</div>');
+  h.push(hrLine(k)); h.push('<div class="mmeta">מקור: '+(/google\.com\/maps/.test(p.u)?esc(p.src)+' · <a href="'+esc(p.u)+'" target="_blank" rel="noopener">המקום בגוגל מפות</a>':/^https:\/\//.test(p.u)?'<a href="'+esc(p.u)+'" target="_blank" rel="noopener">'+esc(p.src)+'</a>':esc(p.src))+' · תאריך התפריט: '+esc(p.md)+' · '+(p.st==='full'?'תפריט מלא':'תפריט חלקי')+'</div>');
   if(p.old)h.push('<div class="mwarn">⚠️ המחירים כאן ממקור ישן, כנראה עלו מאז</div>');
   if(p.note)h.push('<div class="mnote">'+esc(p.note)+'</div>');
   if(!filt){if(p.pv&&p.pv.length)h.push('<div class="mpick"><b>🥗 הכי מתאים לצמחוני:</b> '+p.pv.map(esc).join(' · ')+'</div>');
