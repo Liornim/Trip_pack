@@ -645,7 +645,7 @@ body.mapsonly .tday .card,body.mapsonly .tday .tn,body.mapsonly .tday .twx,body.
 <h3 class="sh">מה Muse שלח למקומות והזמין</h3><div class="card"><div class="row" style="--c:var(--muted)"><i class="dot"></i><div>עדיין כלום (22.12, 19:00). Muse רק חקר. כל הודעה או הזמנה שלו תירשם כאן עם תאריך, שעה ואיך אושרה.</div></div></div>
 </section>
 
-<div class="foot">גרסה 6.13 · עודכן 25.12.2026</div>
+<div class="foot">גרסה 6.17 · עודכן 26.12.2026</div>
 </div>
 
 <nav class="tabs" id="tabs">
@@ -1332,19 +1332,19 @@ renderTrip();
     function vis(k){return m.hasLayer(k)}
     function layout(){
       // 1) spread number circles that would overlap (34px) around their common centre, hotel pin stays put
-      var A=MK.filter(vis).map(function(k){return {k:k,p:m.latLngToContainerPoint(k.getLatLng())}}), H=HM.map(function(h){return m.latLngToContainerPoint(h.getLatLng())}), used=[];
-      A.forEach(function(a,i){ if(used[i])return; var grp=[i]; used[i]=1; var changed=true;
-        while(changed){changed=false; A.forEach(function(b,j){ if(used[j])return; if(grp.some(function(g){return A[g].p.distanceTo(b.p)<36})){grp.push(j);used[j]=1;changed=true} })}
-        var hp=null; H.forEach(function(h){ if(!hp&&grp.some(function(g){return A[g].p.distanceTo(h)<34}))hp=h });
-        var cx=0,cy=0; grp.forEach(function(g){cx+=A[g].p.x;cy+=A[g].p.y}); cx/=grp.length; cy/=grp.length; if(hp){cx=hp.x;cy=hp.y}
-        var n=grp.length, r=hp?Math.max(34,19/Math.sin(Math.PI/Math.max(n,2))):(n<2?0:Math.max(21,19/Math.sin(Math.PI/n)));
-        grp.sort(function(x,y){return A[x].k._s.n-A[y].k._s.n});
-        grp.forEach(function(g,q){ var ang=-Math.PI/2+2*Math.PI*q/Math.max(n,1); if(n===2)ang=q?0:Math.PI;
-          var tx=cx+r*Math.cos(ang), ty=cy+r*Math.sin(ang); if(!r){tx=A[g].p.x;ty=A[g].p.y}
-          var dx=Math.round(tx-A[g].p.x), dy=Math.round(ty-A[g].p.y), k=A[g].k; k._d=[dx,dy];
-          var sp=k._icon&&k._icon.firstChild; if(sp)sp.style.transform=(dx||dy)?'translate('+dx+'px,'+dy+'px)':'';
-          var t=k.getTooltip(); if(t){t.options.offset=L.point(dx+16,dy); if(t._map)t.update()} });
-      });
+      var A=MK.filter(vis).map(function(k){return {k:k,p:m.latLngToContainerPoint(k.getLatLng())}}), H=HM.map(function(h){return m.latLngToContainerPoint(h.getLatLng())});
+      var Q2=A.map(function(a,i){return {x:a.p.x,y:a.p.y}}), MIN=37, HMIN=35;
+      for(var it=0;it<80;it++){ var moved=false;
+        for(var i=0;i<Q2.length;i++){ for(var j=i+1;j<Q2.length;j++){ var dx=Q2[j].x-Q2[i].x, dy=Q2[j].y-Q2[i].y, dd=Math.hypot(dx,dy);
+            if(dd<MIN){ if(dd<.01){var an=(A[j].k._s.n*2.399);dx=Math.cos(an);dy=Math.sin(an);dd=1} var push=(MIN-dd)/2+.5; dx/=dd; dy/=dd;
+              Q2[i].x-=dx*push; Q2[i].y-=dy*push; Q2[j].x+=dx*push; Q2[j].y+=dy*push; moved=true } } 
+          H.forEach(function(h){ var dx=Q2[i].x-h.x, dy=Q2[i].y-h.y, dd=Math.hypot(dx,dy); if(dd<HMIN){ if(dd<.01){var an=A[i].k._s.n*2.399;dx=Math.cos(an);dy=Math.sin(an);dd=1} Q2[i].x=h.x+dx/dd*HMIN; Q2[i].y=h.y+dy/dd*HMIN; moved=true } });
+          // pull back gently towards the true spot so the spread stays small
+          Q2[i].x+=(A[i].p.x-Q2[i].x)*.02; Q2[i].y+=(A[i].p.y-Q2[i].y)*.02; }
+        if(!moved&&it>5)break; }
+      A.forEach(function(a,i){ var dx=Math.round(Q2[i].x-a.p.x), dy=Math.round(Q2[i].y-a.p.y), k=a.k; k._d=[dx,dy];
+        var sp=k._icon&&k._icon.firstChild; if(sp)sp.style.transform=(dx||dy)?'translate('+dx+'px,'+dy+'px)':'';
+        var t=k.getTooltip(); if(t){t.options.offset=L.point(dx+16,dy); if(t._map)t.update()} });
       // 2) names, then km labels: hide any that would cover a number or an earlier label
       var R=el.getBoundingClientRect(), circles=A.map(function(a){var d=a.k._d||[0,0];return {x:a.p.x+d[0],y:a.p.y+d[1]}}).concat(H);
       function hitC(b){return circles.some(function(c){var x=Math.max(b.left,Math.min(c.x,b.right)),y=Math.max(b.top,Math.min(c.y,b.bottom));return Math.hypot(c.x-x,c.y-y)<16})}
