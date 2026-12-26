@@ -1292,7 +1292,7 @@ renderTrip();
       var km=(s.pv||'').replace(/^כ־/,'כ־'); if(km&&/\d/.test(km))L.tooltip({permanent:true,direction:'center',className:'lkm'+(car?' car':s.part?' p2':''),interactive:false}).setLatLng(lp.mid).setContent(esc(km)).addTo(g);
     }
     HH.forEach(function(h){B.push(h); var lab=SQ.filter(function(s){return same(s.ll,h)}).map(function(s){return s.k==='start'?'▶ יציאה':s.n+' '+(s.k==='break'?'הפסקה':s.k==='end'?'חזרה':'צ׳ק־אין')}).join(' · ');
-      L.marker(h,{icon:hicon(),zIndexOffset:-100}).addTo(m).bindTooltip(esc('המלון'+(lab?' · '+lab:'')),{permanent:true,direction:'top',offset:[0,-14],className:'lnm lh'})
+      L.marker(h,{icon:hicon(),zIndexOffset:-100}).addTo(m).bindTooltip(esc('המלון'+(lab?' · '+lab:'')),{direction:'top',offset:[0,-14],className:'lnm lh'})
        .on('click',function(){var k=Q.findIndex(function(s){return same(s.ll,h)}); if(k>=0)openCard(d.d,k)});
     });
     var slots={}, OFF=[[-22,24],[22,24],[-26,-2],[26,-2]];
