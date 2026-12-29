@@ -394,12 +394,20 @@ const BASE = [
  /* ===== תרופות ===== */
  I("pm_bp","תרופה ללחץ דם","b","now","תרופות","door","בתיק הגב, באריזה המקורית. מספיק ל־8 ימים ועוד רזרבה",1),
  I("pm_fin","פרופסיה","b","now","תרופות","","",1),
- I("pm_pain","אקמול / אדוויל","r","now","תרופות","","",1),
+ I("pm_acam","אקמול","r","now","תרופות","","",1),
+ I("pm_opt","אופטלגין","r","now","תרופות","","",1),
+ I("pm_adv","אדוויל","r","now","תרופות","","",1),
  I("pm_cold","כדורים נגד צינון","r","now","תרופות","","",1),
- I("pm_stom","כדורי בטן","r","now","תרופות","","אוכל אחר, שמן זית וטפאס",1),
+ I("pm_sano","סנו די","r","now","תרופות","","אוכל אחר, שמן זית וטפאס",1),
  I("pm_heart","נוגד צרבת","r","now","תרופות","","שבוע של אוכל כבד ויין",1),
  I("pm_plast","פלסטרים","r","now","תרופות","","הליכה ארוכה על אבן",1),
+ I("pm_band","תחבושות","r","now","תרופות","","",1),
+ I("pm_elast","תחבושת אלסטית","r","now","תרופות","","",1),
+ I("pm_iod","יוד","r","now","תרופות","","",1),
  I("pm_disin","חומר חיטוי","r","now","תרופות","","",1),
+ I("pm_chafe","משחה לשפשפות","r","now","תרופות","","",1),
+ I("pm_muscle","משחת שרירים","r","now","תרופות","","",1),
+ I("pm_burn","משחה נגד כוויות","r","now","תרופות","","",1),
  /* ===== מסמכים ===== */
  I("pd_pass","דרכון","d","later","זהות ונהיגה","door","בתוקף לפחות 3 חודשים אחרי החזרה"),
  I("pd_id","רישיון נהיגה ישראלי","d","later","זהות ונהיגה","door","חובה להציג בהשכרה, גם אם יש בינלאומי"),
@@ -890,7 +898,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "P1.1";
+const VERSION = "P1.2";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 (function(){const c={};BASE.forEach(x=>c[x.id]=(c[x.id]||0)+1);const d=Object.keys(c).filter(k=>c[k]>1);if(d.length)console.warn("duplicate item ids:",d);})();
