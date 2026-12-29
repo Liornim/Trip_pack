@@ -359,6 +359,7 @@ const BASE = [
  I("pc_bags","שקיות ריקות","s","now","ציוד כללי","","לכביסה מלוכלכת ולבקבוקי יין בדרך חזרה",3),
  I("pc_daybag","תיק יום קטן עם רוכסן","s","now","ציוד כללי","","בחשמלית 28 ובאלפמה יש כייסים",1),
  I("pc_bottle","בקבוק מים","s","now","ציוד כללי","","",1),
+ I("pc_scale","משקל","s","now","ציוד כללי","","",1),
  I("pc_wine","הגנה לבקבוקי יין","s","now","ציוד כללי","","שרוול או בגד עבה. פורטו ויין מהאלנטז׳ו",2),
  /* ===== אלקטרוניקה — במזוודה ===== */
  I("pe_big","מטען גדול, 8 יציאות","s","now","אלקטרוניקה","","הבסיס בחדר — מטעין את הכול בבת אחת",1),
@@ -898,7 +899,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "P1.3";
+const VERSION = "P1.4";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 (function(){const c={};BASE.forEach(x=>c[x.id]=(c[x.id]||0)+1);const d=Object.keys(c).filter(k=>c[k]>1);if(d.length)console.warn("duplicate item ids:",d);})();
