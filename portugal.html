@@ -124,6 +124,9 @@ details.alerts[open] summary::after{content:"－"}
 .badge.wear{color:var(--c-t)}
 .badge.ph{color:var(--muted);border-color:var(--line);background:var(--paper);cursor:pointer;font:inherit;font-size:12.5px;line-height:1.5}
 .phasepick{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.grouppick{display:flex;gap:6px;margin-top:4px;flex-wrap:wrap}
+.grouppick button{border:1.5px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px;font-size:13.5px;font-weight:600}
+.grouppick button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
 .badge.warnb{color:#fff;background:#E4572E;border-color:#E4572E;font-weight:700}
 .phasepick button{flex:1;border:1.5px solid var(--line);background:var(--paper);border-radius:8px;padding:4px 6px;font-size:14px;font-weight:600}
 .phasepick button[aria-pressed="true"]{background:var(--c);border-color:var(--c);color:#fff}
@@ -349,7 +352,7 @@ const BASE = [
  I("pc_shoe1","נעלי הליכה נוחות","s","now","מעילים ונעליים","wear","ליסבון כולה עליות ומדרכות אבן חלקות",1,"זוג"),
  I("pc_shoe2","נעליים לערב","s","now","מעילים ונעליים","","",1,"זוג"),
  I("pc_flip","כפכפים","s","now","מעילים ונעליים","","לחדר ולספא",1),
- I("pc_sung","משקפי שמש","s","now","מעילים ונעליים","","בסביליה 16–18 מעלות ושמש נמוכה",1),
+ I("pc_sung","משקפי שמש","b","last","ציוד כללי","","בסביליה 16–18 מעלות ושמש נמוכה. בתיק הגב, לא במזוודה",1),
  /* ===== מזוודה — ספא ===== */
  I("pc_swim","בגד ים","s","now","ספא ובריכה","","אם במלון יש ספא או בריכה מחוממת",1),
  /* ===== מזוודה — ציוד כללי ===== */
@@ -496,7 +499,7 @@ function view(x, c){
   const skip = !!state.skip[x.id];
   const done = !skip && (hasQty ? (plan === 0 || packed >= plan) : !!state.checked[x.id]);
   const closed = done || skip;
-  return {...x, t: e.t || x.t, p: e.p || x.p, b: e.b || x.b, hasQty, plan, auto, why, manual, packed, done, skip, closed, rule: typeof x.q === "string"};
+  return {...x, t: e.t || x.t, p: e.p || x.p, b: e.b || x.b, g: e.g || x.g, hasQty, plan, auto, why, manual, packed, done, skip, closed, rule: typeof x.q === "string"};
 }
 function allItems(){
   const c = trip();
@@ -578,7 +581,7 @@ function itemHTML(x){
   if(QTY_BAGS.includes(x.b)) badges.push(`<button class="badge ph" data-flipbag="${x.id}" aria-label="להעביר ל${BAGS[nextBag(x.b)].name}">⇄ ${BAGS[x.b].name}</button>`);
   badges.push(`<button class="badge ph" data-cycle="${x.id}" aria-label="להעביר שלב, עכשיו: ${PHASES[x.p]}">⇄ ${PHASES[x.p]}</button>`);
   const name = editing === x.id
-    ? `<div class="edit-row"><input id="editbox" data-editbox="${x.id}" value="${esc(x.t)}" aria-label="שם הפריט"><button type="button" data-skip="${x.id}">${x.skip?"צריך בכל זאת":"אין צורך"}</button><button type="button" data-remove="${x.id}">מחיקה</button></div><div class="phasepick">${Object.entries(BAGS).map(([k,v])=>`<button type="button" style="--c:${v.c}" data-setbag="${x.id}:${k}" aria-pressed="${x.b===k}">${v.name}</button>`).join("")}</div><div class="phasepick">${Object.entries(PHASES).map(([k,v])=>`<button type="button" data-setphase="${x.id}:${k}" aria-pressed="${x.p===k}">${v}</button>`).join("")}</div>${x.hasQty?`<div class="qline" style="margin-top:6px"><span class="qlbl">כמה צריך</span><div class="step sm"><button type="button" data-plandec="${x.id}">−</button><input class="plan" type="number" inputmode="numeric" min="0" max="99" data-plan="${x.id}" value="${x.plan}"><button type="button" data-planinc="${x.id}">+</button></div></div>`:""}`
+    ? `<div class="edit-row"><input id="editbox" data-editbox="${x.id}" value="${esc(x.t)}" aria-label="שם הפריט"><button type="button" data-skip="${x.id}">${x.skip?"צריך בכל זאת":"אין צורך"}</button><button type="button" data-remove="${x.id}">מחיקה</button></div><div class="phasepick">${Object.entries(BAGS).map(([k,v])=>`<button type="button" style="--c:${v.c}" data-setbag="${x.id}:${k}" aria-pressed="${x.b===k}">${v.name}</button>`).join("")}</div><div class="phasepick">${Object.entries(PHASES).map(([k,v])=>`<button type="button" data-setphase="${x.id}:${k}" aria-pressed="${x.p===k}">${v}</button>`).join("")}</div><div class="qlbl" style="margin-top:8px">קטגוריה</div><div class="grouppick">${allGroups().map(g=>`<button type="button" data-setgroup="${x.id}|${esc(g)}" aria-pressed="${x.g===g}">${esc(g)}</button>`).join("")}<button type="button" data-newgroup="${x.id}">+ חדשה</button></div>${x.hasQty?`<div class="qline" style="margin-top:6px"><span class="qlbl">כמה צריך</span><div class="step sm"><button type="button" data-plandec="${x.id}">−</button><input class="plan" type="number" inputmode="numeric" min="0" max="99" data-plan="${x.id}" value="${x.plan}"><button type="button" data-planinc="${x.id}">+</button></div></div>`:""}`
     : `<button class="name" data-edit="${x.id}" title="לחיצה לעריכה">${hl(x.t)}</button>`;
   let calc = "";
   if(x.skip) calc = `<div class="calc">אין צורך · <button data-skip="${x.id}">להחזיר לרשימה</button></div>`;
@@ -697,6 +700,7 @@ function setPlan(id, n){
   if(!Object.keys(state.edits[id]).length) delete state.edits[id];
 }
 function nextBag(b){ return QTY_BAGS[(QTY_BAGS.indexOf(b)+1) % QTY_BAGS.length]; }
+function allGroups(){ return [...new Set(allItems().map(x=>x.g))]; }
 function setBag(id, bg){
   keep.add(id);
   const cu = state.custom.find(c=>c.id===id);
@@ -704,6 +708,15 @@ function setBag(id, bg){
   const base = BASE.find(b=>b.id===id);
   state.edits[id] = state.edits[id] || {};
   if(base && base.b === bg) delete state.edits[id].b; else state.edits[id].b = bg;
+  if(!Object.keys(state.edits[id]).length) delete state.edits[id];
+}
+function setGroup(id, g){
+  keep.add(id);
+  const cu = state.custom.find(c=>c.id===id);
+  if(cu){ cu.g = g; return; }
+  const base = BASE.find(b=>b.id===id);
+  state.edits[id] = state.edits[id] || {};
+  if(base && base.g === g) delete state.edits[id].g; else state.edits[id].g = g;
   if(!Object.keys(state.edits[id]).length) delete state.edits[id];
 }
 function setPhase(id, ph){
@@ -764,6 +777,12 @@ document.addEventListener("click", e=>{
   }
   if(el = t.closest("[data-setbag]")){ const [id,bg] = el.dataset.setbag.split(":"); setBag(id, bg); editing = null; persist(); render(); return; }
   if(el = t.closest("[data-flipbag]")){ const x = byId(el.dataset.flipbag); setBag(x.id, nextBag(x.b)); persist(); render(); return; }
+  if(el = t.closest("[data-setgroup]")){ const i = el.dataset.setgroup.indexOf("|"); setGroup(el.dataset.setgroup.slice(0,i), el.dataset.setgroup.slice(i+1)); editing = null; persist(); render(); return; }
+  if(el = t.closest("[data-newgroup]")){
+    const id = el.dataset.newgroup, g = prompt("שם הקטגוריה החדשה:", byId(id).g);
+    if(g && g.trim()){ setGroup(id, g.trim()); editing = null; persist(); render(); }
+    return;
+  }
   if(el = t.closest("[data-setphase]")){ const [id,ph] = el.dataset.setphase.split(":"); setPhase(id, ph); editing = null; persist(); render(); return; }
   if(el = t.closest("[data-cycle]")){ const x = byId(el.dataset.cycle); const order = ["now","later","last"]; setPhase(x.id, order[(order.indexOf(x.p)+1)%3]); persist(); render(); return; }
   if(el = t.closest("[data-skip]")){ const id = el.dataset.skip; editing = null; keep.add(id); if(state.skip[id]) delete state.skip[id]; else state.skip[id] = true; persist(); render(); return; }
@@ -771,7 +790,7 @@ document.addEventListener("click", e=>{
   if(el = t.closest("[data-edit]")){ editing = el.dataset.edit; renderList(); return; }
 });
 // removal button inside edit row must win over blur
-document.addEventListener("pointerdown", e=>{ if(e.target.closest(".edit-row [data-remove], .edit-row [data-skip], .phasepick button")) e.preventDefault(); });
+document.addEventListener("pointerdown", e=>{ if(e.target.closest(".edit-row [data-remove], .edit-row [data-skip], .phasepick button, .grouppick button")) e.preventDefault(); });
 document.addEventListener("focusout", e=>{
   const t = e.target;
   if(t.matches && t.matches("[data-editbox]")){ setText(t.dataset.editbox, t.value); editing = null; persist(); render(); }
@@ -871,7 +890,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "P1.0";
+const VERSION = "P1.1";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 (function(){const c={};BASE.forEach(x=>c[x.id]=(c[x.id]||0)+1);const d=Object.keys(c).filter(k=>c[k]>1);if(d.length)console.warn("duplicate item ids:",d);})();
