@@ -392,8 +392,8 @@ const BASE = [
  I("pr_scis","מספריים / קוצץ","r","now","רחצה וטיפוח","","",1),
  I("pr_sun","קרם הגנה","r","now","רחצה וטיפוח","","שמש נמוכה בסביליה נכנסת ישר לפנים",1),
  /* ===== תרופות ===== */
- I("pm_bp","תרופה ללחץ דם","b","now","תרופות","door","בתיק הגב, באריזה המקורית. מספיק ל־8 ימים ועוד רזרבה",1),
- I("pm_fin","פרופסיה","b","now","תרופות","","",1),
+ I("pm_bp","תרופה ללחץ דם","r","now","תרופות","door","מספיק ל־8 ימים ועוד רזרבה",1),
+ I("pm_fin","פרופסיה","r","now","תרופות","","",1),
  I("pm_acam","אקמול","r","now","תרופות","","",1),
  I("pm_opt","אופטלגין","r","now","תרופות","","",1),
  I("pm_adv","אדוויל","r","now","תרופות","","",1),
@@ -898,7 +898,7 @@ function openDoor(){ door={i:0,res:[]}; setActions(); doorRender(); $("#overlay"
 function closeDoor(){ $("#overlay").classList.remove("on"); render(); }
 $("#doorbtn").onclick = openDoor; $("#ovclose").onclick = closeDoor;
 
-const VERSION = "P1.2";
+const VERSION = "P1.3";
 document.getElementById("ver").textContent = "גרסה " + VERSION;
 document.getElementById("ver2").textContent = VERSION;
 (function(){const c={};BASE.forEach(x=>c[x.id]=(c[x.id]||0)+1);const d=Object.keys(c).filter(k=>c[k]>1);if(d.length)console.warn("duplicate item ids:",d);})();
