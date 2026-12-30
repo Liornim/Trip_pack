@@ -92,6 +92,15 @@ function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v||d}cat
 function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
 var M=load(KEY,{}), PLAN=null, FIL='all', last=null, undoTimer=null;
 var XKEY='lisbonSeen.extra.v1', X=load(XKEY,{}), EDIT=null;
+/* מקומות שהיינו בהם ונוספו מהאתר. כל אחד נוסף פעם אחת בלבד; אם מוחקים אותו הוא לא חוזר. */
+(function(){var SK='lisbonSeen.seed.v1', done=load(SK,{}), ch=0, chX=0;
+  var SEED=[{id:'seed-pomme-3012',d:'2026-12-30',n:'Pomme Eatery',note:'ארוחת ערב · R. Nova de São Mamede 18',re:/pomme|ponne|פום/i},
+            {id:'seed-monkey-3012',d:'2026-12-30',n:'Monkey Mash',note:'בר קוקטיילים, אחרי הארוחה',re:/monkey|מאנקי|מנקי/i}];
+  var pos={};
+  SEED.forEach(function(z){if(done[z.id])return; done[z.id]=1; ch=1;
+    var a=X[z.d]||[]; if(a.some(function(e){return e.id===z.id||z.re.test(e.n||'')}))return;
+    var i=pos[z.d]||0; a.splice(i,0,{id:z.id,n:z.n,t:'',note:z.note,at:''}); pos[z.d]=i+1; X[z.d]=a; chX=1});
+  if(chX)save(XKEY,X); if(ch)save(SK,done)})();
 function clean(n){return n.replace(/\s*\(לא חובה\)\s*/g,' ').replace(/\s+/g,' ').trim()}
 function sid(d,n){return d+'|'+clean(n)}
 function isLog(x){return LOG.test(x.n)}
