@@ -90,7 +90,7 @@ function render(){
   PLAN.forEach(function(d){
     var s=0,x=0,a=0,rows='',vis=0;
     d.p.forEach(function(it){
-      if(isLog(it)){rows+='<div class="row lg" data-lg="1"><div class="t">'+esc(it.t)+'</div><div class="n"><div class="nm">'+esc(it.n)+'</div></div></div>';return}
+      if(isLog(it)){rows+='<div class="row lg'+(FIL==='all'?'':' hide')+'" data-lg="1"><div class="t">'+esc(it.t)+'</div><div class="n"><div class="nm">'+esc(it.n)+'</div></div></div>';return}
       var id=sid(d.d,it.n), m=M[id]&&M[id].v; a++; if(m==='s')s++; else if(m==='x')x++;
       var show=FIL==='all'||(FIL==='left'&&!m)||FIL===m; if(show)vis++;
       var st=m==='s'?'<div class="st s">✓ ראינו'+(M[id].at?' · '+esc(M[id].at):'')+'</div>':m==='x'?'<div class="st x">✕ דילגנו</div>':'';
