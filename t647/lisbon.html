@@ -1473,7 +1473,7 @@ var MN=null, MNF={q:'',r:'',c:'all',d:'all',o:'all',p:'all',y:'all'}, MNBACK=nul
 var MNCITY=['ליסבון','אלגרבה','סביליה','אלנטז׳ו'], MNW={plan:'✅ בתוכנית',alternative:'🥗 חלופה צמחונית',nye_option:'🎆 סילבסטר',guide:'📍 מהמדריך'}, MNWO={plan:0,nye_option:1,alternative:2,guide:3};
 var TABN={trip:'לתוכנית',bk:'להזמנות',guide:'למדריך',know:'לדף "לדעת"'};
 function mnLoad(cb){if(MN)return cb();document.getElementById('mnList').innerHTML='<p class="note">טוען את התפריטים…</p>';
-  fetch('menus.json?v=8').then(function(r){return r.json()}).then(function(j){MN=j;cb()}).catch(function(){document.getElementById('mnList').innerHTML='<p class="note">לא הצלחתי לטעון את התפריטים. נסו לרענן את הדף.</p>'})}
+  fetch('menus.json?v=9').then(function(r){return r.json()}).then(function(j){MN=j;cb()}).catch(function(){document.getElementById('mnList').innerHTML='<p class="note">לא הצלחתי לטעון את התפריטים. נסו לרענן את הדף.</p>'})}
 function mnMatch(i){if(MNF.d==='veg'&&!(i.v==='v'||i.v==='vg'))return false; if(MNF.d==='ds'&&!(i.d||i.s))return false;
   if(MNF.q){var q=MNF.q.toLowerCase(); if((i.n+' '+i.he).toLowerCase().indexOf(q)<0)return false} return true}
 function mnPrice(i,old){var p=i.z&&i.z.length?i.z.map(function(z){var s=Array.isArray(z)?z[0]:z.s, q=Array.isArray(z)?z[1]:z.p; return esc(s||'')+' '+esc(q||'')}).join(' · '):(i.p?esc(i.p):(i.set?'בתוך התפריט הקבוע':'אין מחיר בתפריט'));
@@ -1487,8 +1487,8 @@ function mnBody(k){var p=MN.pl[k], filt=MNF.q||MNF.d!=='all', h=[];
   if(p.old)h.push('<div class="mwarn">⚠️ המחירים כאן ממקור ישן, כנראה עלו מאז</div>');
   if(p.note)h.push('<div class="mnote">'+esc(p.note)+'</div>');
   try{var _pa=mnPlanLine(k); if(_pa)h.push('<div class="mmeta">'+esc(_pa)+'</div>')}catch(e){}
-  if(!filt){if(p.vm)h.push('<div class="mpick"><b>🥗 ארוחה צמחונית של ממש:</b> '+(p.vm.length?p.vm.map(function(v){var i=mnFind(p,v);return i?esc(mnHS(i.he))+' <small>('+esc(mnNC(i.n))+(i.p?', '+esc(i.p):'')+')</small>':esc(mnNC(v))}).join(' · '):'אין'+(p.vn?'. '+esc(p.vn):''))+(p.st==='full'?'':' <small>(התפריט שיש לנו חלקי)</small>')+'</div>'); else if(p.pv&&p.pv.length)h.push('<div class="mpick"><b>🥗 הכי מתאים לצמחוני:</b> '+p.pv.map(esc).join(' · ')+'</div>');
-    if(p.pd&&p.pd.length)h.push('<div class="mpick mpd"><b>🧀 חלבי או סלט:</b> '+p.pd.map(function(v){var i=mnFind(p,v); if(!i)return esc(mnNC(v)); var nv=mnNV(i); return esc(mnHS(i.he))+' <small>('+esc(mnNC(i.n))+(i.p?', '+esc(i.p):'')+')</small>'+(nv?' <span class="mnv">'+esc(nv)+'</span>':'')}).join(' · ')+'</div>')}
+  if(!filt){if(p.vm)h.push('<div class="mpick"><b>🥗 ארוחה צמחונית של ממש:</b> '+(p.vm.length?p.vm.map(function(v){var i=mnFind(p,v);return i?esc(mnHI(i))+' <small>('+esc(mnNC(i.n))+(i.p?', '+esc(i.p):'')+')</small>':esc(mnNC(v))}).join(' · '):'אין'+(p.vn?'. '+esc(p.vn):''))+(p.st==='full'?'':' <small>(התפריט שיש לנו חלקי)</small>')+'</div>'); else if(p.pv&&p.pv.length)h.push('<div class="mpick"><b>🥗 הכי מתאים לצמחוני:</b> '+p.pv.map(esc).join(' · ')+'</div>');
+    if(p.pd&&p.pd.length)h.push('<div class="mpick mpd"><b>🧀 חלבי או סלט:</b> '+p.pd.map(function(v){var i=mnFind(p,v); if(!i)return esc(mnNC(v)); var nv=mnNV(i); return esc(mnHI(i))+' <small>('+esc(mnNC(i.n))+(i.p?', '+esc(i.p):'')+')</small>'+(nv?' <span class="mnv">'+esc(nv)+'</span>':'')}).join(' · ')+'</div>')}
   var n=0, vegS=MNF.d==='veg'&&!!p.vm;
   function secH(s){return '<h4 class="msec">'+esc(s.t)+(s.o&&s.o!==s.t?' <small>'+esc(s.o)+'</small>':'')+'</h4>'}
   if(vegS){var rh=[],oh=[],rn=0,on=0;
@@ -1516,7 +1516,7 @@ function mnExtra(k){try{var p=MN.pl[k], o=[], a=[];
     var pl=mnPlanLine(k,MNF.y); o.push('<span class="mx mxp">'+(pl?esc(pl):'לא בתוכנית')+'</span>');
     var days=[]; mnPlanX(k).forEach(function(z){if((!MNF.y||MNF.y==='all'||z.d===MNF.y)&&days.indexOf(z.d)<0)days.push(z.d)}); if(MNF.y&&MNF.y!=='all'&&!days.length)days=[MNF.y];
     var hr=mnHrDays(k,days); if(hr)o.push('<span class="mx mxh">'+esc(hr)+'</span>');
-    if(p.vm)o.push('<span class="mx mxv">'+(p.vm.length?'🥗 צמחוני: '+esc(mnAnd(p.vm.slice(0,2).map(function(v){var i=mnFind(p,v);return i?mnHS(i.he):mnNC(v)})))+(p.vm.length>2?' ועוד '+(p.vm.length-2):''):'🥗 אין אוכל צמחוני של ממש'+(p.vn?' ('+esc(p.vn)+')':''))+'</span>');
+    if(p.vm)o.push('<span class="mx mxv">'+(p.vm.length?'🥗 צמחוני: '+esc((p.vm.slice(0,2).map(function(v){var i=mnFind(p,v);return i?mnHI(i):mnNC(v)}).join(' · ')))+(p.vm.length>2?(p.vm.length===3?' ועוד מנה':' ועוד '+(p.vm.length-2)+' מנות'):''):'🥗 אין אוכל צמחוני של ממש'+(p.vn?' ('+esc(p.vn)+')':''))+'</span>');
     return '<span class="mxs">'+o.join('')+'</span>'}catch(e){return ''}}
 function mnPlanX(k){if(!window._mnPX)window._mnPX={}; if(window._mnPX[k])return window._mnPX[k];
   var r=[],seen={};try{var p=MN.pl[k], base=String(p.n||'').split(/[,·(]/)[0].trim();
@@ -1528,7 +1528,7 @@ function mnPlanX(k){if(!window._mnPX)window._mnPX={}; if(window._mnPX[k])return 
       if(!hit)return;
       if(kind==='plan'&&sm&&sm.sub[si]){Object.keys(sm.kids).forEach(function(pi){sm.kids[pi].forEach(function(c){if(c.i===si){kind=c.k;par=d.p[pi].n}})})}
       if(kind==='plan'&&(/לא חובה/.test(n)||x.t==='לא חובה'))kind='add';
-      par=String(par||'').split(/[,(]/)[0].trim();
+      par=String(par||'').split(/[,(]/)[0].trim(); if(par.indexOf(' · ')>0)par=par.split(' · ').pop().trim();
       var key=d.d+'|'+(x.t||'')+'|'+kind+'|'+par; if(seen[key])return; seen[key]=1;
       r.push({d:d.d,lab:d.lab,t:(x.t&&x.t!=='לא חובה'?x.t:''),kind:kind,par:par,o:di*1000+si})})})}catch(e){}
   try{if(!r.length&&/^nye_/.test(k))r.push({d:'2026-12-31',lab:'31.12',t:'',kind:'alt',par:'La Fiorentina',o:1999})}catch(e){}
@@ -1549,6 +1549,7 @@ function mnPF(k){var all=mnPlanX(k), x=MNF.y&&MNF.y!=='all'?all.filter(function(
   return MNF.y&&MNF.y!=='all'?x.length>0:true}
 function mnPO(k){var x=mnPlanX(k).filter(function(z){return (!MNF.y||MNF.y==='all'||z.d===MNF.y)&&(MNF.p==='plan'?z.kind==='plan':MNF.p==='alt'?z.kind!=='plan':true)}); return x.length?x[0].o:99999}
 function mnNC(s){s=String(s||''); if(/[a-zà-ÿ]/.test(s)||!/[A-ZÀ-Þ]{3}/.test(s))return s; s=s.toLowerCase(); return s.charAt(0).toUpperCase()+s.slice(1)}
+function mnHI(i){return i&&i.hs?i.hs:mnHS(i?i.he:'')}
 function mnHS(he){var s=String(he||'').split(/[,:;.(]/)[0].trim(); if(s.length>42){s=s.slice(0,42); s=s.slice(0,s.lastIndexOf(' '))+'…'} return s}
 function mnFind(p,v){var r=null; p.sec.forEach(function(s){s.i.forEach(function(i){if(!r&&String(i.n).toLowerCase().indexOf(String(v).toLowerCase())===0)r=i})}); return r}
 function mnNV(i){if(!i||i.v)return ''; var t=(i.n+' '+i.he).toLowerCase();
@@ -1558,9 +1559,9 @@ function mnNV(i){if(!i||i.v)return ''; var t=(i.n+' '+i.he).toLowerCase();
 function mnHrDays(k,days){var h=HR.p[k]; if(!h||h.k==='hotel')return ''; if(h.k==='always')return '🟢 פתוח תמיד'; if(h.k==='closed_temporarily')return '🔴 סגור זמנית';
   var ds=Object.keys(h.dt).sort(); if(!ds.length)return '❔ שעות לא ידועות';
   if(days&&days.length){var o=[]; days.forEach(function(d){if(h.dt[d]){var r=hrDay(h.dt[d]); o.push(r[1]+' '+hrD(d)+': '+r[2])}}); if(o.length)return o.join(' · ')}
-  var bad=ds.filter(function(d){return hrDay(h.dt[d])[0]!=='ok'});
-  if(!bad.length)return '🟢 פתוח בכל הימים שלנו באזור';
-  return bad.map(function(d){var r=hrDay(h.dt[d]);return r[1]+' '+hrD(d)+': '+r[2]}).join(' · ')+(bad.length<ds.length?' · בשאר הימים פתוח':'')}
+  var cl=ds.filter(function(d){return hrDay(h.dt[d])[0]==='bad'}), un=ds.filter(function(d){var c=hrDay(h.dt[d])[0];return c==='warn'||c==='unk'});
+  if(!cl.length&&!un.length)return '🟢 פתוח בכל הימים שלנו באזור';
+  var o=[]; if(cl.length)o.push('🔴 סגור '+cl.map(hrD).join(', ')); if(un.length)o.push('⚠️ לא אומת '+un.map(hrD).join(', ')); if(cl.length+un.length<ds.length)o.push('🟢 בשאר הימים פתוח'); return o.join(' · ')}
 function mnToday(){try{var n=new Date(),s=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2); return TRIP.some(function(d){return d.d===s})?s:''}catch(e){return ''}}
 function mnReal(p,i){return !!(p.vm&&p.vm.some(function(v){return String(i.n).toLowerCase().indexOf(String(v).toLowerCase())===0}))}
 function mnRealN(k){var p=MN.pl[k],n=0;p.sec.forEach(function(s){s.i.forEach(function(i){if(mnMatch(i)&&mnReal(p,i))n++})});return n}
