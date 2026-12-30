@@ -1436,7 +1436,7 @@ function renderTrip(){
   function subTitle(d,pi,c){var x=d.p[c.i], p=d.p[pi], pn=String(p.n||'').split(/[,(]/)[0].trim(), nm=String(x.n||'').replace(/\s*\((לא חובה|רק אם[^)]*)\)\s*$/,'').trim();
     var st=x.s&&BKL[x.s]?' <span class="bk '+BKL[x.s][0]+'">'+BKL[x.s][1]+'</span>':'';
     var bn=c.k==='alt'&&x.bkn?' <span class="tsbn">'+esc(x.bkn)+'</span>':'';
-    return (c.k==='alt'?'🔁 חלופה ל־'+esc(pn):'➕ '+esc(c.t||('אפשר גם ליד '+pn)))+': <b>'+esc(nm)+'</b>'+st+bn}
+    return (c.k==='alt'?'🔁 חלופה ל־<bdi>'+esc(pn)+'</bdi>':'➕ '+esc(c.t||('אפשר גם ליד '+pn)))+': <b><bdi>'+esc(nm)+'</bdi></b>'+st+bn}
   function rowG(d,i,sm){var x=d.p[i], s=stopRow(x); sm=sm||subMap(d); var ks=sm.kids[i]; if(!ks||!ks.length)return s;
     ks.sort(function(a,b){return a.i-b.i});
     var sub='<div class="tsubs">'+ks.map(function(c){return '<details class="tsub '+c.k+'" data-si="'+c.i+'"><summary>'+subTitle(d,i,c)+'</summary>'+stopRow(d.p[c.i])+'</details>'}).join('')+'</div>';
