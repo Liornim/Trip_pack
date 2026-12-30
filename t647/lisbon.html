@@ -1533,13 +1533,14 @@ function mnPlanX(k){if(!window._mnPX)window._mnPX={}; if(window._mnPX[k])return 
       r.push({d:d.d,lab:d.lab,t:(x.t&&x.t!=='לא חובה'?x.t:''),kind:kind,par:par,o:di*1000+si})})})}catch(e){}
   try{if(!r.length&&/^nye_/.test(k))r.push({d:'2026-12-31',lab:'31.12',t:'',kind:'alt',par:'La Fiorentina',o:1999})}catch(e){}
   window._mnPX[k]=r; return r}
+function mnL(s){return '\u2066'+s+'\u2069'}function mnF(s){return '\u2068'+s+'\u2069'}
 function mnAnd(a){return a.length<2?a.join(''):a.slice(0,-1).join(', ')+' ו־'+a[a.length-1]}
 function mnPlanLine(k,y){var x=mnPlanX(k); if(y&&y!=='all')x=x.filter(function(z){return z.d===y}); if(!x.length)return '';
   var pl=x.filter(function(z){return z.kind==='plan'}), o=[];
-  if(pl.length)o.push('🗓 בתוכנית: '+pl.map(function(z){return z.lab+(z.t?' '+z.t:'')}).join(' · '));
-  var g={}; x.filter(function(z){return z.kind!=='plan'}).forEach(function(z){var gk=z.kind+'|'+z.lab; (g[gk]=g[gk]||{k:z.kind,lab:z.lab,ps:[]}); if(z.par&&g[gk].ps.indexOf(z.par)<0)g[gk].ps.push(z.par)});
+  if(pl.length)o.push('🗓 בתוכנית: '+pl.map(function(z){return mnL(z.lab+(z.t?' '+z.t:''))}).join(' · '));
+  var g={}; x.filter(function(z){return z.kind!=='plan'}).forEach(function(z){var gk=z.kind+'|'+z.lab; (g[gk]=g[gk]||{k:z.kind,lab:z.lab,ps:[]}); if(z.par&&g[gk].ps.indexOf(mnF(z.par))<0)g[gk].ps.push(mnF(z.par))});
   Object.keys(g).forEach(function(gk){var v=g[gk], ps=mnAnd(v.ps);
-    o.push(v.k==='valt'?'🔁 חלופה צמחונית ל־'+ps+', '+v.lab:v.k==='alt'?'🔁 חלופה ל־'+ps+', '+v.lab:'➕ אפשר להוסיף'+(ps?' ליד '+ps:'')+', '+v.lab)});
+    o.push(v.k==='valt'?'🔁 חלופה צמחונית ל־'+ps+', '+mnL(v.lab):v.k==='alt'?'🔁 חלופה ל־'+ps+', '+mnL(v.lab):'➕ אפשר להוסיף'+(ps?' ליד '+ps:'')+', '+mnL(v.lab))});
   return o.join(' · ')}
 function mnPlan(k){return [mnPlanLine(k)]}
 function mnPF(k){var all=mnPlanX(k), x=MNF.y&&MNF.y!=='all'?all.filter(function(z){return z.d===MNF.y}):all;
@@ -1558,10 +1559,10 @@ function mnNV(i){if(!i||i.v)return ''; var t=(i.n+' '+i.he).toLowerCase();
   return 'לא מסומנת כצמחונית'}
 function mnHrDays(k,days){var h=HR.p[k]; if(!h||h.k==='hotel')return ''; if(h.k==='always')return '🟢 פתוח תמיד'; if(h.k==='closed_temporarily')return '🔴 סגור זמנית';
   var ds=Object.keys(h.dt).sort(); if(!ds.length)return '❔ שעות לא ידועות';
-  if(days&&days.length){var o=[]; days.forEach(function(d){if(h.dt[d]){var r=hrDay(h.dt[d]); o.push(r[1]+' '+hrD(d)+': '+r[2])}}); if(o.length)return o.join(' · ')}
+  if(days&&days.length){var o=[]; days.forEach(function(d){if(h.dt[d]){var r=hrDay(h.dt[d]); o.push(r[1]+' '+mnL(hrD(d))+': '+mnF(r[2]))}}); if(o.length)return o.join(' · ')}
   var cl=ds.filter(function(d){return hrDay(h.dt[d])[0]==='bad'}), un=ds.filter(function(d){var c=hrDay(h.dt[d])[0];return c==='warn'||c==='unk'});
   if(!cl.length&&!un.length)return '🟢 פתוח בכל הימים שלנו באזור';
-  var o=[]; if(cl.length)o.push('🔴 סגור '+cl.map(hrD).join(', ')); if(un.length)o.push('⚠️ לא אומת '+un.map(hrD).join(', ')); if(cl.length+un.length<ds.length)o.push('🟢 בשאר הימים פתוח'); return o.join(' · ')}
+  var o=[]; if(cl.length)o.push('🔴 סגור '+mnL(cl.map(hrD).join(', '))); if(un.length)o.push('⚠️ לא אומת '+mnL(un.map(hrD).join(', '))); if(cl.length+un.length<ds.length)o.push('🟢 בשאר הימים פתוח'); return o.join(' · ')}
 function mnToday(){try{var n=new Date(),s=n.getFullYear()+'-'+('0'+(n.getMonth()+1)).slice(-2)+'-'+('0'+n.getDate()).slice(-2); return TRIP.some(function(d){return d.d===s})?s:''}catch(e){return ''}}
 function mnReal(p,i){return !!(p.vm&&p.vm.some(function(v){return String(i.n).toLowerCase().indexOf(String(v).toLowerCase())===0}))}
 function mnRealN(k){var p=MN.pl[k],n=0;p.sec.forEach(function(s){s.i.forEach(function(i){if(mnMatch(i)&&mnReal(p,i))n++})});return n}
