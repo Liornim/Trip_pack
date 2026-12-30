@@ -137,9 +137,9 @@ document.getElementById('days').addEventListener('submit',function(e){
   e.preventDefault();var f=e.target,dd=f.getAttribute('data-d'),n=f.n.value.trim(),t=f.t.value.trim(),note=f.note.value.trim();
   if(!n){EDIT.err=1;EDIT.v={n:'',t:t,note:note};rer(true);return}
   X[dd]=X[dd]||[];
-  if(EDIT.id){var i=findX(dd,EDIT.id);if(i>=0){X[dd][i].n=n;X[dd][i].t=t;X[dd][i].note=note}toast('נשמר: '+n)}
-  else{X[dd].push({id:'x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6),n:n,t:t,note:note,at:nowLis()});toast('＋ נוסף: '+n)}
-  last=null;EDIT=null;saveX();rer(false);
+  var lst=null;if(EDIT.id){var i=findX(dd,EDIT.id);if(i>=0){lst={kind:'xe',d:dd,id:EDIT.id,prev:{n:X[dd][i].n,t:X[dd][i].t,note:X[dd][i].note}};X[dd][i].n=n;X[dd][i].t=t;X[dd][i].note=note}toast('נשמר: '+n)}
+  else{var nid='x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);X[dd].push({id:nid,n:n,t:t,note:note,at:nowLis()});lst={kind:'xa',d:dd,id:nid};toast('＋ נוסף: '+n)}
+  last=lst;EDIT=null;saveX();rer(false);
 });
 document.getElementById('days').addEventListener('click',function(e){
   var b=e.target.closest('[data-add]');if(b){EDIT={d:b.getAttribute('data-add')};rer(true);return}
@@ -160,7 +160,7 @@ document.getElementById('days').addEventListener('click',function(e){
   else{M[id]={v:a,at:nowLis()};toast((a==='s'?'✓ ראינו: ':'✕ דילגנו: ')+nameOf(id))}
   save(KEY,M); var y=window.scrollY; render(); window.scrollTo(0,y);
 });
-document.getElementById('undoB').onclick=function(){if(!last)return;if(last.kind==='x'){X[last.d]=X[last.d]||[];X[last.d].splice(last.i,0,last.item);saveX();last=null;document.getElementById('undo').classList.add('hide');rer(false);return}if(last.prev)M[last.id]=last.prev;else delete M[last.id];save(KEY,M);last=null;document.getElementById('undo').classList.add('hide');var y=window.scrollY;render();window.scrollTo(0,y)};
+document.getElementById('undoB').onclick=function(){if(!last)return;if(last.kind==='x'||last.kind==='xa'||last.kind==='xe'){X[last.d]=X[last.d]||[];var j=findX(last.d,last.id);if(last.kind==='x')X[last.d].splice(last.i,0,last.item);else if(j>=0){if(last.kind==='xa')X[last.d].splice(j,1);else{X[last.d][j].n=last.prev.n;X[last.d][j].t=last.prev.t;X[last.d][j].note=last.prev.note}}if(!X[last.d].length)delete X[last.d];saveX();last=null;document.getElementById('undo').classList.add('hide');rer(false);return}if(last.prev)M[last.id]=last.prev;else delete M[last.id];save(KEY,M);last=null;document.getElementById('undo').classList.add('hide');var y=window.scrollY;render();window.scrollTo(0,y)};
 document.getElementById('chips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;FIL=b.getAttribute('data-f');[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});render()});
 document.getElementById('toToday').onclick=function(){var el=document.getElementById('d'+lisbonToday());if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-170,behavior:'smooth'})};
 document.getElementById('copy').onclick=function(){
