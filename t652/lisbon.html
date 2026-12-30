@@ -1714,7 +1714,7 @@ function srRender(){if(!MN)return; srPtUI(); srCtl(); var L=document.getElementB
   if(!pt){L.innerHTML='<p class="note">בחרו נקודת מוצא: איפה שאתם עכשיו, מלון או תחנה מהתוכנית.</p>';return}
   SR.open={}; var r=srSort(srCand(SR.min,true)), all=srCand(SR.min,false), near=srNear(pt.ll), z=near[3], nz=srNowZ(z);
   var h=['<p class="srhd">'+r.length+' מקומות עד '+SR.min+' דק׳ ברגל מ־'+esc(pt.name)+(SR.now?' · פתוחים עכשיו ('+(z==='es'?'שעון ספרד':'שעון פורטוגל')+' '+nz.hm+')':'')+(SR.s==='r'?' · לפי ציון גוגל':SR.s==='w'?' · לפי ציון משוקלל':'')+'</p>'];
-  if(SR.s==='w')h.push('<p class="srexp">⚖️ ציון משוקלל: כשיש מעט ביקורות הציון נמשך לכיוון 4.3, הממוצע של המקומות כאן. כך 5.0 מ־1,000 ביקורות יוצא 4.77, ו־4.9 מ־40,000 נשאר 4.89. הציונים מגוגל מפות, נקראו בדצמבר 2026. מקומות בלי ציון בסוף.</p>');
+  if(SR.s==='w')h.push('<p class="srexp">⚖️ ציון משוקלל: כאילו נוספו לכל מקום 500 ביקורות של 4.3, כך שמקום עם מעט ביקורות נמשך לכיוון 4.3. כך 5.0 מ־1,000 ביקורות יוצא 4.77, ו־4.9 מ־40,000 נשאר 4.89. הציונים מגוגל מפות, נקראו בדצמבר 2026. מקומות בלי ציון בסוף.</p>');
   else if(SR.s==='r')h.push('<p class="srexp">⭐ ציון גוגל כמו שהוא, ובציון שווה קודם מי שיש לו יותר ביקורות. נקרא בדצמבר 2026. מקומות בלי ציון בסוף.</p>');
   h.push(r.map(srCard).join(''));
   if(SR.now){var unv=all.filter(function(c){return srWith(function(){var filt=MNF.q||MNF.d!=='all'; return mnRest(c.k)&&mnPF(c.k)&&mnG(c.k)&&(MNF.o==='all'||hrSt(c.k)===MNF.o)&&(!filt||(!c.x&&mnCount(c.k)>0))})&&srOpen(c.k)==='unv'});
