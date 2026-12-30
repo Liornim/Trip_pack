@@ -1486,7 +1486,7 @@ function mnPlan(k){var r=[];try{var p=MN.pl[k], base=String(p.n||'').split(/[,·
       if(!how&&(/לא חובה/.test(n)||x.t==='לא חובה'))how='לא חובה';
       if(!how&&/גיבוי|אם .* נופל|חלופה/.test(n))how='גיבוי';
       var s=d.lab+' '+(x.t&&x.t!=='לא חובה'?x.t:'')+(how?' ('+how+')':'');
-      if(r.indexOf(s)<0)r.push(s.replace(/\s+/g,' ').trim())})})}catch(e){} try{if(!r.length&&/^nye_/.test(k))r.push('לא בתוכנית עצמה, אחת מאפשרויות הסילבסטר ל־31.12')}catch(e){} return r}
+      if(r.indexOf(s)<0)r.push(s.replace(/\s+/g,' ').trim())})})}catch(e){} try{if(!r.length&&/^nye_/.test(k))r.push('31.12, אחת מאפשרויות הסילבסטר, לא הוזמנה')}catch(e){} return r}
 function mnRest(k){if(!MNF.r)return true;var p=MN.pl[k],r=MNF.r.toLowerCase();return (p.n+' '+(p.ty||'')+' '+p.c+' '+k).toLowerCase().indexOf(r)>=0}
 function renderMenus(){if(!MN)return; var filt=MNF.q||MNF.d!=='all', h=[];
   var tot=MN.order.filter(function(k){var p=MN.pl[k];return (MNF.c==='all'||MNF.c===p.c)&&(MNF.o==='all'||hrSt(k)===MNF.o)&&mnRest(k)&&(!filt||mnCount(k))}).length;
