@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#14213d">
+<title>מה ראינו · ליסבון 30.12–6.1</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif;background:#eef1f5;color:#1b2430;font-size:16px;line-height:1.4;-webkit-tap-highlight-color:transparent}
+header{background:#14213d;color:#fff;padding:14px 16px 12px;position:sticky;top:0;z-index:5;box-shadow:0 2px 8px rgba(0,0,0,.2)}
+h1{margin:0;font-size:20px;color:#ffd23f}
+.tot{margin-top:6px;font-size:14px;display:flex;gap:10px;flex-wrap:wrap}
+.tot b{font-size:16px}
+.bar{height:6px;background:#33415c;border-radius:4px;margin-top:8px;overflow:hidden;display:flex}
+.bar i{display:block;height:100%}
+.bar .s{background:#3fbf6f}.bar .x{background:#e2725b}
+.chips{display:flex;gap:6px;margin-top:10px;overflow-x:auto;padding-bottom:2px}
+.chips button{flex:0 0 auto;border:1px solid #5c6b85;background:transparent;color:#fff;border-radius:18px;padding:7px 12px;font-size:14px;font-family:inherit}
+.chips button.on{background:#ffd23f;color:#14213d;border-color:#ffd23f;font-weight:600}
+main{padding:10px 10px 90px}
+.note{font-size:13px;color:#4a5568;background:#fff;border-radius:10px;padding:10px 12px;margin:4px 0 12px;border:1px solid #d8dee8}
+.day{background:#fff;border-radius:14px;margin:0 0 14px;box-shadow:0 1px 3px rgba(0,0,0,.08);overflow:hidden}
+.dh{padding:12px 14px;background:#f6f8fb;border-bottom:1px solid #e3e8ef;display:flex;justify-content:space-between;align-items:baseline;gap:8px;cursor:pointer}
+.dh h2{margin:0;font-size:18px}
+.dh h2 small{font-weight:400;color:#5a6577;font-size:14px}
+.dh .cnt{font-size:13px;color:#4a5568;white-space:nowrap}
+.today .dh{background:#fff6d6}
+.today .dh h2::after{content:" · היום";color:#b07a00;font-size:14px;font-weight:600}
+.row{display:flex;align-items:center;gap:8px;padding:10px 12px;border-bottom:1px solid #eef1f5;min-height:58px}
+.row:last-child{border-bottom:0}
+.t{width:58px;flex:0 0 58px;font-size:13px;color:#5a6577;font-variant-numeric:tabular-nums}
+.n{flex:1;min-width:0}
+.n .nm{font-weight:600;word-break:break-word}
+.n .op{display:inline-block;font-size:11px;background:#eef1f5;color:#5a6577;border-radius:8px;padding:1px 6px;margin-inline-start:4px;font-weight:400}
+.n .st{font-size:12px;margin-top:2px}
+.st.s{color:#1e8a4c}.st.x{color:#c0462e}
+.btns{display:flex;gap:6px;flex:0 0 auto}
+.btns button{width:52px;height:46px;border-radius:12px;border:2px solid #cfd6e0;background:#fff;font-size:20px;font-family:inherit;line-height:1;padding:0}
+.btns button small{display:block;font-size:10px;margin-top:2px;color:#5a6577}
+.btns .bs.on{background:#3fbf6f;border-color:#3fbf6f;color:#fff}.btns .bs.on small{color:#fff}
+.btns .bx.on{background:#e2725b;border-color:#e2725b;color:#fff}.btns .bx.on small{color:#fff}
+.row.s{background:#f0fbf4}.row.x{background:#fdf3f0}
+.row.s .nm,.row.x .nm{color:#4a5568}
+.row.lg{min-height:0;padding:6px 12px;color:#7a8597;font-size:13px}
+.row.lg .n .nm{font-weight:400}
+.hide{display:none!important}
+.empty{text-align:center;color:#5a6577;padding:14px;font-size:14px}
+.addb{display:block;width:calc(100% - 24px);margin:8px 12px 12px;border:2px dashed #b9c3d1;background:#fafbfd;border-radius:12px;padding:11px;font-size:15px;font-family:inherit;color:#14213d;font-weight:600}
+.xb{background:#e7f0ff!important;color:#1a5fb4!important}
+.xn{font-size:13px;color:#4a5568;margin-top:2px;word-break:break-word}
+.xf{padding:10px 12px 12px;background:#f6f8fb;border-top:1px solid #e3e8ef;display:flex;flex-direction:column;gap:8px}
+.xf input{font-size:16px;font-family:inherit;padding:10px 12px;border:1px solid #cfd6e0;border-radius:10px;width:100%;background:#fff}
+.xf .fr{display:flex;gap:8px}
+.xf .fr input[name=t]{flex:0 0 96px}
+.xf .fb{display:flex;gap:8px}
+.xf .fb button{flex:1;border-radius:10px;padding:11px;font-size:15px;font-family:inherit;border:1px solid #cfd6e0;background:#fff}
+.xf .fb button[type=submit]{background:#3fbf6f;border-color:#3fbf6f;color:#fff;font-weight:700}
+.xf .err{color:#c0462e;font-size:13px}
+.undo{position:fixed;bottom:16px;left:50%;transform:translateX(-50%);background:#1b2430;color:#fff;border-radius:24px;padding:10px 14px;font-size:14px;display:flex;gap:12px;align-items:center;box-shadow:0 4px 14px rgba(0,0,0,.3);z-index:9;max-width:92vw}
+.undo button{background:#ffd23f;border:0;border-radius:16px;padding:6px 12px;font-weight:700;font-family:inherit;color:#14213d}
+.tools{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 12px}
+@media (max-width:420px){header{padding:10px 12px 10px}.chips{flex-wrap:wrap;overflow:visible}.chips button{padding:6px 10px;font-size:13px}.dh{flex-wrap:wrap;padding:10px 12px}.dh .cnt{white-space:normal}main{padding:8px 6px 90px}}
+.tools button{border:1px solid #cfd6e0;background:#fff;border-radius:10px;padding:8px 12px;font-size:14px;font-family:inherit;color:#1b2430}
+.src{font-size:12px;color:#7a8597;margin-top:4px}
+</style>
+</head>
+<body>
+<header>
+  <h1>✓ מה ראינו בטיול</h1>
+  <div class="tot" id="tot"></div>
+  <div class="bar" id="bar"><i class="s"></i><i class="x"></i></div>
+  <div class="chips" id="chips">
+    <button data-f="all" class="on">הכל</button>
+    <button data-f="left">מה שנשאר</button>
+    <button data-f="s">ראינו</button>
+    <button data-f="x">דילגנו</button>
+  </div>
+</header>
+<main>
+  <div class="note">לכל מקום: <b>✓</b> ראינו, <b>✕</b> דילגנו. לחיצה נוספת על אותו כפתור מבטלת את הסימון. מקום שלא בתוכנית: ＋ בסוף כל יום. הסימונים נשמרים <b>רק בטלפון הזה ובדפדפן הזה</b>, ולא עוברים לטלפון אחר. הם נשארים גם אחרי רענון. הסדר והשעות מהתוכנית באתר הטיול.<div class="src" id="src"></div></div>
+  <div class="tools"><button id="toToday">⬇ ליום של היום</button><button id="copy">📋 להעתיק סיכום</button></div>
+  <div id="days"></div>
+</main>
+<div class="undo hide" id="undo"><span id="undoT"></span><button id="undoB">ביטול</button></div>
+<script>
+var SNAP=[{"d": "2026-12-30", "lab": "30.12", "wd": "רביעי", "city": "ליסבון", "p": [{"t": "17:50", "n": "נחיתה, LY375", "q": ""}, {"t": "19:45", "n": "יציאה מהמלון", "q": ""}, {"t": "20:00", "n": "Cervejaria Ramiro", "q": "Cervejaria Ramiro Lisboa"}, {"t": "לא חובה", "n": "Taberna Londrina, פרנסזיניה (לא חובה)", "q": "Taberna Londrina Rua do Norte 24 Lisboa"}, {"t": "לא חובה", "n": "KOB by Olivier, סטייקים (לא חובה)", "q": "KOB by Olivier Rua do Salitre 169 Lisboa"}, {"t": "21:45", "n": "Pavilhão Chinês", "q": "Pavilhão Chinês Lisboa"}, {"t": "לא חובה", "n": "The Midnight Espresso, קפה ועוגה (לא חובה)", "q": "The Midnight Espresso Rua Cecílio de Sousa 1A Lisboa"}, {"t": "23:00", "n": "Pensão Amor", "q": "Pensão Amor Lisboa"}, {"t": "בסוף הערב", "n": "חזרה למלון", "q": ""}]}, {"d": "2026-12-31", "lab": "31.12", "wd": "חמישי", "city": "ליסבון", "p": [{"t": "10:44", "n": "יציאה מהמלון לחשמלית 15E", "q": "Praça da Figueira Lisboa"}, {"t": "11:40", "n": "מגדל בלם מבחוץ", "q": "Torre de Belém Lisboa"}, {"t": "12:15", "n": "Jerónimos מבחוץ", "q": "Mosteiro dos Jerónimos Lisboa"}, {"t": "12:30", "n": "Pastéis de Belém", "q": "Pastéis de Belém Lisboa"}, {"t": "13:25", "n": "LX Factory", "q": "LX Factory Lisboa"}, {"t": "14:30", "n": "Sea Me", "q": "Sea Me Peixaria Moderna Lisboa"}, {"t": "15:45", "n": "הפסקה במלון", "q": ""}, {"t": "לא חובה", "n": "Basuku, עוגת גבינה באסקית (לא חובה)", "q": "Basuku Av. Praia da Vitória 50C Lisboa"}, {"t": "17:00", "n": "Miradouro da Senhora do Monte", "q": "Miradouro da Senhora do Monte"}, {"t": "17:50", "n": "Portas do Sol ו־Santa Luzia", "q": "Miradouro das Portas do Sol"}, {"t": "18:20", "n": "Prado Wine Bar (רק אם יתפנה מקום)", "q": "Prado Wine Bar Lisboa"}, {"t": "לא חובה", "n": "Confeitaria Nacional, קפה ועוגה (לא חובה)", "q": "Confeitaria Nacional Praça da Figueira 18B Lisboa"}, {"t": "19:00", "n": "הפסקה במלון", "q": ""}, {"t": "לא חובה", "n": "Bairro do Avillez · Páteo (לא חובה)", "q": "Páteo Bairro do Avillez Lisboa"}, {"t": "21:00", "n": "La Fiorentina", "q": "La Fiorentina R. de São Pedro de Alcântara 65 Lisboa"}, {"t": "לא חובה", "n": "סילבסטר: 3 חלופות שלא הוזמנו (לא חובה)", "q": ""}, {"t": "לא חובה", "n": "Karater, גאורגי (לא חובה)", "q": "Karater Georgian Bistro R. do Diário de Notícias 65 Lisboa"}, {"t": "לא חובה", "n": "Bloco (לא חובה)", "q": "Bloco Rua Nova da Trindade Lisboa"}, {"t": "22:35", "n": "Miradouro de São Pedro de Alcântara", "q": "Miradouro de São Pedro de Alcântara"}, {"t": "00:30", "n": "חזרה למלון", "q": ""}]}, {"d": "2027-01-01", "lab": "1.1", "wd": "שישי", "city": "ליסבון ← לאגוש", "p": [{"t": "11:00", "n": "צ׳ק־אאוט מהמלון", "q": ""}, {"t": "11:30", "n": "איסוף רכב בשדה", "q": "Lisbon Airport car rental"}, {"t": "12:15", "n": "נסיעה ללאגוש", "q": ""}, {"t": "15:30", "n": "Hotel Lagos Bay", "q": "Hotel Lagos Bay Rua 25 de Abril 39 Lagos"}, {"t": "16:00", "n": "Ponta da Piedade", "q": "Ponta da Piedade Lagos"}, {"t": "16:15", "n": "Praia do Camilo מלמעלה", "q": "Praia do Camilo Lagos"}, {"t": "16:35", "n": "Praia Dona Ana", "q": "Praia Dona Ana Lagos"}, {"t": "17:10", "n": "Ponta da Piedade, שקיעה", "q": "Ponta da Piedade Lagos"}, {"t": "17:45", "n": "Barbosa Bar & Kitchen", "q": "Barbosa Bar & Kitchen Lagos"}, {"t": "19:15", "n": "הליכה בעיר העתיקה של לאגוש", "q": "Praça Infante Dom Henrique Lagos"}, {"t": "20:15", "n": "Mosto", "q": "Mosto Wine Shop Bar Lagos"}, {"t": "בסוף הערב", "n": "חזרה למלון", "q": ""}]}, {"d": "2027-01-02", "lab": "2.1", "wd": "שבת", "city": "אלגרבה ← סביליה", "p": [{"t": "לא חובה", "n": "הליכה בעיר העתיקה של לאגוש, בבוקר (לא חובה)", "q": "Praça Infante Dom Henrique Lagos"}, {"t": "10:15", "n": "Black and White (לא חובה)", "q": "Black and White Coffee Lagos"}, {"t": "לא חובה", "n": "Boaty's Tapas Café, Praia da Luz (לא חובה)", "q": "Boaty's Tapas Café Av. dos Pescadores Luz"}, {"t": "11:00", "n": "יציאה מהמלון", "q": ""}, {"t": "11:45", "n": "Praia da Marinha", "q": "Praia da Marinha"}, {"t": "12:45", "n": "Benagil מלמעלה", "q": "Benagil Cave viewpoint"}, {"t": "13:35", "n": "Algar Seco", "q": "Algar Seco Carvoeiro"}, {"t": "14:45", "n": "Levels", "q": "Levels Carvoeiro"}, {"t": "15:45", "n": "נסיעה לסביליה", "q": ""}, {"t": "19:25", "n": "Hotel Fernando III · חניה וצ׳ק־אין", "q": "Hotel Fernando III Sevilla"}, {"t": "20:15", "n": "Bar Casa Morales", "q": "Bar Casa Morales Sevilla"}, {"t": "21:00", "n": "Las Teresas", "q": "Las Teresas Sevilla"}, {"t": "בסוף הערב", "n": "חזרה למלון", "q": ""}]}, {"d": "2027-01-03", "lab": "3.1", "wd": "ראשון", "city": "סביליה", "p": [{"t": "11:30", "n": "Barrio Santa Cruz", "q": "Barrio Santa Cruz Sevilla"}, {"t": "13:00", "n": "Bodega Santa Cruz · Las Columnas", "q": "Bodega Santa Cruz Las Columnas Sevilla"}, {"t": "14:15", "n": "Real Alcázar", "q": "Real Alcázar de Sevilla"}, {"t": "16:05", "n": "הפסקה במלון", "q": ""}, {"t": "16:50", "n": "Taberna Peregil", "q": "Taberna Álvaro Peregil - La Goleta, Calle Mateos Gago 22, Sevilla"}, {"t": "17:20", "n": "Pelayo Bar", "q": "Pelayo Bar Sevilla"}, {"t": "17:50", "n": "Pura Vida Terraza", "q": "Pura Vida Terraza Sevilla"}, {"t": "19:00", "n": "La Casa del Flamenco", "q": "La Casa del Flamenco Sevilla"}, {"t": "20:30", "n": "Casa Marciano", "q": "Casa Marciano Sevilla"}, {"t": "בסוף הערב", "n": "חזרה למלון", "q": ""}]}, {"d": "2027-01-04", "lab": "4.1", "wd": "שני", "city": "סביליה", "p": [{"t": "11:00", "n": "הקתדרלה והגירלדה", "q": "Catedral de Sevilla"}, {"t": "12:30", "n": "Bar Casa Morales", "q": "Bar Casa Morales Sevilla"}, {"t": "13:15", "n": "Bar Alfalfa", "q": "Bar Alfalfa Sevilla"}, {"t": "14:00", "n": "El Rinconcillo", "q": "El Rinconcillo Sevilla"}, {"t": "15:30", "n": "Las Setas", "q": "Setas de Sevilla"}, {"t": "16:00", "n": "La Malvaloca", "q": "La Malvaloca Sevilla"}, {"t": "16:30", "n": "הפסקה במלון", "q": ""}, {"t": "17:30", "n": "Plaza de España", "q": "Plaza de España Sevilla"}, {"t": "19:00", "n": "Triana ו־Calle Betis", "q": "Calle Betis Sevilla"}, {"t": "20:30", "n": "La Brunilda", "q": "La Brunilda Tapas Sevilla"}, {"t": "בסוף הערב", "n": "חזרה למלון", "q": ""}]}, {"d": "2027-01-05", "lab": "5.1", "wd": "שלישי", "city": "סביליה ← אלנטז׳ו", "p": [{"t": "11:00", "n": "צ׳ק־אאוט ויציאה מסביליה", "q": ""}, {"t": "13:15", "n": "Esporão", "q": "Herdade do Esporão"}, {"t": "15:30", "n": "Xarez, מונסראז", "q": "Xarez Monsaraz"}, {"t": "16:30", "n": "Monsaraz", "q": "Monsaraz"}, {"t": "17:45", "n": "נסיעה למלון", "q": ""}, {"t": "18:45", "n": "Convento do Espinheiro", "q": "Convento do Espinheiro Historic Hotel Évora"}, {"t": "20:00", "n": "ארוחת ערב: Olive במלון", "q": "Convento do Espinheiro Historic Hotel Évora"}]}, {"d": "2027-01-06", "lab": "6.1", "wd": "רביעי", "city": "אבורה ← שדה התעופה", "p": [{"t": "11:30", "n": "צ׳ק־אאוט מ־Convento do Espinheiro", "q": ""}, {"t": "11:50", "n": "Praça do Giraldo", "q": "Praça do Giraldo Evora"}, {"t": "12:05", "n": "הקתדרלה של אבורה", "q": "Sé de Évora"}, {"t": "12:40", "n": "המקדש הרומי", "q": "Templo Romano Evora"}, {"t": "13:00", "n": "Tasquinha do Oliveira", "q": "Tasquinha do Oliveira Évora"}, {"t": "14:10", "n": "חזרה לרכב, חניון Praça Joaquim António de Aguiar", "q": "38.5730272,-7.9122571"}, {"t": "14:15", "n": "נסיעה לשדה התעופה", "q": ""}, {"t": "19:15", "n": "המראה, LY376", "q": ""}]}];
+var KEY='lisbonSeen.v1', PKEY='lisbonSeen.plan.v1';
+var LOG=/^(יציאה מהמלון|חזרה|נחיתה|צ׳ק־אאוט|צ'ק|איסוף רכב|נסיעה|הפסקה במלון|המראה|Hotel |סילבסטר: )/;
+function load(k,d){try{var v=JSON.parse(localStorage.getItem(k));return v||d}catch(e){return d}}
+function save(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}
+var M=load(KEY,{}), PLAN=null, FIL='all', last=null, undoTimer=null;
+var XKEY='lisbonSeen.extra.v1', X=load(XKEY,{}), EDIT=null;
+function clean(n){return n.replace(/\s*\(לא חובה\)\s*/g,' ').replace(/\s+/g,' ').trim()}
+function sid(d,n){return d+'|'+clean(n)}
+function isLog(x){return LOG.test(x.n)}
+function opt(x){return /לא חובה/.test(x.n)||x.t==='לא חובה'}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function lisbonToday(){var p=new Intl.DateTimeFormat('en-CA',{timeZone:'Europe/Lisbon',year:'numeric',month:'2-digit',day:'2-digit'}).format(new Date());return p}
+function render(){
+  var tS=0,tX=0,tA=0,tK=0,html='',today=lisbonToday(),anyVis=0;
+  PLAN.forEach(function(d){
+    var s=0,x=0,a=0,rows='',vis=0;
+    d.p.forEach(function(it){
+      if(isLog(it)){rows+='<div class="row lg'+(FIL==='all'?'':' hide')+'" data-lg="1"><div class="t">'+esc(it.t)+'</div><div class="n"><div class="nm">'+esc(it.n)+'</div></div></div>';return}
+      var id=sid(d.d,it.n), m=M[id]&&M[id].v; a++; if(m==='s')s++; else if(m==='x')x++;
+      var show=FIL==='all'||(FIL==='left'&&!m)||FIL===m; if(show)vis++;
+      var st=m==='s'?'<div class="st s">✓ ראינו'+(M[id].at?' · '+esc(M[id].at):'')+'</div>':m==='x'?'<div class="st x">✕ דילגנו</div>':'';
+      rows+='<div class="row '+(m||'')+(show?'':' hide')+'" data-id="'+esc(id)+'"><div class="t">'+esc(it.t==='לא חובה'?'':it.t)+'</div><div class="n"><div class="nm">'+esc(clean(it.n))+(opt(it)?'<span class="op">לא חובה</span>':'')+'</div>'+st+'</div><div class="btns"><button class="bs'+(m==='s'?' on':'')+'" data-a="s" aria-label="ראינו">✓<small>ראינו</small></button><button class="bx'+(m==='x'?' on':'')+'" data-a="x" aria-label="דילגנו">✕<small>דילגנו</small></button></div></div>';
+    });
+    var xs=X[d.d]||[], k=xs.length, showX=FIL==='all'||FIL==='s';
+    xs.forEach(function(e){
+      if(EDIT&&EDIT.d===d.d&&EDIT.id===e.id){rows+=xform(d.d,e);vis++;return}
+      if(showX)vis++;
+      rows+='<div class="row s'+(showX?'':' hide')+'" data-x="'+esc(e.id)+'" data-d="'+d.d+'"><div class="t">'+esc(e.t||'')+'</div><div class="n"><div class="nm">'+esc(e.n)+'<span class="op xb">נוסף</span></div>'+(e.note?'<div class="xn">'+esc(e.note)+'</div>':'')+'<div class="st s">✓ ראינו'+(e.at?' · '+esc(e.at):'')+'</div></div><div class="btns"><button data-xe="1" aria-label="עריכה">✏️<small>עריכה</small></button><button data-xd="1" aria-label="מחיקה">🗑<small>מחיקה</small></button></div></div>';
+    });
+    if(EDIT&&EDIT.d===d.d&&!EDIT.id){rows+=xform(d.d,null);vis++}
+    else if(showX)rows+='<button class="addb" data-add="'+d.d+'">＋ להוסיף מקום שלא בתוכנית</button>';
+    tS+=s;tX+=x;tA+=a;tK+=k;
+    var hideDay=FIL!=='all'&&vis===0; if(!hideDay)anyVis++;
+    html+='<section class="day'+(d.d===today?' today':'')+(hideDay?' hide':'')+'" id="d'+d.d+'"><div class="dh"><h2>'+esc(d.lab)+' <small>'+esc(d.wd)+' · '+esc(d.city)+'</small></h2><div class="cnt">✓ '+s+' · ✕ '+x+' · נשארו '+(a-s-x)+(k?' · ＋'+k+' נוספו':'')+'</div></div>'+rows+'</section>';
+  });
+  if(!anyVis)html+='<div class="empty">אין כאן כלום כרגע</div>';
+  document.getElementById('days').innerHTML=html;
+  document.getElementById('tot').innerHTML='<span>✓ ראינו <b>'+tS+'</b></span><span>✕ דילגנו <b>'+tX+'</b></span><span>נשארו <b>'+(tA-tS-tX)+'</b> מתוך '+tA+'</span>'+(tK?'<span>＋ נוספו <b>'+tK+'</b></span>':'');
+  var b=document.getElementById('bar').children; b[0].style.width=(tA?tS/tA*100:0)+'%'; b[1].style.width=(tA?tX/tA*100:0)+'%';
+  document.getElementById('toToday').style.display=document.getElementById('d'+today)?'':'none';
+}
+function hhLis(){return new Intl.DateTimeFormat('en-GB',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit',hour12:false}).format(new Date())}
+function xform(dd,e){var v=EDIT.v||{n:e?e.n:'',t:e?(e.t||''):(dd===lisbonToday()?hhLis():''),note:e?(e.note||''):''};EDIT.v=v;
+  return '<form class="xf" data-d="'+dd+'" novalidate><input name="n" maxlength="80" placeholder="שם המקום (חובה)" autocomplete="off" value="'+esc(v.n)+'"><div class="fr"><input name="t" maxlength="12" placeholder="שעה" autocomplete="off" value="'+esc(v.t)+'"><input name="note" maxlength="200" placeholder="הערה קצרה (לא חובה)" autocomplete="off" value="'+esc(v.note)+'"></div>'+(EDIT.err?'<div class="err">צריך לכתוב שם</div>':'')+'<div class="fb"><button type="submit">'+(e?'שמירה':'הוספה')+'</button><button type="button" data-xc="1">ביטול</button></div></form>'}
+function rer(focus){var y=window.scrollY;render();window.scrollTo(0,y);if(focus){var f=document.querySelector('.xf input[name=n]');if(f){f.focus();try{f.scrollIntoView({block:'center'})}catch(_){}}}}
+function saveX(){save(XKEY,X)}
+function findX(dd,id){var a=X[dd]||[];for(var i=0;i<a.length;i++)if(a[i].id===id)return i;return -1}
+document.getElementById('days').addEventListener('input',function(e){var f=e.target.closest('.xf');if(f&&EDIT){EDIT.v=EDIT.v||{};EDIT.v[e.target.name]=e.target.value}});
+document.getElementById('days').addEventListener('submit',function(e){
+  e.preventDefault();var f=e.target,dd=f.getAttribute('data-d'),n=f.n.value.trim(),t=f.t.value.trim(),note=f.note.value.trim();
+  if(!n){EDIT.err=1;EDIT.v={n:'',t:t,note:note};rer(true);return}
+  X[dd]=X[dd]||[];
+  var lst=null;if(EDIT.id){var i=findX(dd,EDIT.id);if(i>=0){lst={kind:'xe',d:dd,id:EDIT.id,prev:{n:X[dd][i].n,t:X[dd][i].t,note:X[dd][i].note}};X[dd][i].n=n;X[dd][i].t=t;X[dd][i].note=note}toast('נשמר: '+n)}
+  else{var nid='x'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);X[dd].push({id:nid,n:n,t:t,note:note,at:nowLis()});lst={kind:'xa',d:dd,id:nid};toast('＋ נוסף: '+n)}
+  last=lst;EDIT=null;saveX();rer(false);
+});
+document.getElementById('days').addEventListener('click',function(e){
+  var b=e.target.closest('[data-add]');if(b){EDIT={d:b.getAttribute('data-add')};rer(true);return}
+  if(e.target.closest('[data-xc]')){EDIT=null;rer(false);return}
+  var r=e.target.closest('.row[data-x]');if(!r)return;var dd=r.getAttribute('data-d'),id=r.getAttribute('data-x'),i=findX(dd,id);if(i<0)return;
+  if(e.target.closest('[data-xe]')){EDIT={d:dd,id:id};rer(true);return}
+  if(e.target.closest('[data-xd]')){var it=X[dd].splice(i,1)[0];if(!X[dd].length)delete X[dd];saveX();last={kind:'x',d:dd,i:i,item:it};toast('נמחק: '+it.n);rer(false)}
+});
+window.addEventListener('storage',function(e){if(e.key===KEY||e.key===XKEY){M=load(KEY,{});X=load(XKEY,{});if(!EDIT)rer(false)}});
+function nowLis(){return new Intl.DateTimeFormat('he-IL',{timeZone:'Europe/Lisbon',hour:'2-digit',minute:'2-digit',day:'numeric',month:'numeric'}).format(new Date())}
+function nameOf(id){return id.split('|').slice(1).join('|')}
+function toast(t){var u=document.getElementById('undo');document.getElementById('undoT').textContent=t;u.classList.remove('hide');clearTimeout(undoTimer);undoTimer=setTimeout(function(){u.classList.add('hide')},6000)}
+document.getElementById('days').addEventListener('click',function(e){
+  var b=e.target.closest('button[data-a]'); if(!b)return;
+  var r=b.closest('.row'), id=r.getAttribute('data-id'), a=b.getAttribute('data-a');
+  last={id:id,prev:M[id]?JSON.parse(JSON.stringify(M[id])):null};
+  if(M[id]&&M[id].v===a){delete M[id];toast('בוטל הסימון: '+nameOf(id))}
+  else{M[id]={v:a,at:nowLis()};toast((a==='s'?'✓ ראינו: ':'✕ דילגנו: ')+nameOf(id))}
+  save(KEY,M); var y=window.scrollY; render(); window.scrollTo(0,y);
+});
+document.getElementById('undoB').onclick=function(){if(!last)return;if(last.kind==='x'||last.kind==='xa'||last.kind==='xe'){X[last.d]=X[last.d]||[];var j=findX(last.d,last.id);if(last.kind==='x')X[last.d].splice(last.i,0,last.item);else if(j>=0){if(last.kind==='xa')X[last.d].splice(j,1);else{X[last.d][j].n=last.prev.n;X[last.d][j].t=last.prev.t;X[last.d][j].note=last.prev.note}}if(!X[last.d].length)delete X[last.d];saveX();last=null;document.getElementById('undo').classList.add('hide');rer(false);return}if(last.prev)M[last.id]=last.prev;else delete M[last.id];save(KEY,M);last=null;document.getElementById('undo').classList.add('hide');var y=window.scrollY;render();window.scrollTo(0,y)};
+document.getElementById('chips').addEventListener('click',function(e){var b=e.target.closest('button');if(!b)return;FIL=b.getAttribute('data-f');[].forEach.call(this.children,function(c){c.classList.toggle('on',c===b)});render()});
+document.getElementById('toToday').onclick=function(){var el=document.getElementById('d'+lisbonToday());if(el)window.scrollTo({top:el.getBoundingClientRect().top+window.scrollY-170,behavior:'smooth'})};
+document.getElementById('copy').onclick=function(){
+  var out=['מה ראינו בטיול'];PLAN.forEach(function(d){var l=[];d.p.forEach(function(it){if(isLog(it))return;var m=M[sid(d.d,it.n)];l.push((m&&m.v==='s'?'✓ ':m&&m.v==='x'?'✕ ':'○ ')+clean(it.n))});(X[d.d]||[]).forEach(function(e){l.push('＋ '+e.n+(e.t?' ('+e.t+')':'')+(e.note?' – '+e.note:''))});out.push('');out.push(d.lab+' '+d.city);out=out.concat(l)});
+  var txt=out.join('\n'), btn=this;
+  function ok(){btn.textContent='✓ הועתק';setTimeout(function(){btn.textContent='📋 להעתיק סיכום'},2000)}
+  if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(txt).then(ok,function(){prompt('להעתיק:',txt)});else prompt('להעתיק:',txt);
+};
+function setSrc(t){document.getElementById('src').textContent=t}
+PLAN=load(PKEY,null); setSrc(PLAN?'התוכנית: עותק אחרון שנשמר בטלפון':'התוכנית: עותק מ־30.12');
+if(!PLAN)PLAN=SNAP;
+render();
+fetch('lisbon.html',{cache:'no-cache'}).then(function(r){return r.text()}).then(function(h){
+  var i=h.indexOf('var TRIP='); if(i<0)return; var j=h.indexOf('\n',i); var s=h.slice(i+9,j).trim().replace(/;$/,'');
+  var T=JSON.parse(s); var P=T.map(function(d){return{d:d.d,lab:d.lab,wd:d.wd,city:d.city,p:(d.p||[]).map(function(x){return{t:x.t||'',n:x.n||'',q:x.q||''}})}});
+  if(P.length){PLAN=P;save(PKEY,P);setSrc('התוכנית: מעודכנת מאתר הטיול');var y=window.scrollY;render();window.scrollTo(0,y)}
+}).catch(function(){});
+</script>
+</body>
+</html>
