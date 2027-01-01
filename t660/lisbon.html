@@ -1720,7 +1720,7 @@ function srPtUI(){var b=document.getElementById('srPt'), pts=srPts(), cur=SR.pt;
 function srXReel(k){var u=P[k]&&P[k].reel; if(!u){try{TRIP.forEach(function(d){d.p.forEach(function(x){if(!u&&rKey(String(x.n||''))===k&&x.fv)u=x.fv.u})})}catch(e){}} return u}
 function srXCard(c){var k=c.k,g=P[k], nav='https://www.google.com/maps/dir/?api=1&origin='+SR.pt.ll[0]+','+SR.pt.ll[1]+'&destination='+encodeURIComponent(g.q||g.n)+'&travelmode=walking', u=srXReel(k), st=SR.open[k];
   var mm=c.w.m>=1000?(Math.round(c.w.m/100)/10)+' ק״מ':(Math.round(c.w.m/10)*10)+' מ׳', pl=srWith(function(){return mnPlanLine(k,MNF.y)}), days=[]; mnPlanX(k).forEach(function(z){if(days.indexOf(z.d)<0)days.push(z.d)});
-  var hr=g.k==='fado'&&!days.length?'🎶 שעות המופעים בכרטיס במדריך':mnHrDays(k,days);
+  var hr=g.k==='fado'&&!days.length?'🎶 שעות המופעים בכרטיס במדריך':mnHrDays(k,days.length?days:[hrTd(HR.p[k]||{})]);
   return '<div class="mnp srp srx"><div class="srxi"><span class="srd">🚶 '+c.w.min+' דק׳ · '+mm+' <a class="srnav" href="'+esc(nav)+'" target="_blank" rel="noopener">🧭 ניווט ברגל</a></span><span class="mnn">'+esc(g.n)+'</span> '+mnGB(k)+rtB(k)+srWB(k)+'<button type="button" class="srnh" data-ptk="'+k+'">📍 מה קרוב לכאן</button>'+(u?'<a class="mnrl" href="'+esc(u)+'" target="_blank" rel="noopener">▶ '+(/facebook\.com/.test(u)?'סרטון בפייסבוק':'ריל באינסטגרם')+'</a>':'')+
     (SR.now&&st==='open'?'<span class="mx srnow">🕒 פתוח עכשיו</span>':'')+'<span class="mxs"><span class="mx mxt">📋 אין תפריט באתר · '+esc(g.d||'')+'</span><span class="mx mxp">'+(pl?esc(pl):'לא בתוכנית')+'</span>'+(hr?'<span class="mx mxh">'+esc(hr)+'</span>':'')+'</span></div></div>'}
 function srRt(k){var r=RAT[k]; return r&&r[0]!=null&&r[1]?r:null}
